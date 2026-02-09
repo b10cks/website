@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import type { B10cksMenuitem } from '~/b10cks/types'
+import { NavigationMenuLink } from '~/components/ui/navigation-menu'
+const buildLink = useB10cksLink()
+
+defineProps<{ block: B10cksMenuitem; activeClass?: string }>()
+</script>
+
+<template>
+  <NavigationMenuLink>
+    <NuxtLink
+      v-editable="block"
+      v-bind="buildLink(block.link)"
+      class="flex items-center gap-6"
+    >
+      <OverdrawnBorder
+        v-if="block.icon"
+        class="bg-background p-2"
+      >
+        <Icon
+          v-editable-field="{ id: block.id, field: 'icon' }"
+          :name="`lucide:${block.icon}`"
+        />
+      </OverdrawnBorder>
+      <div class="gap-2">
+        <span
+          v-editable-field="{ id: block.id, field: 'label' }"
+          class="font-medium text-primary"
+          >{{ block.label }}</span
+        >
+        <p
+          class="text-xs tracking-wide text-muted-foreground"
+          v-if="block.description"
+        >
+          {{ block.description }}
+        </p>
+      </div>
+    </NuxtLink>
+  </NavigationMenuLink>
+</template>
