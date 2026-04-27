@@ -7,23 +7,25 @@ const props = defineProps<{ block: B10cksNumberFeature }>()
 
 <template>
   <div
+    ref="containerEl"
     class="flex flex-col gap-4"
     v-editable="block"
     :style="{ '--accent': block.accent ? `var(--${block.accent})` : undefined }"
   >
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-4">
       <span
         v-if="block.icon"
-        class="rounded-sm bg-accent/20 p-0.5 text-accent"
+        class="rounded-sm bg-accent/20 p-1 text-accent"
       >
         <Icon :name="`lucide:${block.icon}`" />
       </span>
-      <span
-        class="text-4xl font-bold text-primary"
-        v-editable-field="{ id: block.id, field: 'number' }"
-      >
-        {{ block.number }}{{ block.unit }}
-      </span>
+      <div class="flex items-start gap-2 text-6xl font-bold text-primary">
+        <NumberTicker
+          class="text-5xl"
+          :value="block.number || 0"
+        />
+        <span class="text-lg">{{ block.unit }}</span>
+      </div>
     </div>
     <Markdown
       v-if="block.content"

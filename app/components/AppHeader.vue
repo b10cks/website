@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import Logo from '~/assets/logo.svg?component'
 import type { B10cksConfig } from '~/b10cks/types'
+
 import { NavigationMenu, NavigationMenuList } from './ui/navigation-menu'
 
-const { useB10cksConfig } = useB10cksApi()
-const { config } = await useB10cksConfig<B10cksConfig>()
+const config = inject<Ref<B10cksConfig>>('config')
 
 const showMenu = ref(false)
 const toggleMenu = () => {
@@ -47,11 +47,13 @@ const menuOverlayClasses = computed(() => ({ 'translate-x-full': !showMenu.value
           </NavigationMenuList>
         </NavigationMenu>
         <div class="ml-auto flex items-center gap-4">
-          <B10cksComponent
-            v-for="action in config.actions"
-            :key="action.id"
-            :block="action"
-          />
+          <div class="hidden items-center gap-4 sm:flex">
+            <B10cksComponent
+              v-for="action in config.actions"
+              :key="action.id"
+              :block="action"
+            />
+          </div>
           <button
             class="group relative size-8 cursor-pointer md:hidden"
             type="button"
@@ -107,7 +109,7 @@ const menuOverlayClasses = computed(() => ({ 'translate-x-full': !showMenu.value
     aria-label="Main menu"
     role="dialog"
   >
-    <div :class="['menu theme-lighter absolute inset-0 flex flex-col']">
+    <div :class="['menu absolute inset-0 flex flex-col bg-background']">
       <div class="pointer-events-none absolute inset-0 opacity-5" />
       <button
         class="group absolute top-6 right-4 size-8 cursor-pointer md:top-10 md:right-20"
@@ -162,7 +164,7 @@ const menuOverlayClasses = computed(() => ({ 'translate-x-full': !showMenu.value
           </div>
         </nav>
       </div>
-      <div class="flex justify-center gap-6 py-3">
+      <div class="flex flex-wrap justify-center gap-6 py-3">
         <B10cksComponent
           v-for="action in config.actions"
           :key="action.id"

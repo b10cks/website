@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
+import { computed, inject, onMounted, onUnmounted, ref } from 'vue'
+import type { Ref } from 'vue'
+
 import type { B10cksAsset } from '~/b10cks/types'
 
 const props = defineProps<{
-  media: B10cksAsset,
+  media: B10cksAsset
   aspectRatio?: string
   glow?: string
   loop?: boolean
@@ -13,6 +15,10 @@ const props = defineProps<{
 const containerRef = ref<HTMLElement | null>(null)
 const mediaRef = ref<HTMLImageElement | HTMLVideoElement | null>(null)
 const preferredReducedMotion = usePreferredReducedMotion()
+const disableParallax = inject<Readonly<Ref<boolean>> | undefined>(
+  'cardsScrollDisableParallax',
+  undefined
+)
 
 const { progress } = useScrollProgress(containerRef)
 
@@ -20,7 +26,7 @@ const PARALLAX_FACTOR = 0.2
 const MEDIA_SCALE = 1.15
 
 const mediaTransform = computed(() => {
-  if (!containerRef.value || preferredReducedMotion.value === 'reduce') {
+  if (!containerRef.value || preferredReducedMotion.value === 'reduce' || disableParallax?.value) {
     return ''
   }
 
@@ -30,9 +36,7 @@ const mediaTransform = computed(() => {
 })
 
 const mediaTransitionStyle = computed(() => {
-  return preferredReducedMotion.value === 'reduce'
-    ? ''
-    : 'transition: transform 0.1s ease-out;'
+  return preferredReducedMotion.value === 'reduce' ? '' : 'transition: transform 0.1s ease-out;'
 })
 
 const isVideo = computed(() => {
@@ -41,9 +45,7 @@ const isVideo = computed(() => {
 })
 
 const glowStyle = computed(() => {
-  return props.glow && isVideo.value
-    ? { 'box-shadow': `1rem 1rem 2rem rgba(0, 0, 0, 1)` }
-    : {}
+  return props.glow && isVideo.value ? { 'box-shadow': `1rem 1rem 2rem rgba(0, 0, 0, 1)` } : {}
 })
 
 const ariaLabel = computed(() => {
@@ -56,8 +58,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
     if (videoElement && isVideo.value) {
       if (videoElement.paused) {
         videoElement.play()
-      }
-      else {
+      } else {
         videoElement.pause()
       }
     }
@@ -67,22 +68,19 @@ const handleKeyDown = (event: KeyboardEvent) => {
 let observer: IntersectionObserver | null = null
 
 onMounted(() => {
-  observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const videoElement = mediaRef.value as HTMLVideoElement
-        if (isVideo.value && videoElement) {
-          if (entry.isIntersecting) {
-            videoElement.play()
-          }
-          else {
-            videoElement.currentTime = 0
-            videoElement.pause()
-          }
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const videoElement = mediaRef.value as HTMLVideoElement
+      if (isVideo.value && videoElement) {
+        if (entry.isIntersecting) {
+          videoElement.play()
+        } else {
+          videoElement.currentTime = 0
+          videoElement.pause()
         }
-      })
-    },
-  )
+      }
+    })
+  })
 
   if (containerRef.value) {
     observer.observe(containerRef.value)
@@ -125,7 +123,7 @@ const wrapperClass = computed(() => {
       class="absolute size-full scale-110 blur-[4rem]"
       :style="{ opacity: parseInt(glow) / 100 }"
       aria-hidden="true"
-    >
+    />
     <div
       ref="containerRef"
       :class="wrapperClass"
@@ -146,7 +144,7 @@ const wrapperClass = computed(() => {
           :src="`${media.url}`"
           :alt="media.data.alt"
           class="absolute size-full origin-top object-cover"
-        >
+        />
         <video
           v-else
           ref="mediaRef"
@@ -161,7 +159,7 @@ const wrapperClass = computed(() => {
       <div class="sr-only">
         {{ media.data.description }}
       </div>
-      <slot/>
+      <slot />
     </div>
   </figure>
 </template>

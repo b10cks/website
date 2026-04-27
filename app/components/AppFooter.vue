@@ -3,14 +3,13 @@ import Logo from '~/assets/logo.svg?component'
 import type { B10cksConfig } from '~/b10cks/types'
 import getSocialImage from '~/utils/socialLogos'
 
-const { useB10cksConfig } = useB10cksApi()
-const { config } = await useB10cksConfig<B10cksConfig>()
+const config = inject<Ref<B10cksConfig>>('config')
 
 const year = computed(() => new Date().getFullYear())
 
 const socialLinks = computed(() => {
   return config.value?.socialLinks?.split('\n').map((url) => {
-    return { icon: getSocialImage(url), url }
+    return getSocialImage(url)
   })
 })
 </script>
@@ -22,7 +21,7 @@ const socialLinks = computed(() => {
     role="contentinfo"
     aria-label="Site footer"
   >
-    <div class="bg-grid bg-grid-sm absolute inset-x-0 bottom-0 h-96 mask-t-from-0%"></div>
+    <div class="bg-grid bg-sm absolute inset-x-0 bottom-0 h-96 mask-t-from-0%"></div>
     <section class="content-grid relative space-y-8 py-16">
       <div class="grid w-full gap-8 lg:grid-cols-12">
         <div class="flex flex-col gap-y-6 lg:col-span-3">
@@ -61,13 +60,16 @@ const socialLinks = computed(() => {
           </div>
           <div class="flex gap-x-6 gap-y-4">
             <NuxtLink
-              v-for="{ url, icon } in socialLinks"
+              v-for="{ url, icon, name } in socialLinks"
               :key="url"
               :to="url"
+              :title="name"
               target="_blank"
             >
               <component
                 :is="icon"
+                :aria-label="name"
+                :alt="name"
                 class="h-6 w-6 text-foreground transition-colors duration-300 hover:text-primary"
               />
             </NuxtLink>

@@ -1,22 +1,24 @@
 <script setup lang="ts">
+import type { IBContent } from '@b10cks/client'
+
+import type { B10cksConfig } from '~/b10cks/types'
+
 import type { B10cksPage } from './types'
 
-const props = defineProps<{ block: B10cksPage }>()
+const { useB10cksConfig } = useB10cksApi()
+const { config } = await useB10cksConfig<B10cksConfig>()
 
+const props = defineProps<{ block: B10cksPage; content: IBContent }>()
 defineOptions({
   inheritAttrs: false,
 })
 
-useSeoMeta({
-  title: props.block.meta?.title,
-  ...props.block.meta,
+useB10cksSeo({
+  block: computed(() => props.block),
+  content: computed(() => props.content),
+  metaPath: 'meta',
+  defaultOgImage: config.value?.ogImage,
 })
-
-if (import.meta.server) {
-  watch(props.block, ({ meta }) => {
-    useSeoMeta(meta)
-  })
-}
 </script>
 
 <template>

@@ -7,13 +7,13 @@ const props = defineProps<{ block: B10cksNumberHighlights }>()
 <template>
   <section
     v-editable="block"
-    class="grid gap-12"
+    class="content-narrow grid gap-12"
   >
     <div>
       <p
         v-if="block.subheader"
         v-editable-field="{ id: block.id, field: 'subheader' }"
-        class="mb-4 font-mono text-sm text-accent uppercase"
+        class="mb-6 font-mono text-sm text-accent uppercase"
         :style="{ '--accent': `var(--${block.accent || 'primary'})` }"
       >
         {{ block.subheader }}

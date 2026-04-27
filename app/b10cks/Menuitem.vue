@@ -3,6 +3,7 @@ import type { B10cksMenuitem } from '~/b10cks/types'
 import { NavigationMenuLink } from '~/components/ui/navigation-menu'
 const buildLink = useB10cksLink()
 
+
 defineProps<{ block: B10cksMenuitem; activeClass?: string }>()
 </script>
 
@@ -23,11 +24,19 @@ defineProps<{ block: B10cksMenuitem; activeClass?: string }>()
         />
       </OverdrawnBorder>
       <div class="gap-2">
-        <span
-          v-editable-field="{ id: block.id, field: 'label' }"
-          class="font-medium text-primary"
-          >{{ block.label }}</span
-        >
+        <div class="flex items-center gap-2">
+          <span
+            v-editable-field="{ id: block.id, field: 'label' }"
+            class="flex font-medium text-primary"
+            >{{ block.label }}</span
+          >
+          <span
+            v-editable-field="{ id: block.id, field: 'badge' }"
+            v-if="block.badge"
+            class="flex rounded-md bg-accent px-1 text-[10px]"
+            >{{ block.badge }}</span
+          >
+        </div>
         <p
           class="text-xs tracking-wide text-muted-foreground"
           v-if="block.description"

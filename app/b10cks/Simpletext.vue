@@ -22,7 +22,7 @@ const wrapperClass = computed(() => {
       '3-9': 'col-start-2 col-end-13 md:col-start-2 md:col-end-10 lg:col-start-3 lg:col-end-9',
       '4-10': 'col-start-2 col-end-13 md:col-start-2 md:col-end-10 lg:col-start-4 lg:col-end-10',
       '6-12': 'col-start-2 col-end-13 md:col-start-4 md:col-end-13 lg:col-start-6 lg:col-end-12',
-      '7-13': 'col-start-2 col-end-13 md:col-start-4 md:col-end-13 lg:col-start-7 lg:col-end-13',
+      '7-13': 'col-start-2 col-end-13 md:col-start-4 md:col-end-13 lg:col-start-7 lg:col-end-12',
       '8-14': 'col-start-2 col-end-13 md:col-start-4 md:col-end-13 lg:col-start-8 lg:col-end-14',
     }[props.block.position ?? 'default'],
   ]
@@ -66,6 +66,7 @@ const bodyTextClass = computed(() => [
   <section
     v-editable="block"
     :class="wrapperClass"
+    :style="{ '--accent': `var(--${block.accent || 'muted'})` }"
   >
     <div
       v-if="block.subheader || block.header"
@@ -74,7 +75,7 @@ const bodyTextClass = computed(() => [
       <p
         v-if="block.subheader"
         v-editable-field="{ id: block.id, field: 'subheader' }"
-        :class="['mb-4 font-mono text-sm text-accent uppercase']"
+        :class="['mb-6 font-mono text-sm text-accent uppercase']"
       >
         {{ block.subheader }}
       </p>
