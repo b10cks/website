@@ -16,8 +16,15 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    b10cks: {
+      accessToken: process.env.NUXT_B10CKS_API_TOKEN || '',
+      apiUrl: process.env.NUXT_B10CKS_API_URL || 'https://api.b10cks.com/api',
+    },
     public: {
       appEnv: process.env.NUXT_PUBLIC_APP_ENV,
+      appUrl: process.env.NUXT_PUBLIC_APP_URL,
+      umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID,
+      umamiScriptUrl: process.env.NUXT_PUBLIC_UMAMI_SCRIPT_URL,
     },
   },
 
@@ -46,6 +53,12 @@ export default defineNuxtConfig({
     locales: [
       { code: 'de', language: 'de-AT', name: 'Deutsch' },
       { code: 'en', language: 'en-US', name: 'English' },
+      { code: 'fr', language: 'fr-FR', name: 'Français' },
+      { code: 'it', language: 'it-IT', name: 'Italiano' },
+      { code: 'es', language: 'es-ES', name: 'Español' },
+      { code: 'nl', language: 'nl-NL', name: 'Nederlands' },
+      { code: 'pl', language: 'pl-PL', name: 'Polski' },
+      { code: 'pt', language: 'pt-PT', name: 'Português' },
     ],
   },
 
@@ -66,7 +79,7 @@ export default defineNuxtConfig({
     '*': {
       headers: {
         'Content-Security-Policy':
-          "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://api.b10cks.com; media-src 'self' https://api.b10cks.com; connect-src 'self' https://api.b10cks.com; font-src 'self' data: https:; frame-ancestors https://app.b10cks.com/ https://b10cks.test;",
+          "default-src 'self'; script-src 'self' https://insights.coderscantina.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://api.b10cks.com; media-src 'self' https://api.b10cks.com; connect-src 'self' https://api.b10cks.com https://insights.coderscantina.com; font-src 'self' data: https:; frame-ancestors https://app.b10cks.com/ https://b10cks.test;",
         'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
         'X-Frame-Options': 'SAMEORIGIN',
         'X-Content-Type-Options': 'nosniff',
@@ -74,8 +87,8 @@ export default defineNuxtConfig({
         'Permissions-Policy': 'geolocation=(), microphone=()',
       },
     },
-    // '/': { headers: { 'Cache-Control': 'max-age=180, s-maxage=86400, public' } },
-    // '/**': { headers: { 'Cache-Control': 'max-age=180, s-maxage=86400, public' } },
+    '/': { headers: { 'Cache-Control': 'max-age=180, s-maxage=86400, public' } },
+    '/**': { headers: { 'Cache-Control': 'max-age=180, s-maxage=86400, public' } },
   },
 
   app: {
@@ -114,7 +127,23 @@ export default defineNuxtConfig({
     url: process.env.NUXT_PUBLIC_APP_URL,
   },
 
-  schemaOrg: {},
+  schemaOrg: {
+    identity: {
+      type: 'Organization',
+      name: 'b10cks CMS',
+      url: process.env.NUXT_PUBLIC_APP_URL,
+      logo: '/favicon.svg',
+      sameAs: [
+        'https://b10cks.com',
+        'https://app.b10cks.com',
+        'https://github.com/b10cks',
+        'https://x.com/b10cks_cms',
+        'https://youtube.com/@b10cks_cms',
+      ],
+    },
+    defaults: true,
+    minify: true,
+  },
 
   css: ['~/assets/css/main.css'],
 
