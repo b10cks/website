@@ -1,12 +1,15 @@
 <script setup lang="ts">
 const route = useRoute()
+const { locale } = useI18n()
 const slug = Array.isArray(route.params.slug)
   ? route.params.slug.join('/')
   : route.params.slug || 'home'
 
 const { useContent } = useB10cksApi()
-const { data: content, execute } = useContent(slug, {}, { immediate: false })
-await execute()
+const { data: content } = await useContent(slug, {
+  vid: route.query.b10cks_vid || 'published',
+  language_iso: locale.value,
+})
 
 provide('content', content)
 </script>
@@ -17,8 +20,8 @@ provide('content', content)
       <B10cksComponent
         v-if="content"
         v-bind="{
-          block: { id: content.id, block: content.block, ...content.content },
-          name: content.name,
+          block: { id: content.id, ...content.content },
+          content: content,
         }"
       />
     </NuxtLayout>
