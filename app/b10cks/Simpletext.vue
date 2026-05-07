@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { B10cksSimpletext } from '~/b10cks/types'
 
-const props = defineProps<{ block: B10cksSimpletext }>()
+const props = defineProps<{ block: B10cksSimpletext; isFirst: boolean }>()
 
 const wrapperClass = computed(() => {
   return [
@@ -79,13 +79,14 @@ const bodyTextClass = computed(() => [
       >
         {{ block.subheader }}
       </p>
-      <h2
+      <component
+        :is="isFirst ? 'h1' : 'h2'"
         v-if="block.header"
         v-editable-field="{ id: block.id, field: 'header' }"
         :class="['text-3xl font-bold text-balance text-primary', headerClass]"
       >
         {{ block.header }}
-      </h2>
+      </component>
     </div>
     <div
       v-if="block.bodytext || block.actions?.length"

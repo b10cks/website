@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { B10cksSection } from '@/b10cks/types'
 
-const props = defineProps<{ block: B10cksSection }>()
+const props = defineProps<{ block: B10cksSection; isFirst: boolean }>()
 
 const wrapperClasses = computed(() => [
   'content-full-width relative overflow-x-clip lg:overflow-visible',
@@ -28,9 +28,10 @@ const wrapperClasses = computed(() => [
     />
     <div class="content-grid relative space-y-36 xl:space-y-48">
       <B10cksComponent
-        v-for="item in props.block.content"
+        v-for="(item, index) in props.block.content"
         :key="item.id"
         :block="item"
+        :is-first="isFirst && index === 0"
       />
     </div>
   </section>

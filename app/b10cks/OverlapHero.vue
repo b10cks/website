@@ -1,9 +1,9 @@
 <script setup lang="ts">
-
 import { useElementBounding, usePreferredReducedMotion } from '@vueuse/core'
+
 import type { B10cksOverlapHero } from '~/b10cks/types'
 
-const props = defineProps<{ block: B10cksOverlapHero }>()
+const props = defineProps<{ block: B10cksOverlapHero; isFirst: boolean }>()
 
 const preferredReducedMotion = usePreferredReducedMotion()
 
@@ -18,14 +18,14 @@ const progress = computed(() => {
   if (!overlapRef.value) {
     return 0
   }
-  return Math.max(0, Math.min(1, top.value / (height.value)))
+  return Math.max(0, Math.min(1, top.value / height.value))
 })
 
 const overlapProgress = computed(() => {
   if (!overlapRef.value) {
     return 0
   }
-  return Math.max(0, Math.min(1, 1 - bottom.value / (height.value)))
+  return Math.max(0, Math.min(1, 1 - bottom.value / height.value))
 })
 
 const wrapperStyle = computed(() => {
@@ -62,15 +62,14 @@ const hasOverlap = computed(() => {
         opacity: `calc(1 - var(--progress))`,
       }"
     >
-      <div
-        :class="['content-grid pt-36 xl:pt-48', hasOverlap ? 'pb-36 xl:pb-48' : 'pb-0']"
-      >
+      <div :class="['content-grid pt-36 xl:pt-48', hasOverlap ? 'pb-36 xl:pb-48' : 'pb-0']">
         <B10cksComponent
-          v-for="item in processedBlocks"
+          v-for="(item, i) in processedBlocks"
           :key="item._uid"
           v-editable="item"
           :block="item"
           :style="item.style"
+          :is-first="isFirst && i === 0"
           header-class="text-7xl"
         />
       </div>
@@ -92,6 +91,4 @@ const hasOverlap = computed(() => {
   </section>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

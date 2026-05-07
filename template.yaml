@@ -7,43 +7,43 @@ Description: b10cks Nuxt.js Website with Lambda, S3 and CloudFront
 Parameters:
   DomainName:
     Type: String
-    Description: "The domain name of website"
-    Default: "b10cks.com"
+    Description: 'The domain name of website'
+    Default: 'b10cks.com'
   AddWildcardSubdomains:
     Type: String
-    Description: "Add wildcard subdomains to website"
+    Description: 'Add wildcard subdomains to website'
     Default: True
   AcmCertificateArn:
     Type: String
-    Description: "The certificate ARN for the domain name provided, must be in us-east-1 region"
-    Default: ""
+    Description: 'The certificate ARN for the domain name provided, must be in us-east-1 region'
+    Default: ''
   Client:
     Type: String
-    Default: "b10cks"
+    Default: 'b10cks'
 
   NuxtPublicFrontendUrl:
     Type: String
-    Default: "https://www.b10cks.com"
+    Default: 'https://www.b10cks.com'
   NuxtB10cksAccessToken:
     Type: String
-    Default: ""
+    Default: ''
   NuxtB10cksApiUrl:
     Type: String
-    Default: "https://api.b10cks.com/api"
+    Default: 'https://api.b10cks.com/api'
   NuxtIlumBaseUrl:
     Type: String
-    Default: "https://api.b10cks.com/ilum"
+    Default: 'https://api.b10cks.com/ilum'
   NuxtPublicUmamiWebsiteId:
     Type: String
-    Default: "824064d0-a59f-4db8-99fb-5a4ebc3e61a3"
+    Default: '824064d0-a59f-4db8-99fb-5a4ebc3e61a3'
   NuxtPublicUmamiScriptUrl:
     Type: String
-    Default: "https://insights.coderscantina.com/script.js"
+    Default: 'https://insights.coderscantina.com/script.js'
 
 Conditions:
-  IsDomainProvided: !Not [!Equals [!Ref DomainName, ""]]
-  ShouldAddWildcardSubdomains: !Equals [!Ref AddWildcardSubdomains, "True"]
-  HasClient: !Not [!Equals [!Ref Client, ""]]
+  IsDomainProvided: !Not [!Equals [!Ref DomainName, '']]
+  ShouldAddWildcardSubdomains: !Equals [!Ref AddWildcardSubdomains, 'True']
+  HasClient: !Not [!Equals [!Ref Client, '']]
 
 Globals:
   Function:
@@ -53,7 +53,7 @@ Globals:
     Environment:
       Variables:
         AWS_NODEJS_CONNECTION_REUSE_ENABLED: 1
-        NODE_OPTIONS: "--max-old-space-size=512"
+        NODE_OPTIONS: '--max-old-space-size=512'
 
 Resources:
   NuxtFunction:
@@ -100,14 +100,14 @@ Resources:
               SSEAlgorithm: AES256
       CorsConfiguration:
         CorsRules:
-          - AllowedHeaders: [ ]
+          - AllowedHeaders: []
             AllowedMethods:
-              - "GET"
-              - "HEAD"
+              - 'GET'
+              - 'HEAD'
             AllowedOrigins:
-              - "https://www.b10cks.com"
-              - "https://b10cks.com"
-            ExposedHeaders: [ ]
+              - 'https://www.b10cks.com'
+              - 'https://b10cks.com'
+            ExposedHeaders: []
       Tags:
         - Key: client
           Value: !If [HasClient, !Ref Client, !Ref AWS::StackName]
@@ -154,10 +154,7 @@ Resources:
           EnableAcceptEncodingBrotli: true
           EnableAcceptEncodingGzip: true
           HeadersConfig:
-            HeaderBehavior: whitelist
-            Headers:
-              - 'Accept-Language'
-              - 'CloudFront-Viewer-Country'
+            HeaderBehavior: none
           QueryStringsConfig:
             QueryStringBehavior: whitelist
             QueryStrings:
@@ -203,16 +200,18 @@ Resources:
         IPV6Enabled: true
         Aliases:
           - !If [IsDomainProvided, !Ref DomainName, !Ref AWS::NoValue]
-          - !If [IsDomainProvided, !If [ShouldAddWildcardSubdomains, !Sub '*.${DomainName}', !Ref AWS::NoValue], !Ref AWS::NoValue]
+          - !If [
+              IsDomainProvided,
+              !If [ShouldAddWildcardSubdomains, !Sub '*.${DomainName}', !Ref AWS::NoValue],
+              !Ref AWS::NoValue,
+            ]
         ViewerCertificate:
           Fn::If:
             - IsDomainProvided
-            -
-              AcmCertificateArn: !If [IsDomainProvided, !Ref AcmCertificateArn, !Ref AWS::NoValue]
+            - AcmCertificateArn: !If [IsDomainProvided, !Ref AcmCertificateArn, !Ref AWS::NoValue]
               MinimumProtocolVersion: TLSv1.2_2021
               SslSupportMethod: sni-only
-            -
-              CloudFrontDefaultCertificate: true
+            - CloudFrontDefaultCertificate: true
         OriginGroups:
           Quantity: 1
           Items:
@@ -230,7 +229,7 @@ Resources:
                   - OriginId: nuxt
         Origins:
           - Id: nuxt
-            DomainName: !Select [ 2, !Split [ "/", !GetAtt NuxtFunctionUrl.FunctionUrl ] ]
+            DomainName: !Select [2, !Split ['/', !GetAtt NuxtFunctionUrl.FunctionUrl]]
             CustomOriginConfig:
               HTTPSPort: 443
               OriginProtocolPolicy: https-only
@@ -255,7 +254,7 @@ Resources:
             - OPTIONS
           TargetOriginId: s3ThenNuxt
           ViewerProtocolPolicy: redirect-to-https
-          CachePolicyId: !Ref NuxtCachePolicy
+          CachePolicyId: !Ref NuxtApiCachePolicy
           OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac # Managed-AllViewerExceptHostHeader
           # Create custom policy to allow storyblok editor
           # ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03  # Managed-SecurityHeadersPolicy
@@ -275,6 +274,46 @@ Resources:
             CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # Managed-CachingOptimized
             OriginRequestPolicyId: 88a5eaf4-2fd4-4709-b370-b4c650ea3fcf # Managed-CORS-S3Origin
             ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03 # Managed-SecurityHeadersPolicy
+
+          - PathPattern: /??/*
+            TargetOriginId: nuxt
+            Compress: true
+            AllowedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+              - PUT
+              - POST
+              - PATCH
+              - DELETE
+            CachedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: !Ref NuxtCachePolicy
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac # Managed-AllViewerExceptHostHeader
+            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+
+          - PathPattern: /??
+            TargetOriginId: nuxt
+            Compress: true
+            AllowedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+              - PUT
+              - POST
+              - PATCH
+              - DELETE
+            CachedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: !Ref NuxtCachePolicy
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac # Managed-AllViewerExceptHostHeader
+            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
 
           - PathPattern: /api/*
             TargetOriginId: nuxt
@@ -307,14 +346,19 @@ Resources:
 
 Outputs:
   S3Bucket:
-    Description: "The S3 bucket that contains static files"
+    Description: 'The S3 bucket that contains static files'
     Value: !Ref S3Bucket
   CloudFrontDistribution:
-    Description: "The CloudFront distribution in front of the S3 bucket"
+    Description: 'The CloudFront distribution in front of the S3 bucket'
     Value: !Ref CloudFrontDistribution
   WebsiteUrl:
-    Description: "The website URL"
-    Value: !If [IsDomainProvided, !Sub "https://www.${DomainName}/", !Sub "https://${CloudFrontDistribution.DomainName}/"]
+    Description: 'The website URL'
+    Value:
+      !If [
+        IsDomainProvided,
+        !Sub 'https://www.${DomainName}/',
+        !Sub 'https://${CloudFrontDistribution.DomainName}/',
+      ]
   ApplicationLog:
-    Description: "The CloudWatch log group where application log are saved"
-    Value: !Sub "/aws/lambda/${NuxtFunction}"
+    Description: 'The CloudWatch log group where application log are saved'
+    Value: !Sub '/aws/lambda/${NuxtFunction}'

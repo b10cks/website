@@ -16,28 +16,38 @@ if (config.umamiWebsiteId && config.umamiScriptUrl) {
 useSchemaOrg({
   '@type': 'Product',
   name: 'b10cks CMS',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.7',
+    reviewCount: '11',
+  },
   offers: [
     {
+      availability: 'https://schema.org/InStock',
       name: 'Free',
       price: 0,
       priceCurrency: 'EUR',
     },
     {
+      availability: 'https://schema.org/InStock',
       name: 'Essential',
       price: 25,
       priceCurrency: 'EUR',
     },
     {
+      availability: 'https://schema.org/InStock',
       name: 'Growth',
       price: 75,
       priceCurrency: 'EUR',
     },
     {
+      availability: 'https://schema.org/InStock',
       name: 'Pro',
       price: 175,
       priceCurrency: 'EUR',
     },
     {
+      availability: 'https://schema.org/InStock',
       name: 'Scale',
       price: 350,
       priceCurrency: 'EUR',

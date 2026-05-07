@@ -4,6 +4,7 @@ import type { B10cksConfig } from '~/b10cks/types'
 
 import { NavigationMenu, NavigationMenuList } from './ui/navigation-menu'
 
+const { locale } = useI18n()
 const config = inject<Ref<B10cksConfig>>('config')
 
 const showMenu = ref(false)
@@ -22,7 +23,7 @@ const menuOverlayClasses = computed(() => ({ 'translate-x-full': !showMenu.value
     <div class="content-grid">
       <div class="flex items-center gap-6">
         <NuxtLink
-          to="/"
+          :to="`/${locale}`"
           :aria-label="`${config.siteName} - Homepage`"
           class="shrink-0 rounded bg-secondary/20 p-2"
         >
@@ -36,6 +37,7 @@ const menuOverlayClasses = computed(() => ({ 'translate-x-full': !showMenu.value
           class="hidden items-center gap-6 md:flex"
           aria-label="Main navigation"
           :viewport="false"
+          :unmount-on-hide="false"
         >
           <NavigationMenuList>
             <B10cksComponent

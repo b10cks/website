@@ -2,6 +2,7 @@
 import Logo from '~/assets/logo.svg?component'
 import type { B10cksConfig } from '~/b10cks/types'
 import getSocialImage from '~/utils/socialLogos'
+const { locale } = useI18n()
 
 const config = inject<Ref<B10cksConfig>>('config')
 
@@ -26,7 +27,7 @@ const socialLinks = computed(() => {
       <div class="grid w-full gap-8 lg:grid-cols-12">
         <div class="flex flex-col gap-y-6 lg:col-span-3">
           <NuxtLink
-            :to="'/'"
+            :to="`/${locale}`"
             :aria-label="`${config?.siteName} - To Home`"
             class="shrink-0 text-primary"
           >
