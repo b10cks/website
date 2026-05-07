@@ -1,8 +1,10 @@
 <script setup lang="ts">
 const config = useRuntimeConfig().public
+const localeHead = useLocaleHead()
 
 if (config.umamiWebsiteId && config.umamiScriptUrl) {
   useHead({
+    htmlAttrs: localeHead.value.htmlAttrs,
     script: [
       {
         defer: true,
@@ -10,6 +12,10 @@ if (config.umamiWebsiteId && config.umamiScriptUrl) {
         'data-website-id': config.umamiWebsiteId,
       },
     ],
+  })
+} else {
+  useHead({
+    htmlAttrs: localeHead.value.htmlAttrs,
   })
 }
 
