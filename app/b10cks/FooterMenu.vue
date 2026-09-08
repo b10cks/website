@@ -9,12 +9,12 @@ defineProps<{ block: B10cksFooterMenu }>()
     <div
       v-if="block.header"
       v-editable-field="{ id: block.id, field: 'header' }"
-      class="mb-4 font-mono text-xs tracking-widest text-muted-foreground uppercase"
+      class="mb-5 font-mono text-xs tracking-widest text-muted-foreground uppercase"
     >
       {{ block.header }}
     </div>
     <nav
-      class="flex flex-col gap-2"
+      class="flex flex-col gap-3"
       :aria-label="block.header"
     >
       <B10cksComponent

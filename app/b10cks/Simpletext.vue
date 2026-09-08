@@ -5,6 +5,7 @@ const props = defineProps<{ block: B10cksSimpletext; isFirst: boolean }>()
 
 const wrapperClass = computed(() => {
   return [
+    'rail-pad',
     {
       '': '',
       left: 'text-left',
@@ -40,19 +41,19 @@ const buttonClass = computed(() => {
 const headerClass = computed(
   () =>
     ({
-      sm: 'text-2xl',
-      md: 'text-3xl',
-      lg: 'text-5xl',
-      xl: 'text-7xl',
+      sm: 'text-2xl leading-[1.2]',
+      md: 'text-3xl leading-[1.15]',
+      lg: 'text-[clamp(30px,3.8vw,54px)] leading-[1.09]',
+      xl: 'text-[clamp(34px,6.3vw,88px)] leading-[1.04]',
     })[props.block.size || 'md']
 )
 
 const bodyTextClass = computed(() => [
   {
-    sm: 'text-base',
-    md: 'text-base',
-    lg: 'text-lg',
-    xl: 'text-2xl',
+    sm: 'text-base leading-[1.8]',
+    md: 'text-[17px] leading-[1.8]',
+    lg: 'text-[17px] leading-[1.8]',
+    xl: 'text-[19px] leading-[1.8]',
   }[props.block.size || 'md'],
   {
     left: '',
@@ -60,13 +61,28 @@ const bodyTextClass = computed(() => [
     right: 'ml-auto',
   }[props.block.align ?? 'left'],
 ])
+
+const headerParts = computed(() => {
+  const header = props.block.header
+  const highlight = props.block.highlight?.trim()
+  if (!header || !highlight) return null
+
+  const at = header.indexOf(highlight)
+  if (at === -1) return null
+
+  return {
+    before: header.slice(0, at),
+    match: header.slice(at, at + highlight.length),
+    after: header.slice(at + highlight.length),
+  }
+})
 </script>
 
 <template>
   <section
     v-editable="block"
     :class="wrapperClass"
-    :style="{ '--accent': `var(--${block.accent || 'muted'})` }"
+    :style="block.accent ? { '--accent': `var(--${block.accent})` } : undefined"
   >
     <div
       v-if="block.subheader || block.header"
@@ -75,7 +91,7 @@ const bodyTextClass = computed(() => [
       <p
         v-if="block.subheader"
         v-editable-field="{ id: block.id, field: 'subheader' }"
-        :class="['mb-6 font-mono text-sm text-accent uppercase']"
+        :class="[block.eyebrowStyle === 'accent' ? 'eyebrow-accent' : 'eyebrow', 'mb-7']"
       >
         {{ block.subheader }}
       </p>
@@ -83,13 +99,20 @@ const bodyTextClass = computed(() => [
         :is="isFirst ? 'h1' : 'h2'"
         v-if="block.header"
         v-editable-field="{ id: block.id, field: 'header' }"
-        :class="['text-3xl font-bold text-balance text-primary', headerClass]"
+        :class="[
+          'font-medium tracking-[-0.045em] text-balance whitespace-pre-line text-primary',
+          headerClass,
+        ]"
       >
-        {{ block.header }}
+        <template v-if="headerParts"
+          >{{ headerParts.before }}<span class="measured-word">{{ headerParts.match }}</span
+          >{{ headerParts.after }}</template
+        >
+        <template v-else>{{ block.header }}</template>
       </component>
     </div>
     <div
-      v-if="block.bodytext || block.actions?.length"
+      v-if="block.bodytext || block.actions?.length || block.note"
       :class="[block.layout === 'side' ? 'md:col-span-1' : '']"
     >
       <Markdown
@@ -100,7 +123,7 @@ const bodyTextClass = computed(() => [
       />
       <div
         v-if="block.actions?.length"
-        :class="['flex flex-wrap gap-4', buttonClass, block.bodytext?.length ? 'mt-12' : '']"
+        :class="['flex flex-wrap gap-4', buttonClass, block.bodytext?.length ? 'mt-9' : '']"
       >
         <B10cksComponent
           v-for="btn in block.actions"
@@ -108,8 +131,13 @@ const bodyTextClass = computed(() => [
           :block="btn"
         />
       </div>
+      <p
+        v-if="block.note"
+        v-editable-field="{ id: block.id, field: 'note' }"
+        class="mt-6 font-mono text-xs leading-[1.8] text-muted-foreground"
+      >
+        {{ block.note }}
+      </p>
     </div>
   </section>
 </template>
-
-<style scoped></style>

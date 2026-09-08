@@ -3,6 +3,7 @@ import type { B10cksSideBySide } from '~/b10cks/types'
 
 const props = defineProps<{ block: B10cksSideBySide }>()
 const isFullWidth = computed(() => props.block.fullA)
+const isEven = computed(() => props.block.split === 'even')
 const orientation = computed(() => props.block.orientation || 'a-b')
 
 const columnClasses = computed(() => {
@@ -17,6 +18,17 @@ const columnClasses = computed(() => {
     },
   }
 
+  const evenClasses = {
+    a: {
+      'a-b': 'col-span-12 md:col-span-6',
+      'b-a': 'col-span-12 md:order-2 md:col-start-7 md:col-end-13',
+    },
+    b: {
+      'a-b': 'col-span-12 md:col-start-7 md:col-end-13',
+      'b-a': 'col-span-12 md:order-1 md:col-span-6',
+    },
+  }
+
   const fullWidthClasses = {
     a: {
       'a-b': 'md:scale-125 md:-translate-x-1/4',
@@ -28,13 +40,21 @@ const columnClasses = computed(() => {
     },
   }
 
+  if (isEven.value) {
+    return {
+      a: ['min-w-0 md:self-stretch md:content-center', evenClasses.a[orientation.value]],
+      b: ['z-10 min-w-0 md:self-stretch md:content-center', evenClasses.b[orientation.value]],
+    }
+  }
+
   return {
     a: [
+      'min-w-0',
       baseClasses.a[orientation.value],
       isFullWidth.value ? fullWidthClasses.a[orientation.value] : '',
     ],
     b: [
-      'z-10 md:content-center space-y-12',
+      'z-10 min-w-0 space-y-12 md:content-center',
       baseClasses.b[orientation.value],
       isFullWidth.value ? fullWidthClasses.b[orientation.value] : '',
     ],
@@ -48,11 +68,12 @@ const processedColumnB = useProcessedBlocks(() => props.block.columnB)
 <template>
   <section
     v-editable="block"
-    :class="[isFullWidth ? 'content-full-width overflow-x-clip' : '']"
+    :class="[isFullWidth ? 'content-full-width overflow-x-clip' : '', isEven ? 'plate-host' : '']"
   >
     <div
       :class="[
-        'space-y-12 md:gap-6 md:space-y-0',
+        'space-y-12 md:space-y-0',
+        isEven ? 'md:gap-0' : 'md:gap-6',
         isFullWidth ? 'content-grid items-center' : 'grid md:grid-cols-12',
       ]"
     >

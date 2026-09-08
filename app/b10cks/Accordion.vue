@@ -3,9 +3,7 @@ import type { B10cksAccordion, B10cksFaq } from '~/b10cks/types'
 
 defineProps<{ block: B10cksAccordion }>()
 
-
 const activeItems = ref<string[]>([])
-
 
 const toggleItem = (item: B10cksFaq) => {
   if (activeItems.value.includes(item.id)) {
@@ -15,11 +13,9 @@ const toggleItem = (item: B10cksFaq) => {
   }
 }
 
-
 const isActive = (item: B10cksFaq): boolean => {
   return activeItems.value.includes(item.id)
 }
-
 
 const enter = (element: HTMLElement): void => {
   element.style.width = getComputedStyle(element).width
@@ -27,19 +23,15 @@ const enter = (element: HTMLElement): void => {
   element.style.visibility = 'hidden'
   element.style.height = 'auto'
 
-
   const height = getComputedStyle(element).height
-
 
   element.style.width = ''
   element.style.position = ''
   element.style.visibility = ''
   element.style.height = '0'
 
-
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   getComputedStyle(element).height
-
 
   requestAnimationFrame(() => {
     element.style.height = height
@@ -47,14 +39,11 @@ const enter = (element: HTMLElement): void => {
   })
 }
 
-
 const leave = (element: HTMLElement) => {
   element.style.height = getComputedStyle(element).height
 
-
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   getComputedStyle(element).height
-
 
   requestAnimationFrame(() => {
     element.style.height = '0'
@@ -66,25 +55,24 @@ const leave = (element: HTMLElement) => {
 <template>
   <div
     v-editable="block"
-    class="grid gap-4 md:grid-cols-2"
+    class="rail-pad grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16"
   >
-    <div class="md:sticky md:top-20 md:col-span-1 md:mb-0 md:h-fit">
-      <h2
-        v-editable-field="{ id: block.id, field: 'header' }"
-        class="font-mono text-sm text-pretty text-accent uppercase"
-      >
-        {{ block.header }}
-      </h2>
-    </div>
+    <h2
+      v-if="block.header"
+      v-editable-field="{ id: block.id, field: 'header' }"
+      class="text-[clamp(26px,2.6vw,33px)] leading-[1.15] font-medium tracking-[-0.045em] text-balance text-primary"
+    >
+      {{ block.header }}
+    </h2>
     <div
       role="list"
       :aria-label="block.header"
     >
       <div
-        v-for="(item, index) in block?.items"
-        :key="index"
+        v-for="item in block?.items"
+        :key="item.id"
         v-editable="item"
-        class="border-b"
+        class="border-b border-border-strong first:border-t"
         role="listitem"
       >
         <SchemaOrgQuestion
@@ -92,23 +80,22 @@ const leave = (element: HTMLElement) => {
           :answer="item.answer"
         />
         <button
-          class="flex w-full cursor-pointer items-center py-6"
+          class="flex w-full cursor-pointer items-start justify-between gap-6 py-7 text-left"
           :aria-expanded="isActive(item)"
           :aria-controls="`accordion-${item.id}`"
           @click="toggleItem(item)"
         >
           <h3
             v-editable-field="{ id: item.id, field: 'question' }"
-            class="text-left font-semibold text-balance text-primary"
+            class="text-[17px] font-medium text-balance text-primary"
           >
             {{ item.question }}
           </h3>
-          <Icon
-            name="lucide:chevron-down"
-            class="ml-auto size-6 transition-transform duration-300 ease-in-out"
-            :class="{ 'rotate-180': isActive(item) }"
+          <span
             aria-hidden="true"
-          />
+            class="shrink-0 font-mono text-[17px] leading-[1.5] text-muted-foreground"
+            >{{ isActive(item) ? '−' : '+' }}</span
+          >
         </button>
         <transition
           enter-active-class="transition-all duration-300 ease-out"
@@ -122,7 +109,7 @@ const leave = (element: HTMLElement) => {
             class="overflow-hidden"
           >
             <Markdown
-              class="prose max-w-prose pb-6"
+              class="prose max-w-prose pr-6 pb-7 text-base leading-[1.8]"
               :content="item.answer"
             />
           </div>

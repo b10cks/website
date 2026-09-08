@@ -24,13 +24,15 @@ useB10cksSeo({
 <template>
   <main
     v-editable="block"
-    class="content-grid mb-24 space-y-24 xl:mb-48 xl:space-y-48 [&>:first-child:not(.content-full-width)]:mt-48"
+    class="content-grid relative isolate [&>:first-child:not(.content-full-width)]:mt-16"
   >
     <B10cksComponent
       v-for="(b, i) in block.body"
       :key="b.id"
       :block="b"
       :is-first="i === 0"
+      :joined-below="block.body?.[i + 1]?.top === true"
     />
+    <PageFrame corners="top" />
   </main>
 </template>

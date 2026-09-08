@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useWindowScroll } from '@vueuse/core'
+
 import Logo from '~/assets/logo.svg?component'
 import type { B10cksConfig } from '~/b10cks/types'
 
@@ -13,11 +15,19 @@ const toggleMenu = () => {
 }
 
 const menuOverlayClasses = computed(() => ({ 'translate-x-full': !showMenu.value }))
+
+const { y } = useWindowScroll()
+const isScrolled = computed(() => y.value > 8)
 </script>
 
 <template>
   <header
-    class="sticky top-0 z-40 overflow-x-clip py-4"
+    :class="[
+      'sticky top-0 z-40 overflow-x-clip border-b py-4 transition-all duration-300 ease-butter',
+      isScrolled
+        ? 'border-border-strong bg-background/95 backdrop-blur-sm'
+        : 'border-transparent bg-transparent',
+    ]"
     aria-label="site header"
   >
     <div class="content-grid">
