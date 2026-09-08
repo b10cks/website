@@ -1,9 +1,7 @@
 <script setup lang="ts">
-
 import type { B10cksDefinitionItem } from '~/b10cks/types'
 
 defineProps<{ block: B10cksDefinitionItem }>()
-
 </script>
 
 <template>
@@ -13,7 +11,7 @@ defineProps<{ block: B10cksDefinitionItem }>()
   >
     <dt
       v-editable-field="{ id: block.id, field: 'term' }"
-      class="text-right text-sm font-semibold leading-6 text-gray-600 md:leading-8"
+      class="text-right text-sm leading-6 font-semibold text-gray-600 md:leading-8"
     >
       {{ block.term }}
     </dt>
@@ -28,6 +26,4 @@ defineProps<{ block: B10cksDefinitionItem }>()
   </dl>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

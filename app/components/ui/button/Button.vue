@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { cn } from '@/utils/cn'
 import type { PrimitiveProps } from 'reka-ui'
 import { Primitive } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+
+import { cn } from '@/utils/cn'
+
 import type { ButtonVariants } from '.'
 import { buttonVariants } from '.'
 

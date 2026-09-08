@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import type { B10cksMediaContainer } from '~/b10cks/types'
 
 const props = defineProps<{ block: B10cksMediaContainer }>()
@@ -30,7 +29,7 @@ const cornerBugPosition = computed(() => {
         :src="`${block.cornerBug.url}`"
         :alt="block.cornerBug.data?.alt"
         class="h-6"
-      >
+      />
     </div>
   </ParallaxContainer>
 </template>

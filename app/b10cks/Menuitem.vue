@@ -3,7 +3,6 @@ import type { B10cksMenuitem } from '~/b10cks/types'
 import { NavigationMenuLink } from '~/components/ui/navigation-menu'
 const buildLink = useB10cksLink()
 
-
 defineProps<{ block: B10cksMenuitem; activeClass?: string }>()
 </script>
 

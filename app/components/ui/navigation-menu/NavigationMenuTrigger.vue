@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { cn } from '@/utils/cn'
 import { reactiveOmit } from '@vueuse/core'
 import type { NavigationMenuTriggerProps } from 'reka-ui'
 import { NavigationMenuTrigger, useForwardProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+
+import { cn } from '@/utils/cn'
+
 import { navigationMenuTriggerStyle } from '.'
 
 const props = defineProps<NavigationMenuTriggerProps & { class?: HTMLAttributes['class'] }>()
