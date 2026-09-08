@@ -28,10 +28,19 @@ const gridClass = computed(
       :key="item.id"
       v-editable="item"
       class="wash-band fx-item fx-fade flex items-center justify-center gap-2 bg-background px-4 py-8 text-center font-mono text-xs tracking-wider text-foreground uppercase"
-      :style="{ '--fx-i': index }"
+      :style="{
+        '--fx-i': index,
+        ...(item.accent ? { '--accent': `var(--${item.accent})` } : {}),
+      }"
     >
+      <Icon
+        v-if="item.icon"
+        :name="item.icon"
+        aria-hidden="true"
+        class="size-4 shrink-0 text-accent"
+      />
       <span
-        v-if="marker"
+        v-else-if="marker"
         aria-hidden="true"
         class="text-accent"
         >{{ marker }}</span

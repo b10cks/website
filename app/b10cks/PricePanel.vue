@@ -23,11 +23,6 @@ const features = computed(() =>
     :data-visible="isVisible"
     :style="block.accent ? { '--accent': `var(--${block.accent})` } : undefined"
   >
-    <div
-      aria-hidden="true"
-      class="bg-stripes absolute inset-y-0 right-0 w-3 border-l border-border"
-    />
-
     <p
       v-if="block.eyebrow"
       v-editable-field="{ id: block.id, field: 'eyebrow' }"
@@ -42,13 +37,13 @@ const features = computed(() =>
     >
       <span
         v-editable-field="{ id: block.id, field: 'price' }"
-        class="text-6xl leading-[1.05] font-medium tracking-[-0.055em] text-primary lg:text-[88px]"
+        class="text-8xl font-semibold tracking-[-0.055em] text-primary"
         >{{ block.price }}</span
       >
       <span
         v-if="block.priceNote"
         v-editable-field="{ id: block.id, field: 'priceNote' }"
-        class="font-mono text-xs text-foreground sm:text-[13px]"
+        class="font-mono text-xs text-foreground"
         >{{ block.priceNote }}</span
       >
     </p>
@@ -91,7 +86,6 @@ const features = computed(() =>
       style="--fx-i: 4"
     >
       {{ block.linkLabel }}
-      <span aria-hidden="true">↗</span>
     </NuxtLink>
   </div>
 </template>

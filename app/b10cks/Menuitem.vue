@@ -7,7 +7,7 @@ defineProps<{ block: B10cksMenuitem; activeClass?: string }>()
 </script>
 
 <template>
-  <NavigationMenuLink>
+  <NavigationMenuLink as-child>
     <NuxtLink
       v-editable="block"
       v-bind="buildLink(block.link)"

@@ -579,7 +579,7 @@ export interface B10cksSection extends B10cksItem {
   bottom?: boolean
   gutter?: 'none' | 'hatch'
   content?: Array<B10cksItem>
-  padding?: 'sm' | 'md' | 'lg' | 'xl'
+  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl'
   background?: B10cksBackground[]
   coordinateLeft?: string
   coordinateRight?: string
@@ -830,7 +830,9 @@ export interface B10cksIconCards extends B10cksItem {
 }
 
 export interface B10cksChip extends B10cksItem {
+  icon?: string
   label: string
+  accent?: 'accent-1' | 'accent-2' | 'accent-3' | 'accent-4' | 'accent-5'
 }
 
 export interface B10cksCtaBand extends B10cksItem {

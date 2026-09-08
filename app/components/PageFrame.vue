@@ -1,27 +1,18 @@
-<script setup lang="ts">
-withDefaults(defineProps<{ corners?: 'top' | 'bottom' | 'both' | 'none' }>(), { corners: 'both' })
-</script>
-
 <template>
+  <!--
+    The page drawing, pinned to the viewport rather than to the document: hatched margins, content
+    rails and the outer rule pair all run the full screen height and scroll with nothing. Painted
+    from the layout so it also fills the strip behind the sticky header, which an in-flow frame
+    inside <main> left blank.
+  -->
   <div
-    class="frame-layer content-full-width content-grid -z-10"
+    class="frame-layer content-full-width content-grid fixed -z-10"
     aria-hidden="true"
   >
     <div class="col-gutter-left bg-stripes" />
     <div class="col-gutter-right bg-stripes" />
 
     <div class="frame-rails" />
-
-    <div class="relative">
-      <template v-if="corners === 'top' || corners === 'both'">
-        <span class="reg-mark reg-mark-corner reg-mark-tl" />
-        <span class="reg-mark reg-mark-corner reg-mark-tr" />
-      </template>
-      <template v-if="corners === 'bottom' || corners === 'both'">
-        <span class="reg-mark reg-mark-corner reg-mark-bl" />
-        <span class="reg-mark reg-mark-corner reg-mark-br" />
-      </template>
-    </div>
 
     <div class="page-frame content-full-width">
       <div class="page-frame-edge left-0 border-r" />

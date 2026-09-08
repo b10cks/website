@@ -76,7 +76,7 @@ const { elRef, isVisible } = useOnceVisible()
       </NuxtLink>
     </div>
 
-    <div class="insights-track min-w-0">
+    <div class="insights-track min-w-0 border-x border-dashed">
       <ul
         tabindex="0"
         role="group"

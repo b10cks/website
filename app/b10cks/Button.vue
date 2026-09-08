@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
-
 import type { B10cksButton } from '~/b10cks/types'
 
 const props = defineProps<{ block: B10cksButton }>()

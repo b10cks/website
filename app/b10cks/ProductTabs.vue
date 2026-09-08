@@ -54,7 +54,7 @@ function onKeydown(event: KeyboardEvent) {
       <div
         role="tablist"
         :aria-label="block.noteLeft || undefined"
-        class="flex max-w-full overflow-x-auto border-b border-border-strong"
+        class="flex max-w-full overflow-x-auto"
         @keydown="onKeydown"
       >
         <button
@@ -70,10 +70,11 @@ function onKeydown(event: KeyboardEvent) {
           :style="tab.accent ? { '--accent': `var(--${tab.accent})` } : undefined"
           :class="[
             'relative flex shrink-0 cursor-pointer items-center gap-2.5 px-4 py-3.5 font-mono text-xs tracking-wider whitespace-nowrap uppercase transition-colors duration-200 ease-butter focus-visible:outline-1 focus-visible:-outline-offset-1 sm:px-[22px] sm:text-[13px]',
-            'after:absolute after:inset-x-0 after:-bottom-px after:h-px after:transition-colors after:duration-200',
+            'after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-[var(--accent)]',
+            'after:transition-[transform,background-color] after:duration-300 after:ease-butter',
             index === activeIndex
-              ? 'tab-selected text-primary after:bg-[var(--accent)]'
-              : 'text-muted-foreground after:bg-transparent hover:text-primary hover:after:bg-border-strong',
+              ? 'tab-selected text-primary after:scale-x-100'
+              : 'text-muted-foreground after:scale-x-0 hover:text-primary hover:after:scale-x-100 hover:after:bg-border-strong',
           ]"
           @click="activeIndex = index"
         >

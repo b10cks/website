@@ -33,6 +33,6 @@ useB10cksSeo({
       :is-first="i === 0"
       :joined-below="block.body?.[i + 1]?.top === true"
     />
-    <PageFrame corners="top" />
+    <FrameCorners edge="top" />
   </main>
 </template>

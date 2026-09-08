@@ -60,6 +60,7 @@ const isScrolled = computed(() => y.value > 8)
         </NavigationMenu>
         <div class="ml-auto flex items-center gap-4">
           <div class="hidden items-center gap-4 sm:flex">
+            <GithubStars class="hidden md:inline-flex" />
             <B10cksComponent
               v-for="action in config.actions"
               :key="action.id"

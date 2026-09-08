@@ -58,28 +58,28 @@
   --color-gray-900: oklch(0.206 0.008 277.83);
   --color-gray-950: oklch(0.151 0.004 285.34);
 
-  --background: oklch(0.151 0.004 285.34);
-  --foreground: oklch(0.81 0.015 278.9);
-  --card: oklch(0.206 0.008 277.83);
+  --background: var(--color-gray-950);
+  --foreground: var(--color-gray-400);
+  --card: var(--color-gray-900);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.206 0.008 277.83);
-  --popover-foreground: oklch(0.652 0.032 278.37);
-  --primary: oklch(0.958 0.004 271.37);
-  --primary-foreground: oklch(0.206 0.008 277.83);
-  --secondary: oklch(0.304 0.018 277.6);
-  --secondary-foreground: oklch(0.958 0.004 271.37);
-  --muted: oklch(0.477 0.032 277.85);
-  --muted2: oklch(0.235 0.012 277.72);
-  --elevated: oklch(0.235 0.012 277.72);
-  --muted-foreground: oklch(0.73 0.018 278.37);
-  --accent: oklch(0.304 0.018 277.6);
-  --accent-foreground: oklch(0.958 0.004 271.37);
+  --popover: var(--color-gray-900);
+  --popover-foreground: var(--color-gray-400);
+  --primary: var(--color-gray-50);
+  --primary-foreground: var(--color-gray-900);
+  --secondary: var(--color-gray-800);
+  --secondary-foreground: var(--color-gray-50);
+  --muted: var(--color-gray-600);
+  --muted2: var(--color-gray-850);
+  --elevated: var(--color-gray-850);
+  --muted-foreground: var(--color-gray-500);
+  --accent: var(--color-gray-800);
+  --accent-foreground: var(--color-gray-50);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 12%);
   --border-strong: oklch(1 0 0 / 21%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --accent-1: oklch(0.667 0.161 245.54);
+  --accent-1: var(--color-blue-500);
   --accent-2: oklch(0.696 0.17 162.48);
   --accent-3: oklch(0.769 0.188 70.08);
   --accent-4: oklch(0.627 0.265 303.9);
@@ -117,35 +117,9 @@
   --color-chart-4: var(--accent-4);
   --color-chart-5: var(--accent-5);
 
-  /*
-   * The opaque twin of `--color-border-strong`: the same 16% white, pre-composited over the page
-   * background. A translucent hairline drawn where another line already runs composites with it
-   * and doubles in brightness; this one paints over it and stays hairline-weight. Used wherever a
-   * surface's edge lands exactly on a page rail.
-   */
   --color-line: color-mix(in oklab, oklch(1 0 0) 21%, var(--background));
 }
 
-/*
- * The drawing system.
- *
- * One texture, one ink: the diagonal stripes are the only pattern the page draws — margins,
- * bands, dividers, and CMS backgrounds all share them, so every textured surface reads as the
- * same drawing paper. `--stripe-ink` is their single alpha.
- *
- * `--pattern-size` is the stripe tile size; `.bg-sm` / `.bg-md` / `.bg-lg` override it.
- *
- * `--rail-pad` is the inset between a rail and the text inside it. Content that touches the rail
- * reads as an accident; every text block claims this padding via `.rail-pad`, while cell grids
- * run flush and take the inset on their cells instead. It scales with the viewport rather than
- * sitting at a fixed 24px: the inset has to grow with the column, or a 1280px measure ends up
- * with the same lead-in as a phone.
- *
- * `--section-space` is the vertical rhythm between one section's content and its boundary. One
- * value for the whole page, so no section invents its own idea of how much air it deserves.
- *
- * `--page-margin` is the flat strip left outside the *outer* frame — see `.page-frame`.
- */
 @theme {
   --stripe-ink: oklch(1 0 0 / 15%);
   --pattern-size: 14px;
@@ -158,13 +132,6 @@
 @layer base {
   :root {
     --grid-margin: 0px;
-
-    /*
-     * The rails sit on this column's edges, so its width is what decides how much hatched margin
-     * the page has. At 1296px the column was ~92% of a laptop viewport and the margins collapsed
-     * to a 58px sliver — the frame read as a box drawn around the whole screen rather than as a
-     * drawing with paper around it.
-     */
     --content-max-width: 1280px;
 
     @apply lg:[--grid-margin:3rem];
@@ -182,30 +149,6 @@
     grid-area: 1/1;
   }
 
-  /*
-   * Diagonal hairline stripes — the "drawing paper" texture that fills the page margins and the
-   * bands between sections, and the `stripes` option editors pick in the CMS. One pattern for
-   * both: the frame used to draw its own `.bg-hatch` while blocks drew wide-band `.bg-stripes`,
-   * so the same surface read two different ways depending on who painted it.
-   *
-   * `-45deg` rather than `45deg`: the bands run perpendicular to the gradient line, so a positive
-   * angle draws them descending to the right. These ascend.
-   *
-   * Two details that are the difference between "hatch" and "screen-door artefact":
-   *
-   * 1. `background-size` tiles a small square instead of letting the gradient span the element.
-   *    The page margins are one element several thousand pixels tall; painted as a single
-   *    gradient that is a multi-megapixel image for the rasteriser to resolve on every paint,
-   *    which is what made the margins strobe in Firefox. A 14px tile costs nothing. It repeats
-   *    seamlessly because the stripe period along x is exactly the tile width: the repeat is 50%
-   *    of a gradient line that runs 14·√2 across the tile, i.e. 9.9px perpendicular, whose
-   *    horizontal period is 9.9·√2 = 14px.
-   *
-   * 2. The ink stops at 1px but the transparency does not start until 1.5px. That half-pixel ramp
-   *    gives the rasteriser something to anti-alias into; with a hard 1px edge a 45° hairline
-   *    snaps to the pixel grid differently along its length and the whole field crawls and beats
-   *    against itself.
-   */
   .bg-stripes {
     background-image: repeating-linear-gradient(
       -45deg,
@@ -217,10 +160,6 @@
     background-size: var(--pattern-size) var(--pattern-size);
   }
 
-  /*
-   * Inset from the rails. Text that runs flush to a rail reads as a layout bug rather than as a
-   * drawn frame, so every prose-ish block claims this; cell grids stay flush and pad their cells.
-   */
   .rail-pad {
     padding-inline: var(--rail-pad);
   }
@@ -240,11 +179,6 @@
     mask-image: radial-gradient(125% 125% at 50% 90%, transparent 40%, #000 80%);
   }
 
-  /*
-   * The stripe size scale. These set a variable rather than `background-size` directly, so `md`
-   * can be the value the stripes already default to — a size modifier you can state explicitly
-   * without it being a special case.
-   */
   .bg-sm {
     --pattern-size: 8px;
   }
@@ -257,14 +191,6 @@
     --pattern-size: 24px;
   }
 
-  /*
-   * The 12-column content grid, flanked by two gutters that soak up the remaining width.
-   *
-   * The eleven column gaps are part of --content-max-width, not added on top of it: the previous
-   * formula sized each column as max-width/12 and then let `gap-x` push the whole thing ~350px
-   * wider, so the content column (and with it the rails, which sit on its edges) was always much
-   * wider than configured and the hatched margins were squeezed to a sliver.
-   */
   .content-grid {
     --content-gap: 1.5rem;
     --content-col: calc((var(--content-max-width) - 11 * var(--content-gap)) / 12);
@@ -325,18 +251,6 @@
 }
 
 @layer components {
-  /*
-   * Entrance FX — pair with useOnceVisible():
-   *   <section ref="elRef" :data-visible="isVisible" class="fx-group">
-   *     <div class="fx-item" :style="{ '--fx-i': index }">…</div>
-   * Children fade + rise once the group scrolls into view, staggered by --fx-i.
-   *
-   * An *animation*, deliberately not a transition. The stagger has to live in a delay, and a
-   * `transition-delay` applies to every transition on the element — an interactive cell that is
-   * also `.fx-item` answered hover half a second late, and the two `transition` shorthands
-   * fought over the same property. The animation owns the entrance alone; hover transitions
-   * stay instant and untouched. `backwards` fill holds the from-state through each item's delay.
-   */
   .fx-group {
     --fx-stagger: 90ms;
   }
@@ -359,7 +273,6 @@
     animation-delay: calc(var(--fx-i, 0) * var(--fx-stagger));
   }
 
-  /* Opacity-only variant — for cells inside shared-hairline grids where a translate would tear the frame. */
   .fx-item.fx-fade {
     --fx-rise: 0rem;
   }
@@ -371,47 +284,23 @@
     }
   }
 
-  /*
-   * Blocky surfaces — flat panels with crisp hairline borders.
-   * .block-grid: cells share 1px dividers; give cells a bg (e.g. bg-background or bg-card) so the
-   * border color shows only in the gaps.
-   *
-   * Deliberately square: these sit on the content column, so their left and right borders land
-   * exactly on the page rails and continue them. A radius there breaks the rail into floating
-   * cards, which is the single biggest thing separating "drawn frame" from "generic SaaS deck".
-   */
   .block-panel {
     @apply border border-border-strong bg-card;
   }
 
-  /*
-   * Drawn in the *opaque* line colour, borders and gaps both. Most of these grids span the
-   * content column exactly, so their side borders land on the page rails — where a translucent
-   * hairline composites with the rail underneath and doubles in brightness, while no border at
-   * all lets the cells' opaque backgrounds punch a gap in the rail for the grid's whole height.
-   * The opaque ink paints over the rail at exactly rail weight, so the frame runs through
-   * unbroken whether or not a grid happens to sit on it.
-   */
   .block-grid {
     @apply grid gap-px overflow-hidden border;
     border-color: var(--color-line);
     background-color: var(--color-line);
   }
 
-  /*
-   * Two eyebrows. `.eyebrow` is the quiet one — a square accent pip followed by muted text, so the
-   * accent marks the line without shouting it. `.eyebrow-accent` sets the whole line in the accent
-   * and drops the pip, for the one label in a section that should carry colour on its own.
-   *
-   * A square pip, not a dot: every other mark on this page is a right angle.
-   */
   .eyebrow {
-    @apply inline-flex w-fit items-center gap-3 font-mono text-xs tracking-wider text-foreground uppercase;
+    @apply inline-flex w-fit items-center gap-3 font-mono text-xs tracking-wider text-muted uppercase;
   }
 
   .eyebrow::before {
     content: '';
-    @apply size-[5px] shrink-0;
+    @apply size-1.5 shrink-0;
     background: var(--accent);
   }
 
@@ -419,41 +308,18 @@
     @apply inline-flex w-fit items-center font-mono text-xs tracking-wider text-accent uppercase;
   }
 
-  /*
-   * A cell in a hairline grid, and the icon box inside it.
-   *
-   * The cell sits at page background, not at `card`: inside a `.block-grid` the only thing that
-   * should describe a cell is the 1px gap around it. Filling it a shade lighter turns a drawn
-   * table back into a deck of floating cards and leaves the grid lines with nothing to do. The
-   * lighter fill is the *hover* state instead, so the lift means something.
-   *
-   * The icon sits in a square hairline box for the same reason a soft tinted chip does not
-   * belong here: everything else on the page is drawn with 1px rules and right angles.
-   */
   .cell {
     @apply relative flex h-full flex-col gap-4 bg-background p-6 lg:p-8;
   }
 
-  /*
-   * Hover is drawn, not filled: the cell lights its own hairline frame — an inset ring at mark
-   * brightness, like a selected element in a technical drawing — and its icon box and arrow
-   * brighten with it. A fill turned the drawn table back into a deck of hover-cards and made the
-   * grid lines meaningless for exactly the moment the user was looking at them.
-   */
   .cell-link {
     @apply transition-shadow duration-300 ease-butter focus-visible:outline-2 focus-visible:-outline-offset-2;
   }
 
   .cell-link:hover {
-    box-shadow: inset 0 0 0 1px var(--color-mark);
+    box-shadow: inset 0 0 0 1px var(--accent);
   }
 
-  /*
-   * Opt-in accent wash under the ring, for cells that carry a drawing rather than an icon.
-   * At 5% of the section accent this is far below "hover card" — it tints the paper the diagram
-   * is drawn on, so the schematic's own accent animation has something to read against. Cells
-   * without a drawing keep the ring alone; a fill there has nothing to do.
-   */
   .cell-wash {
     @apply transition-[box-shadow,background-color] duration-300 ease-butter;
   }
@@ -462,11 +328,6 @@
     background-color: color-mix(in oklab, var(--accent) 5%, var(--background));
   }
 
-  /*
-   * The icon box is an OverdrawnBorder — four hairlines overshooting the corners, the same mark
-   * the menus use — so the box reads as sketched onto the drawing rather than as a bordered chip.
-   * Hover pours brighter ink into those lines via `--ob-ink`.
-   */
   .cell-icon {
     @apply grid size-9 shrink-0 place-items-center text-accent;
   }
@@ -479,21 +340,10 @@
     @apply absolute top-6 right-6 size-4 text-muted-foreground transition-[transform,color] duration-300 ease-butter group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary lg:top-8 lg:right-8;
   }
 
-  /*
-   * Structural frame — the page-level drawing.
-   * A `.frame-layer` is an absolutely positioned `.content-grid` overlay; its children use the
-   * same named grid lines as real content, so rails and gutters land exactly on the content
-   * column edges. Rendered by PageFrame.vue (page rails) and SectionFrame.vue (section marks).
-   */
   .frame-layer {
     @apply pointer-events-none absolute inset-0 select-none;
   }
 
-  /*
-   * Every frame layer is a single full-height row of overlaid columns. Without this, sparse
-   * auto-placement wraps a child whose column starts left of the placement cursor (e.g. rails
-   * after gutter-right) into an implicit second row, halving every layer's height.
-   */
   .frame-layer > * {
     grid-row: 1;
   }
@@ -507,27 +357,10 @@
     @apply border-dashed;
   }
 
-  /*
-   * Rail mask — paints only the 1px edges in the page background colour, so a section can
-   * erase the continuous page rail behind it without covering its own pattern or fill.
-   */
   .frame-rails-mask {
     border-color: var(--color-background);
   }
 
-  /*
-   * The outer frame — a second rule pair a short way in from the viewport edge, with the hatched
-   * margin running between it and the content rails.
-   *
-   * Two nested frames is what stops the hatch reading as "texture bolted onto the background":
-   * bounded on both sides, it becomes a measured band of drawing paper between two rules.
-   *
-   * Built as two flat strips rather than as a max-width box, so the geometry is one subtraction
-   * instead of a chain of viewport-dependent calcs: each strip paints the page background over
-   * the hatch behind it and carries the rule on its inner edge. Suppressed below 1536px, where
-   * the gutters are too narrow to hold two rules and a legible band between them — one frame is
-   * the honest answer at that width, not a 16px sliver.
-   */
   .page-frame {
     @apply pointer-events-none absolute inset-0 hidden select-none;
   }
@@ -546,20 +379,11 @@
     border-color: var(--color-border-strong);
   }
 
-  /*
-   * Registration marks — `+` crosshairs where a section boundary crosses a rail.
-   *
-   * Drawn as two centred bars rather than as a bordered box, so the mark reads as a deliberate
-   * survey cross rather than as a stray 9px square. `--color-mark` is a touch brighter than the
-   * rails on purpose: at rail brightness the marks disappeared into the hairline and looked like
-   * compression noise. Arms are sized as a fraction of the box so the cross keeps its proportions
-   * when a caller scales `--reg-size`.
-   */
   .reg-mark {
     --reg-size: 13px;
     --reg-arm: 100%;
 
-    @apply absolute;
+    @apply absolute z-10;
 
     width: var(--reg-size);
     height: var(--reg-size);
@@ -573,23 +397,11 @@
     background-repeat: no-repeat;
   }
 
-  /*
-   * Corner variant — the four ends of the whole frame. A full cross there floats in space with
-   * nothing to cross, so the arms are halved and pushed to the inner quadrant, which turns the
-   * mark into an L-bracket that hugs the corner it is marking.
-   */
   .reg-mark-corner {
     --reg-size: 16px;
     --reg-arm: 50%;
   }
 
-  /*
-   * Each layer is positioned separately: the horizontal arm keeps the box's vertical centre and
-   * runs inward, the vertical arm keeps its horizontal centre and runs inward. Both therefore
-   * start on the corner itself. Positioning both layers to the same box corner instead — the
-   * obvious shorthand — puts the elbow half a mark's width inside the frame, which reads as a
-   * stray box floating next to the corner rather than as a bracket around it.
-   */
   .reg-mark-corner.reg-mark-tl {
     background-position:
       right center,
@@ -614,16 +426,6 @@
       center top;
   }
 
-  /*
-   * Half-pixel nudge on the horizontal axis, and it is not a fudge.
-   *
-   * A mark is centred on its own box, so pulling the box back by half its width puts the mark's
-   * centre exactly on the containing block's edge — x = 0. The rail it is marking is a 1px border
-   * drawn *inside* that edge, so the rail's centre is at x = 0.5. Without the nudge every mark
-   * sits half a pixel outside its rail, which at hairline weights is a visible smear on one side
-   * and a gap on the other. The vertical axis needs no such correction: marks straddle a section
-   * boundary there, not a border.
-   */
   .reg-mark-tl {
     top: calc(var(--reg-size) / -2);
     left: calc(0.5px - var(--reg-size) / 2);
@@ -644,20 +446,6 @@
     right: calc(0.5px - var(--reg-size) / 2);
   }
 
-  /*
-   * Slow drift, opt-in per element and never on the page frame.
-   *
-   * Animating `background-position` repaints the element every frame, off the compositor, which is
-   * what made the hatched margins strobe in Firefox — so the frame's own surfaces do not carry it,
-   * however small the movement. Blocks that ask for it (Divider, CtaBand, the Accordion spacer)
-   * cover a few hundred pixels at most and can afford the repaint.
-   *
-   * The shift is one tile on both axes, which moves every pattern here: for the diagonal stripes
-   * that is across their own direction, since they ascend and the shift descends. Shifting a
-   * `45deg` pattern the same way would translate it *along* its stripes and animate nothing at
-   * all, which is exactly what the old descending hatch did — a full-page repaint per frame to
-   * render an identical image.
-   */
   @keyframes pattern-drift {
     from {
       background-position: 0 0;
@@ -679,16 +467,6 @@
     }
   }
 
-  /*
-   * ── Lit surfaces ─────────────────────────────────────────────────────────────────────────
-   *
-   * A short list of raking washes. Each one is a single soft gradient across a panel, as if the
-   * drawing were lit from one corner — never a fill, never a card shadow. They are what stop the
-   * bigger surfaces (a code panel, a price panel, a feature cell) reading as flat grey rectangles
-   * once they get large enough to have a middle.
-   *
-   * The accent ones read `--accent`, so a section's accent lights its own panels.
-   */
   .wash-paper {
     background-image: linear-gradient(150deg, oklch(1 0 0 / 2.5%), transparent 70%);
   }
@@ -701,7 +479,6 @@
     );
   }
 
-  /* A card surface graded toward the page, so the panel has a lit edge and a settled one. */
   .wash-card {
     background-image: linear-gradient(
       140deg,
@@ -710,15 +487,10 @@
     );
   }
 
-  /* Centre-lit: for a full-width strip that would otherwise have two dead ends. */
   .wash-band {
     background-image: linear-gradient(90deg, transparent, oklch(1 0 0 / 2.5%), transparent);
   }
 
-  /*
-   * The selected tab in a control bar — accent rising from the bottom edge, so the selection reads
-   * as light collecting in the tab rather than as a filled chip.
-   */
   .tab-selected {
     background-image: linear-gradient(
       0deg,
@@ -727,20 +499,6 @@
     );
   }
 
-  /*
-   * ── The drafting marks ───────────────────────────────────────────────────────────────────
-   *
-   * Four primitives borrowed from technical drawings, all reading the same two inks: the page
-   * hairline (`--color-border-strong`) and the block's `--accent`. Accent is *inherited*, never
-   * hardcoded — Section sets it from the CMS and every mark below picks it up, so an editor
-   * changing a section's accent recolours its drawings too.
-   */
-
-  /*
-   * A dimension line — a label with a measured rule running out to both sides, ticked at each
-   * end. Marks a span the way a drawing annotates a distance, which is why it earns a place the
-   * usual "small centred caption" does not.
-   */
   .dimension {
     @apply flex items-center gap-4 font-mono text-[10px] tracking-wider text-muted-foreground uppercase;
   }
@@ -757,10 +515,6 @@
       linear-gradient(var(--color-mark), var(--color-mark)) right/1px 9px no-repeat;
   }
 
-  /*
-   * The measured word — a bracket drawn under a word in a headline, as if someone had taken a
-   * dimension off it. Sits under the text rather than through it, so it never costs legibility.
-   */
   .measured-word {
     @apply relative inline-block;
   }
@@ -779,22 +533,10 @@
       linear-gradient(var(--accent), var(--accent)) right/1px 7px no-repeat;
   }
 
-  /* Sheet coordinates — the corner slugs on a drawing sheet. */
   .sheet-coordinate {
     @apply pointer-events-none absolute top-6 font-mono text-[8px] tracking-widest text-muted-foreground uppercase select-none;
   }
 
-  /*
-   * ── Plates: the technical drawings ───────────────────────────────────────────────────────
-   *
-   * The SVG itself lives in the b10cks icon registry and is mirrored into `app/assets/icons`
-   * (see `scripts/sync-icons.ts`). Everything that *moves* lives here, hooked onto the two
-   * classes the registry body carries: `.plate-accent` and `.plate-face`.
-   *
-   * Motion is gated on `[data-visible='true']` rather than running from page load, so a drawing
-   * three screens down is not repainting a dashed stroke offset sixty times a second while
-   * nobody is looking at it.
-   */
   .plate {
     @apply relative;
     color: var(--color-border-strong);
@@ -820,11 +562,6 @@
       fill 400ms;
   }
 
-  /*
-   * The dashed construction lines crawl slowly along themselves — the one piece of ambient motion
-   * on the page. `stroke-dashoffset` animates on the compositor, unlike the background-position
-   * drift the stripes use, so this one is safe on a large surface.
-   */
   .plate[data-visible='true'] [stroke-dasharray] {
     animation: drafting 18s linear infinite;
   }
@@ -849,11 +586,6 @@
     }
   }
 
-  /*
-   * Assembly: the blocks separate slightly when the group they sit in is hovered, so the drawing
-   * performs the thing it depicts. Staggered by every third block, which reads as an exploded
-   * view coming apart rather than as one element sliding.
-   */
   .assembly-blocks > g {
     transition: transform 700ms var(--ease-butter);
   }
@@ -870,10 +602,6 @@
     fill: color-mix(in oklab, var(--accent) 12%, var(--background));
   }
 
-  /*
-   * The whole sheet rises a little while the blocks come apart. Nearly the blocks' own duration,
-   * so the two read as one movement rather than as two things animating at each other.
-   */
   .plate-host:is(:hover, :focus-within) .plate svg {
     transform: translateY(-5px);
   }
@@ -888,16 +616,6 @@
     }
   }
 
-  /*
-   * ── Diagrams: the schematic in a feature card ────────────────────────────────────────────
-   *
-   * Six tiny schematics, one per capability, each animating on hover to act out what its card
-   * describes. Built from boxes and hairlines rather than from an illustration, so they are the
-   * same drawing as the rest of the page and cost nothing to load.
-   *
-   * `--diagram-ink` is the hairline these draw in; the card brightens it on hover in one place
-   * instead of every rule below restating a hover colour.
-   */
   .diagram {
     --diagram-ink: var(--color-border-strong);
 
@@ -913,7 +631,6 @@
     border-color: color-mix(in oklab, var(--accent) 75%, var(--diagram-ink));
   }
 
-  /* Two accent pips on opposing corners — the selection handles of a drawing tool. */
   .diagram .node[data-selected]::before,
   .diagram .node[data-selected]::after {
     content: '';
@@ -949,7 +666,6 @@
       transform 400ms var(--ease-butter);
   }
 
-  /* blocks — three nested content blocks, the middle one raised out of the stack. */
   .diagram[data-kind='blocks'] {
     @apply gap-2;
   }
@@ -966,11 +682,9 @@
     @apply border-dashed;
   }
 
-  /* edit — a line of copy with a text caret that starts blinking on hover. */
   .diagram[data-kind='edit'] .node {
     @apply w-[90%] font-sans text-[23px] tracking-tight text-primary;
 
-    /* The one node that stands for an editable field reads as a filled input, not as an outline. */
     background: color-mix(in oklab, var(--accent) 4%, var(--background));
   }
 
@@ -981,7 +695,6 @@
     @apply h-6 w-px;
   }
 
-  /* canvas — a parent node wired to two children that shift outward on hover. */
   .diagram[data-kind='canvas'] {
     @apply gap-0;
   }
@@ -1000,7 +713,6 @@
     border-color: var(--diagram-ink);
   }
 
-  /* history — three revisions strung along a timeline, the published one marked. */
   .diagram[data-kind='history'] {
     @apply justify-between px-4;
   }
@@ -1026,7 +738,6 @@
     box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 10%, var(--background));
   }
 
-  /* locales — one field, three languages, their fill bars growing in sequence on hover. */
   .diagram[data-kind='locales'] .node {
     @apply grid w-3/4 gap-2.5;
   }
@@ -1045,7 +756,6 @@
     transition: transform 500ms var(--ease-butter);
   }
 
-  /* delivery — content leaving the platform for two endpoints, pulsing down the wire. */
   .diagram[data-kind='delivery'] .node {
     @apply w-[76px] text-center text-[11px];
   }
@@ -1071,10 +781,6 @@
     transform: translateX(-110%);
   }
 
-  /*
-   * Hover state for all six. Scoped to `.diagram-host` — the card, not the diagram — so the
-   * schematic answers a pointer anywhere on the cell, including its heading and link.
-   */
   .diagram-host:is(:hover, :focus-within) .diagram {
     --diagram-ink: var(--color-mark);
   }

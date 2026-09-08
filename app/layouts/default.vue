@@ -10,6 +10,7 @@ provide('config', config)
 
 <template>
   <div class="flex min-h-screen flex-col">
+    <PageFrame />
     <AppHeader />
     <slot />
     <AppFooter class="mt-auto" />

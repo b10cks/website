@@ -4,6 +4,7 @@ import type { B10cksSection } from '@/b10cks/types'
 const props = defineProps<{ block: B10cksSection; isFirst: boolean; joinedBelow?: boolean }>()
 
 const SPACE = {
+  none: '0px',
   sm: 'calc(var(--section-space) * 0.55)',
   md: 'calc(var(--section-space) * 0.8)',
   lg: 'var(--section-space)',
@@ -12,6 +13,15 @@ const SPACE = {
 
 const padding = computed(() => {
   const step = SPACE[props.block.padding ?? 'md']
+
+  /*
+   * 'None' is absolute. The joining flags and the first-section rule below only *tighten* a
+   * section that asked for space; letting them run here would put padding back onto a section
+   * that explicitly asked for none.
+   */
+  if (props.block.padding === 'none') {
+    return { paddingTop: step, paddingBottom: step }
+  }
 
   return {
     paddingTop: props.block.top ? SPACE.sm : props.isFirst ? SPACE.md : step,
@@ -52,22 +62,31 @@ function gapClass(item: { top?: boolean; bottom?: boolean }, index: number) {
       />
 
       <div
-        v-if="block.coordinateLeft || block.coordinateRight || block.decor?.length"
+        v-if="block.coordinateLeft || block.coordinateRight"
+        aria-hidden="true"
+        class="frame-layer content-grid"
+      >
+        <div class="relative">
+          <span
+            v-if="block.coordinateLeft"
+            class="sheet-coordinate left-4 lg:left-6"
+            >{{ block.coordinateLeft }}</span
+          >
+          <span
+            v-if="block.coordinateRight"
+            class="sheet-coordinate right-4 lg:right-6"
+            >{{ block.coordinateRight }}</span
+          >
+        </div>
+      </div>
+
+      <div
+        v-if="block.decor?.length"
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 select-none"
       >
-        <span
-          v-if="block.coordinateLeft"
-          class="sheet-coordinate left-6"
-          >{{ block.coordinateLeft }}</span
-        >
-        <span
-          v-if="block.coordinateRight"
-          class="sheet-coordinate right-6"
-          >{{ block.coordinateRight }}</span
-        >
         <DrawingPlate
-          v-for="plate in block.decor ?? []"
+          v-for="plate in block.decor"
           :key="plate.id"
           :block="plate"
           floating

@@ -41,7 +41,7 @@ onUnmounted(() => clearTimeout(resetTimer))
   <div
     v-if="isPanel"
     v-editable="block"
-    class="block-panel flex flex-col bg-background"
+    class="block-panel mx-4 flex flex-col bg-background sm:mx-6"
     :aria-label="block.label || undefined"
   >
     <div

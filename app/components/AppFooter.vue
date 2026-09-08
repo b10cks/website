@@ -23,7 +23,7 @@ const socialLinks = computed(() => {
     aria-label="Site footer"
   >
     <section class="content-grid relative pb-10">
-      <PageFrame corners="bottom" />
+      <FrameCorners edge="bottom" />
       <StripeBand />
 
       <div class="rail-pad grid w-full gap-12 pt-10 pb-8 lg:grid-cols-12 lg:gap-8 lg:pt-14">

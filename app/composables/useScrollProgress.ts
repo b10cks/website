@@ -24,12 +24,7 @@ export function useScrollProgress(
   }
 
   const progress = computed(() =>
-    calculateProgress(
-      scrollY.value,
-      top.value,
-      height.value,
-      windowHeight.value
-    )
+    calculateProgress(scrollY.value, top.value, height.value, windowHeight.value)
   )
 
   return { progress }
