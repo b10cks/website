@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 250" fill="none" stroke="currentColor" stroke-width=".8">
+  <g>
+    <path stroke-dasharray="3 4" d="M30 30v166m110-166v166M16 104h140"/>
+    <path d="m30 38 55-27 55 27-55 28zM30 98l55-27 55 27-55 28zM30 158l55-27 55 27-55 28z"/>
+    <path class="plate-accent" d="m30 98 55-27 55 27-55 28z"/>
+    <path d="M160 11h8v55h-8m0 5h8v55h-8m0 5h8v55h-8"/>
+  </g>
+</svg>

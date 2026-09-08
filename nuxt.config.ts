@@ -10,19 +10,23 @@ export default defineNuxtConfig({
   modules: ['@b10cks/nuxt', '@nuxtjs/i18n', '@nuxt/icon', '@nuxt/image', 'nuxt-schema-org'],
 
   b10cks: {
-    accessToken: process.env.NUXT_B10CKS_API_TOKEN || '',
+    accessToken: process.env.NUXT_B10CKS_ACCESS_TOKEN || process.env.NUXT_B10CKS_API_TOKEN || '',
     apiUrl: process.env.NUXT_B10CKS_API_URL || 'https://api.b10cks.com/api',
     componentsDir: '~/b10cks',
   },
 
   runtimeConfig: {
     b10cks: {
-      accessToken: process.env.NUXT_B10CKS_API_TOKEN || '',
+      accessToken: process.env.NUXT_B10CKS_ACCESS_TOKEN || process.env.NUXT_B10CKS_API_TOKEN || '',
       apiUrl: process.env.NUXT_B10CKS_API_URL || 'https://api.b10cks.com/api',
     },
+    cloudfrontDistributionId: process.env.NUXT_CLOUDFRONT_DISTRIBUTION_ID || '',
+    cloudfrontWebhookSecret: process.env.NUXT_CLOUDFRONT_WEBHOOK_SECRET || '',
     public: {
-      appEnv: process.env.NUXT_PUBLIC_APP_ENV,
-      appUrl: process.env.NUXT_PUBLIC_APP_URL,
+      appEnv: process.env.NUXT_PUBLIC_APP_ENV || 'production',
+      githubRepo: process.env.NUXT_PUBLIC_GITHUB_REPO || 'b10cks/cms',
+      appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://b10cks.com',
+      siteUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://b10cks.com',
       umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID,
       umamiScriptUrl: process.env.NUXT_PUBLIC_UMAMI_SCRIPT_URL,
     },
@@ -38,7 +42,7 @@ export default defineNuxtConfig({
     customCollections: [
       {
         prefix: 'b10cks',
-        dir: './assets/icons',
+        dir: './app/assets/icons',
       },
     ],
   },
@@ -78,20 +82,22 @@ export default defineNuxtConfig({
   routeRules: {
     '*': {
       headers: {
-        'Content-Security-Policy':
-          "default-src 'self'; script-src 'self' https://insights.coderscantina.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://api.b10cks.com; media-src 'self' https://api.b10cks.com; connect-src 'self' https://api.b10cks.com https://insights.coderscantina.com; font-src 'self' data: https:; frame-ancestors https://app.b10cks.com/ https://b10cks.test;",
         'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
-        'X-Frame-Options': 'SAMEORIGIN',
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'geolocation=(), microphone=()',
+        'X-Robots-Tag':
+          (process.env.NUXT_PUBLIC_APP_ENV || 'production') === 'staging'
+            ? 'noindex, nofollow, noarchive'
+            : 'all',
       },
     },
-    '/': { headers: { 'Cache-Control': 'max-age=180, s-maxage=86400, public' } },
-    '/**': { headers: { 'Cache-Control': 'max-age=180, s-maxage=86400, public' } },
+    '/': { headers: { 'Cache-Control': 'max-age=180, s-maxage=604800, public' } },
+    '/**': { headers: { 'Cache-Control': 'max-age=180, s-maxage=604800, public' } },
   },
 
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: {
         lang: 'en',

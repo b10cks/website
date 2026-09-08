@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" fill="none" stroke="currentColor" stroke-width=".8">
+  <g>
+    <path stroke-dasharray="3 4" d="m42 172 108-54 108 54-108 54zM150 14v211M24 118h252"/>
+    <path d="M36 193v12l114 57m114-69v12l-114 57" transform="translate(0 -25)"/>
+    <path d="M35 179v12m228-12v12M144 10h12M18 118h12M270 118h12"/>
+    <g class="plate-accent assembly-blocks">
+      <g>
+        <path class="plate-face" d="M132 58v20l18 9V67zM150 67v20l18-9V58z"/>
+        <path class="plate-face" d="m150 49 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M114 67v20l18 9V76zM132 76v20l18-9V67z"/>
+        <path class="plate-face" d="m132 58 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M96 76v20l18 9V85zM114 85v20l18-9V76z"/>
+        <path class="plate-face" d="m114 67 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M168 76v20l18 9V85zM186 85v20l18-9V76z"/>
+        <path class="plate-face" d="m186 67 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M78 85v20l18 9V94zM96 94v20l18-9V85z"/>
+        <path class="plate-face" d="m96 76 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M186 85v20l18 9V94zM204 94v20l18-9V85z"/>
+        <path class="plate-face" d="m204 76 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M132 94v20l18 9V103zM150 103v20l18-9V94z"/>
+        <path class="plate-face" d="m150 85 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M78 103v20l18 9V112zM96 112v20l18-9V103z"/>
+        <path class="plate-face" d="m96 94 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M186 103v20l18 9V112zM204 112v20l18-9V103z"/>
+        <path class="plate-face" d="m204 94 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M96 112v20l18 9V121zM114 121v20l18-9V112z"/>
+        <path class="plate-face" d="m114 103 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M168 112v20l18 9V121zM186 121v20l18-9V112z"/>
+        <path class="plate-face" d="m186 103 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M114 121v20l18 9V130zM132 130v20l18-9V121z"/>
+        <path class="plate-face" d="m132 112 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M150 121v20l18 9V130zM168 130v20l18-9V121z"/>
+        <path class="plate-face" d="m168 112 18 9-18 9-18-9z"/>
+      </g>
+      <g>
+        <path class="plate-face" d="M132 130v20l18 9V139zM150 139v20l18-9V130z"/>
+        <path class="plate-face" d="m150 121 18 9-18 9-18-9z"/>
+      </g>
+    </g>
+  </g>
+</svg>
