@@ -1,8 +1,7 @@
 import type { IBSitemapEntry } from '@b10cks/client'
 import { ApiClient } from '@b10cks/client'
 
-const SITEMAP_RV = '1775732669'
-const SITEMAP_PER_PAGE = 100
+const SITEMAP_PER_PAGE = 500
 
 export type SitemapRuntimeConfig = {
   b10cks?: {
@@ -76,7 +75,7 @@ export function createSitemapClient(runtimeConfig: SitemapRuntimeConfig) {
   return new ApiClient({
     token: accessToken,
     baseUrl: apiUrl,
-    rv: SITEMAP_RV,
+    rv: Date.now(),
   })
 }
 
@@ -86,8 +85,7 @@ export async function fetchSitemapEntries(
 ): Promise<IBSitemapEntry[]> {
   const client = createSitemapClient(runtimeConfig)
   const response = await client.get('sitemap', {
-    language: language,
-    per_page: SITEMAP_PER_PAGE,
+    ...({ language_iso: language, per_page: SITEMAP_PER_PAGE } as object),
   })
 
   if (Array.isArray(response)) {

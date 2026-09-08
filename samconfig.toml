@@ -2,33 +2,70 @@
 # https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-config.html
 version = 0.1
 
-[default]
-[default.global.parameters]
-stack_name = "b10cks-website-production"
+[staging]
+[staging.global.parameters]
+stack_name = "b10cks-website-staging"
 region = "eu-west-1"
 
-[default.build.parameters]
+[staging.build.parameters]
 cached = true
 parallel = true
 
-[default.validate.parameters]
+[staging.validate.parameters]
 lint = true
 
-[default.deploy.parameters]
+[staging.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+resolve_s3 = true
+s3_prefix = "b10cks-website-staging"
+parameter_overrides = [
+  "Client=b10cks",
+  "AppEnvironment=staging",
+]
+image_repositories = []
+
+[staging.package.parameters]
+resolve_s3 = true
+
+[staging.sync.parameters]
+watch = true
+
+[staging.local_start_api.parameters]
+warm_containers = "EAGER"
+
+[staging.local_start_lambda.parameters]
+warm_containers = "EAGER"
+
+[production]
+[production.global.parameters]
+stack_name = "b10cks-website-production"
+region = "eu-west-1"
+
+[production.build.parameters]
+cached = true
+parallel = true
+
+[production.validate.parameters]
+lint = true
+
+[production.deploy.parameters]
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = true
 resolve_s3 = true
 s3_prefix = "b10cks-website-production"
 image_repositories = []
+profile = "coderscantina"
+parameter_overrides = "DomainName=\"b10cks.com\" AddWildcardSubdomains=\"True\" AcmCertificateArn=\"arn:aws:acm:us-east-1:525984396332:certificate/b835fda6-0129-4fca-a723-93276d88ca47\" Client=\"b10cks\" AppEnvironment=\"production\" NuxtPublicAppUrl=\"https://www.b10cks.com\" NuxtB10cksApiUrl=\"https://api.b10cks.com/api\" NuxtIlumBaseUrl=\"https://api.b10cks.com/ilum\" NuxtPublicUmamiWebsiteId=\"824064d0-a59f-4db8-99fb-5a4ebc3e61a3\" NuxtPublicUmamiScriptUrl=\"https://insights.coderscantina.com/script.js\" NuxtCloudfrontDistributionId=\"\t\" LogLevel=\"info\""
 
-[default.package.parameters]
+[production.package.parameters]
 resolve_s3 = true
 
-[default.sync.parameters]
+[production.sync.parameters]
 watch = true
 
-[default.local_start_api.parameters]
+[production.local_start_api.parameters]
 warm_containers = "EAGER"
 
-[default.local_start_lambda.parameters]
+[production.local_start_lambda.parameters]
 warm_containers = "EAGER"

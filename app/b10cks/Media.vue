@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import type { B10cksMedia } from '~/b10cks/types'
 
 const containerRef = ref<HTMLElement | null>(null)
@@ -12,22 +11,19 @@ const isVideo = computed(() => {
 let observer: IntersectionObserver | null = null
 
 onMounted(() => {
-  observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const videoElement = mediaRef.value as HTMLVideoElement
-        if (isVideo.value && videoElement) {
-          if (entry.isIntersecting) {
-            videoElement.play()
-          }
-          else {
-            videoElement.currentTime = 0
-            videoElement.pause()
-          }
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const videoElement = mediaRef.value as HTMLVideoElement
+      if (isVideo.value && videoElement) {
+        if (entry.isIntersecting) {
+          videoElement.play()
+        } else {
+          videoElement.currentTime = 0
+          videoElement.pause()
         }
-      })
-    },
-  )
+      }
+    })
+  })
 
   if (containerRef.value) {
     observer.observe(containerRef.value)
@@ -52,7 +48,7 @@ onUnmounted(() => {
       :src="`${block.media.url}`"
       :alt="block.media.data?.alt"
       class="size-full object-cover"
-    >
+    />
     <video
       v-else
       ref="mediaRef"
