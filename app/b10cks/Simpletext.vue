@@ -3,19 +3,21 @@ import type { B10cksSimpletext } from '~/b10cks/types'
 
 const props = defineProps<{ block: B10cksSimpletext; isFirst: boolean }>()
 
+const { elRef, isVisible } = useOnceVisible()
+
 const wrapperClass = computed(() => {
   return [
-    'rail-pad',
     {
       '': '',
       left: 'text-left',
       center: 'text-center',
       right: 'text-right',
     }[props.block.layout === 'side' ? 'left' : (props.block.align ?? 'left')],
-    {
-      default: 'space-y-6',
-      side: 'grid gap-16 md:grid-cols-2',
-    }[props.block.layout ?? 'default'],
+    props.block.layout === 'side'
+      ? 'grid gap-16 md:grid-cols-2'
+      : props.block.size === 'xl'
+        ? 'space-y-10'
+        : 'space-y-6',
     {
       default: '',
       narrow: 'content-narrow',
@@ -43,8 +45,8 @@ const headerClass = computed(
     ({
       sm: 'text-2xl leading-[1.2]',
       md: 'text-3xl leading-[1.15]',
-      lg: 'text-[clamp(30px,3.8vw,54px)] leading-[1.09]',
-      xl: 'text-[clamp(34px,6.3vw,88px)] leading-[1.04]',
+      lg: 'text-[clamp(32px,3.75vw,48px)] leading-[1.08]',
+      xl: 'text-[clamp(46px,6.75vw,86px)] leading-[1.02] tracking-[-0.05em]',
     })[props.block.size || 'md']
 )
 
@@ -52,8 +54,8 @@ const bodyTextClass = computed(() => [
   {
     sm: 'text-base leading-[1.8]',
     md: 'text-[17px] leading-[1.8]',
-    lg: 'text-[17px] leading-[1.8]',
-    xl: 'text-[19px] leading-[1.8]',
+    lg: 'text-[17px] leading-[1.75]',
+    xl: 'max-w-[57ch] text-[clamp(16px,1.4vw,19px)] leading-[1.7]',
   }[props.block.size || 'md'],
   {
     left: '',
@@ -80,8 +82,10 @@ const headerParts = computed(() => {
 
 <template>
   <section
+    ref="elRef"
     v-editable="block"
-    :class="wrapperClass"
+    :class="['fx-group', wrapperClass]"
+    :data-visible="isVisible"
     :style="block.accent ? { '--accent': `var(--${block.accent})` } : undefined"
   >
     <div
@@ -91,7 +95,11 @@ const headerParts = computed(() => {
       <p
         v-if="block.subheader"
         v-editable-field="{ id: block.id, field: 'subheader' }"
-        :class="[block.eyebrowStyle === 'accent' ? 'eyebrow-accent' : 'eyebrow', 'mb-7']"
+        :class="[
+          'fx-item',
+          block.eyebrowStyle === 'accent' ? 'eyebrow-accent' : 'eyebrow',
+          block.size === 'xl' ? 'mb-7' : 'mb-3.5',
+        ]"
       >
         {{ block.subheader }}
       </p>
@@ -100,9 +108,10 @@ const headerParts = computed(() => {
         v-if="block.header"
         v-editable-field="{ id: block.id, field: 'header' }"
         :class="[
-          'font-medium tracking-[-0.045em] text-balance whitespace-pre-line text-primary',
+          'fx-item font-medium tracking-[-0.045em] text-balance whitespace-pre-line text-primary',
           headerClass,
         ]"
+        style="--fx-i: 1"
       >
         <template v-if="headerParts"
           >{{ headerParts.before }}<span class="measured-word">{{ headerParts.match }}</span
@@ -119,11 +128,17 @@ const headerParts = computed(() => {
         v-if="block.bodytext"
         v-editable-field="{ id: block.id, field: 'bodytext' }"
         :content="block.bodytext"
-        :class="['prose max-w-prose', bodyTextClass]"
+        :class="['prose fx-item max-w-prose', bodyTextClass]"
+        style="--fx-i: 2"
       />
       <div
         v-if="block.actions?.length"
-        :class="['flex flex-wrap gap-4', buttonClass, block.bodytext?.length ? 'mt-9' : '']"
+        :class="[
+          'fx-item flex flex-wrap gap-4',
+          buttonClass,
+          block.bodytext?.length ? (block.size === 'xl' ? 'mt-11' : 'mt-9') : '',
+        ]"
+        style="--fx-i: 3"
       >
         <B10cksComponent
           v-for="btn in block.actions"
@@ -134,7 +149,11 @@ const headerParts = computed(() => {
       <p
         v-if="block.note"
         v-editable-field="{ id: block.id, field: 'note' }"
-        class="mt-6 font-mono text-xs leading-[1.8] text-muted-foreground"
+        :class="[
+          'fx-item font-mono text-[10px] leading-[1.8] tracking-[0.05em] text-muted-foreground uppercase',
+          block.size === 'xl' ? 'mt-6' : 'mt-4',
+        ]"
+        style="--fx-i: 4"
       >
         {{ block.note }}
       </p>

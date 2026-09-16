@@ -51,7 +51,7 @@ const { elRef, isVisible } = useOnceVisible()
     class="fx-group content-full-width content-grid gap-y-8"
     :data-visible="isVisible"
   >
-    <div class="rail-pad fx-item col-[content] flex flex-wrap items-end justify-between gap-6">
+    <div class="fx-item col-[content] flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow mb-5">{{ t('insights.eyebrow', 'Latest') }}</p>
         <h2
@@ -86,7 +86,7 @@ const { elRef, isVisible } = useOnceVisible()
         <li
           v-for="(card, index) in cards"
           :key="card.id"
-          class="fx-item fx-fade w-[min(80vw,21rem)] shrink-0 snap-start"
+          class="fx-item w-[min(80vw,21rem)] shrink-0 snap-start"
           :style="{ '--fx-i': index + 1 }"
         >
           <article

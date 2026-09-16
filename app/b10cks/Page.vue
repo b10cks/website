@@ -23,8 +23,9 @@ useB10cksSeo({
 
 <template>
   <main
+    id="main"
     v-editable="block"
-    class="content-grid relative isolate [&>:first-child:not(.content-full-width)]:mt-16"
+    class="content-grid relative isolate gap-y-0 [&>:first-child:not(.content-full-width)]:mt-16"
   >
     <B10cksComponent
       v-for="(b, i) in block.body"
@@ -33,6 +34,5 @@ useB10cksSeo({
       :is-first="i === 0"
       :joined-below="block.body?.[i + 1]?.top === true"
     />
-    <FrameCorners edge="top" />
   </main>
 </template>

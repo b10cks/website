@@ -204,6 +204,9 @@ export interface B10cksPage extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksPage
     | B10cksCredits
     | B10cksOverlapHero
@@ -224,6 +227,9 @@ export interface B10cksPage extends B10cksItem {
     | B10cksInsightsCarousel
     | B10cksFeatureGrid
     | B10cksProductTabs
+    | B10cksLogoCloud
+    | B10cksManifesto
+    | B10cksStoryGrid
   >
   meta?: B10cksMeta
   theme?: 'lighter' | 'light' | 'dark' | 'darker' | 'contrast'
@@ -312,6 +318,7 @@ export interface B10cksCredits extends B10cksItem {
     | B10cksDimensionLine
     | B10cksFeatureCard
     | B10cksProductTab
+    | B10cksStory
     | B10cksSimpletext
   >
 }
@@ -335,6 +342,9 @@ export interface B10cksOverlapHero extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksPage
     | B10cksCredits
     | B10cksOverlapHero
@@ -355,6 +365,9 @@ export interface B10cksOverlapHero extends B10cksItem {
     | B10cksInsightsCarousel
     | B10cksFeatureGrid
     | B10cksProductTabs
+    | B10cksLogoCloud
+    | B10cksManifesto
+    | B10cksStoryGrid
   >
   overlap?: Array<
     | B10cksSimpletext
@@ -369,6 +382,9 @@ export interface B10cksOverlapHero extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksPage
     | B10cksCredits
     | B10cksOverlapHero
@@ -389,6 +405,9 @@ export interface B10cksOverlapHero extends B10cksItem {
     | B10cksInsightsCarousel
     | B10cksFeatureGrid
     | B10cksProductTabs
+    | B10cksLogoCloud
+    | B10cksManifesto
+    | B10cksStoryGrid
   >
 }
 
@@ -415,6 +434,9 @@ export interface B10cksSideBySide extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksButton
     | B10cksDefinitionItem
     | B10cksFeatureLinkItem
@@ -432,6 +454,7 @@ export interface B10cksSideBySide extends B10cksItem {
     | B10cksDimensionLine
     | B10cksFeatureCard
     | B10cksProductTab
+    | B10cksStory
   >
   columnB?: Array<
     | B10cksSimpletext
@@ -446,6 +469,9 @@ export interface B10cksSideBySide extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksButton
     | B10cksDefinitionItem
     | B10cksFeatureLinkItem
@@ -463,6 +489,7 @@ export interface B10cksSideBySide extends B10cksItem {
     | B10cksDimensionLine
     | B10cksFeatureCard
     | B10cksProductTab
+    | B10cksStory
   >
   halfBleed?: boolean
   rowFooter?: B10cksRowFooter[]
@@ -484,6 +511,9 @@ export interface B10cksContentOverImage extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksPage
     | B10cksCredits
     | B10cksOverlapHero
@@ -504,6 +534,9 @@ export interface B10cksContentOverImage extends B10cksItem {
     | B10cksInsightsCarousel
     | B10cksFeatureGrid
     | B10cksProductTabs
+    | B10cksLogoCloud
+    | B10cksManifesto
+    | B10cksStoryGrid
   >
   imageHeight?: string
 }
@@ -511,9 +544,12 @@ export interface B10cksContentOverImage extends B10cksItem {
 export interface B10cksMediaContainer extends B10cksItem {
   glow?: number
   loop?: boolean
-  media: B10cksAsset
+  note?: string
+  media?: B10cksAsset
+  caption?: string
+  eyebrow?: string
   cornerBug?: B10cksAsset
-  aspectRatio: '16x9' | '4x3' | '1x1' | '5x4' | '4x5' | '3x4' | '3x2'
+  aspectRatio: '16x9' | '4x3' | '1x1' | '5x4' | '4x5' | '5x6' | '3x4' | '3x2'
   cornerBugPosition?: 'tl' | 'tr' | 'br' | 'bl'
 }
 
@@ -573,6 +609,7 @@ export interface B10cksNumberHighlights extends B10cksItem {
 
 export interface B10cksSection extends B10cksItem {
   top?: boolean
+  tone?: 'default' | 'color' | 'deep' | 'soft'
   decor?: B10cksDrawingPlate[]
   rails?: 'solid' | 'dashed' | 'none'
   accent?: 'primary' | 'secondary' | 'accent-1' | 'accent-2' | 'accent-3' | 'accent-4' | 'accent-5'
@@ -627,6 +664,9 @@ export interface B10cksBentoGridItem extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
   >
   title?: string
   variant?: 'icon'
@@ -662,6 +702,9 @@ export interface B10cksCard extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
   >
 }
 
@@ -712,6 +755,9 @@ export interface B10cksChangelogEntry extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksPage
     | B10cksCredits
     | B10cksOverlapHero
@@ -732,6 +778,9 @@ export interface B10cksChangelogEntry extends B10cksItem {
     | B10cksInsightsCarousel
     | B10cksFeatureGrid
     | B10cksProductTabs
+    | B10cksLogoCloud
+    | B10cksManifesto
+    | B10cksStoryGrid
   >
   date: string
   meta?: B10cksMeta
@@ -756,6 +805,9 @@ export interface B10cksBlogEntry extends B10cksItem {
     | B10cksChecklist
     | B10cksCodePanel
     | B10cksPricePanel
+    | B10cksNoteRow
+    | B10cksStatPanel
+    | B10cksOfferCard
     | B10cksPage
     | B10cksCredits
     | B10cksOverlapHero
@@ -776,6 +828,9 @@ export interface B10cksBlogEntry extends B10cksItem {
     | B10cksInsightsCarousel
     | B10cksFeatureGrid
     | B10cksProductTabs
+    | B10cksLogoCloud
+    | B10cksManifesto
+    | B10cksStoryGrid
   >
   date: string
   meta?: B10cksMeta
@@ -796,7 +851,7 @@ export interface B10cksBlogEntry extends B10cksItem {
 }
 
 export interface B10cksDivider extends B10cksItem {
-  height?: 'sm' | 'md'
+  height?: 'xs' | 'sm' | 'md'
   pattern?: 'stripes' | 'dots' | 'grid' | 'cross'
   labelLeft?: string
   labelRight?: string
@@ -826,6 +881,7 @@ export interface B10cksIconCards extends B10cksItem {
   cols?: number
   items?: B10cksIconCard[]
   header?: string
+  variant?: 'icon' | 'tile'
   subheader?: string
 }
 
@@ -857,14 +913,16 @@ export interface B10cksCtaBand extends B10cksItem {
     | B10cksDimensionLine
     | B10cksFeatureCard
     | B10cksProductTab
+    | B10cksStory
   >
   pattern?: 'grid' | 'cross'
 }
 
 export interface B10cksIntegrationLogo extends B10cksItem {
+  icon?: string
   link?: B10cksLink
   name: string
-  image: B10cksAsset
+  image?: B10cksAsset
 }
 
 export interface B10cksRowFooter extends B10cksItem {
@@ -984,9 +1042,12 @@ export interface B10cksProductTab extends B10cksItem {
 export interface B10cksProductTabs extends B10cksItem {
   top?: boolean
   tabs?: B10cksProductTab[]
+  style?: 'bar' | 'window'
   bottom?: boolean
   noteLeft?: string
   noteRight?: string
+  windowTitle?: string
+  windowStatus?: string
 }
 
 export interface B10cksChecklist extends B10cksItem {
@@ -1014,4 +1075,62 @@ export interface B10cksPricePanel extends B10cksItem {
   features?: string
   linkLabel?: string
   priceNote?: string
+}
+
+export interface B10cksLogoCloud extends B10cksItem {
+  logos?: B10cksIntegrationLogo[]
+  header?: string
+  subheader?: string
+}
+
+export interface B10cksNoteRow extends B10cksItem {
+  aside?: string
+  content?: string
+  eyebrow?: string
+  asideIcon?: string
+}
+
+export interface B10cksStatPanel extends B10cksItem {
+  foot?: string
+  list?: B10cksChip[]
+  note?: string
+  brand?: string
+  stats?: B10cksDefinitionItem[]
+  listHeader?: string
+}
+
+export interface B10cksManifesto extends B10cksItem {
+  lead?: string
+  aside?: B10cksStatPanel[]
+  header?: string
+  callout?: string
+  bodytext?: string
+  subheader?: string
+  authorName?: string
+  authorRole?: string
+}
+
+export interface B10cksStory extends B10cksItem {
+  name: string
+  role?: string
+  badge?: string
+  label?: string
+  quote: string
+  featured?: boolean
+}
+
+export interface B10cksStoryGrid extends B10cksItem {
+  intro?: string
+  items?: B10cksStory[]
+  header?: string
+  subheader?: string
+}
+
+export interface B10cksOfferCard extends B10cksItem {
+  note?: string
+  facts?: B10cksDefinitionItem[]
+  header?: string
+  actions?: B10cksButton[]
+  eyebrow?: string
+  bodytext?: string
 }

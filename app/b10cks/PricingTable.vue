@@ -45,7 +45,7 @@ const actionLabel = (plan: Plan) => {
   >
     <div
       v-if="block.subheader || block.header || block.intro"
-      class="rail-pad grid gap-7 xl:grid-cols-[1.2fr_1fr] xl:items-end xl:gap-12"
+      class="grid gap-7 xl:grid-cols-[1.2fr_1fr] xl:items-end xl:gap-12"
     >
       <div>
         <p
@@ -74,12 +74,14 @@ const actionLabel = (plan: Plan) => {
       </p>
     </div>
 
-    <div class="block-grid sm:grid-cols-2 xl:grid-cols-3">
+    <div
+      class="block-grid fx-item sm:grid-cols-2 xl:grid-cols-3"
+      style="--fx-i: 3"
+    >
       <div
-        v-for="(plan, index) in plans.data"
+        v-for="plan in plans.data"
         :key="plan.id"
-        class="cell cell-wash fx-item fx-fade gap-0"
-        :style="{ '--fx-i': index + 3 }"
+        class="cell cell-wash gap-0"
       >
         <h3 class="text-2xl leading-[1.15] font-medium tracking-[-0.03em] text-primary">
           {{ plan.name }}

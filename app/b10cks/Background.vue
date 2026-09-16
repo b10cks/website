@@ -7,7 +7,7 @@ const bgClasses = computed(() => {
   return [
     {
       '': '',
-      dark: 'bg-gray-900',
+      dark: 'bg-card',
       grid: 'bg-grid',
       stripes: 'bg-stripes',
       dots: 'bg-dots',
@@ -26,8 +26,32 @@ const bgClasses = computed(() => {
     }[props.block.bgSize ?? ''],
   ]
 })
+
+/* Drafting crosses in the margins, the survey marks that anchor the grid on the hero sheet. */
+const CROSSES = [
+  'top-[180px] left-[6%]',
+  'top-[180px] right-[6%]',
+  'top-[500px] left-[6%]',
+  'top-[500px] right-[6%]',
+]
 </script>
 
 <template>
-  <div :class="[bgClasses, 'pointer-events-none absolute inset-0']" />
+  <div
+    :class="[bgClasses, 'pointer-events-none absolute inset-0']"
+    aria-hidden="true"
+  >
+    <template v-if="block.background === 'grid'">
+      <span
+        v-for="cross in CROSSES"
+        :key="cross"
+        :class="['absolute hidden size-[13px] opacity-55 md:block', cross]"
+        style="
+          background:
+            linear-gradient(var(--color-mark), var(--color-mark)) center / 100% 1px no-repeat,
+            linear-gradient(var(--color-mark), var(--color-mark)) center / 1px 100% no-repeat;
+        "
+      />
+    </template>
+  </div>
 </template>

@@ -19,7 +19,7 @@ export const buttonVariants = cva(
       variant: {
         default: 'border-transparent bg-secondary/20 text-primary hover:bg-secondary/40',
         primary:
-          'border-primary bg-primary text-primary-foreground hover:bg-white hover:border-white hover:shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_8%,transparent)]',
+          'border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_12%,transparent)]',
         outline:
           'border-border-strong bg-elevated/30 text-primary hover:border-[var(--color-mark)] hover:bg-elevated',
         ghost: 'border-transparent hover:bg-primary/80',

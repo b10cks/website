@@ -1,27 +1,32 @@
 <script setup lang="ts">
 const props = withDefaults(
   defineProps<{
-    height?: 'sm' | 'md'
+    height?: 'xs' | 'sm' | 'md'
     drift?: boolean
-    marks?: boolean
     labelLeft?: string
     labelRight?: string
   }>(),
-  { height: 'md', drift: false, marks: true }
+  { height: 'md', drift: false }
 )
 
 const hasLabels = computed(() => Boolean(props.labelLeft || props.labelRight))
+
+/* A band with labels needs room for them, so it never goes below the small height. */
+const heightClass = computed(() => {
+  if (hasLabels.value) return props.height === 'md' ? 'h-12 sm:h-16' : 'h-12'
+  return { xs: 'h-6', sm: 'h-12', md: 'h-12 sm:h-16' }[props.height]
+})
 </script>
 
 <template>
   <div
-    class="content-full-width content-grid relative border-y border-border-strong"
+    class="content-full-width content-grid"
     :aria-hidden="hasLabels ? undefined : 'true'"
   >
     <div
       :class="[
-        'bg-stripes col-[content] flex items-center justify-between px-4 lg:px-6',
-        height === 'sm' && !hasLabels ? 'h-12' : 'h-12 sm:h-16',
+        'bg-stripes col-rail flex items-center justify-between border-y border-border px-4 [--pattern-size:10px] lg:px-6',
+        heightClass,
         drift && 'pattern-drift',
       ]"
     >
@@ -35,17 +40,6 @@ const hasLabels = computed(() => Boolean(props.labelLeft || props.labelRight))
         class="hidden border border-border-strong bg-background px-2.5 py-1.5 font-mono text-[10px] tracking-widest text-foreground uppercase sm:inline-block"
         >{{ labelRight }}</span
       >
-    </div>
-    <div
-      v-if="marks"
-      class="frame-layer content-full-width content-grid"
-    >
-      <div class="relative">
-        <span class="reg-mark reg-mark-tl" />
-        <span class="reg-mark reg-mark-tr" />
-        <span class="reg-mark reg-mark-bl" />
-        <span class="reg-mark reg-mark-br" />
-      </div>
     </div>
   </div>
 </template>

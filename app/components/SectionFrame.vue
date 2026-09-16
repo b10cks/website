@@ -1,38 +1,26 @@
 <script setup lang="ts">
-const props = withDefaults(
+withDefaults(
   defineProps<{
     rails?: 'solid' | 'dashed' | 'none'
-    gutter?: 'none' | 'hatch'
+    /** Redraw the rails locally, for sections whose own surface covers the page frame. */
+    paint?: boolean
   }>(),
-  { rails: 'solid', gutter: 'hatch' }
+  { rails: 'solid', paint: false }
 )
-
-const needsMask = computed(() => props.rails !== 'solid')
 </script>
 
 <template>
   <div
-    v-if="needsMask"
+    v-if="rails !== 'solid' || paint"
     class="frame-layer content-grid"
     aria-hidden="true"
   >
-    <div class="frame-rails frame-rails-mask" />
-  </div>
-
-  <div
-    v-if="rails === 'dashed'"
-    class="frame-layer content-grid"
-    aria-hidden="true"
-  >
-    <div class="frame-rails frame-rails-dashed" />
-  </div>
-
-  <div
-    v-if="gutter === 'none'"
-    class="frame-layer content-grid"
-    aria-hidden="true"
-  >
-    <div class="col-gutter-left bg-background" />
-    <div class="col-gutter-right bg-background" />
+    <div
+      :class="[
+        'col-rail frame-rails max-sm:hidden',
+        rails === 'dashed' && 'frame-rails-dashed',
+        rails === 'none' && 'frame-rails-mask',
+      ]"
+    />
   </div>
 </template>

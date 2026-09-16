@@ -73,7 +73,7 @@ const processedColumnB = useProcessedBlocks(() => props.block.columnB)
     <div
       :class="[
         'space-y-12 md:space-y-0',
-        isEven ? 'md:gap-0' : 'md:gap-6',
+        isEven ? 'md:gap-14' : 'md:gap-6',
         isFullWidth ? 'content-grid items-center' : 'grid md:grid-cols-12',
       ]"
     >

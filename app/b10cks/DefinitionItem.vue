@@ -11,7 +11,7 @@ defineProps<{ block: B10cksDefinitionItem }>()
   >
     <dt
       v-editable-field="{ id: block.id, field: 'term' }"
-      class="text-right text-sm leading-6 font-semibold text-gray-600 md:leading-8"
+      class="text-right text-sm leading-6 font-semibold text-foreground md:leading-8"
     >
       {{ block.term }}
     </dt>

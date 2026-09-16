@@ -7,7 +7,7 @@ defineProps<{ block: B10cksDimensionLine }>()
 <template>
   <p
     v-editable="block"
-    class="dimension rail-pad"
+    class="dimension"
   >
     <span v-editable-field="{ id: block.id, field: 'label' }">{{ block.label }}</span>
   </p>

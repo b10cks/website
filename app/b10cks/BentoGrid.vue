@@ -60,7 +60,7 @@ function getItemClass(item: B10cksBentoGridItem) {
       :class="[getItemClass(item)]"
       class="rounded bg-gradient-to-b from-gray-800 to-gray-950 p-px"
     >
-      <div class="relative size-full rounded-[calc(0.5rem-1px)] bg-gray-900 p-[calc(1.5rem-1px)]">
+      <div class="relative size-full rounded-[calc(0.5rem-1px)] bg-card p-[calc(1.5rem-1px)]">
         <Background
           v-if="item.background?.length"
           :block="item.background[0]"

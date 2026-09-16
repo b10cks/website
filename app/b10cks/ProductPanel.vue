@@ -79,7 +79,7 @@ function isVideo(asset: B10cksAsset) {
     :data-visible="isVisible"
     :style="{ '--accent': `var(--${block.accent || 'accent-1'})` }"
   >
-    <div class="fx-item rail-pad col-[content] space-y-6 lg:col-start-2 lg:col-end-8 lg:px-0">
+    <div class="fx-item col-[content] space-y-6 lg:col-start-2 lg:col-end-8">
       <p class="eyebrow gap-2.5">
         <span
           aria-hidden="true"
@@ -165,7 +165,7 @@ function isVideo(asset: B10cksAsset) {
     </div>
 
     <div
-      class="fx-item fx-fade rail-pad col-[content] lg:col-start-2 lg:col-end-8 lg:px-0"
+      class="fx-item col-[content] lg:col-start-2 lg:col-end-8"
       style="--fx-i: 2"
     >
       <div
@@ -205,7 +205,7 @@ function isVideo(asset: B10cksAsset) {
     <div
       v-if="rowFooter && footerLink"
       v-editable="rowFooter"
-      class="fx-item fx-fade col-[content]"
+      class="fx-item col-[content]"
       style="--fx-i: 3"
     >
       <NuxtLink

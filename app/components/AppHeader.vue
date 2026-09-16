@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useWindowScroll } from '@vueuse/core'
-
 import Logo from '~/assets/logo.svg?component'
 import type { B10cksConfig } from '~/b10cks/types'
 
@@ -15,23 +13,15 @@ const toggleMenu = () => {
 }
 
 const menuOverlayClasses = computed(() => ({ 'translate-x-full': !showMenu.value }))
-
-const { y } = useWindowScroll()
-const isScrolled = computed(() => y.value > 8)
 </script>
 
 <template>
   <header
-    :class="[
-      'sticky top-0 z-40 overflow-x-clip border-b py-4 transition-all duration-300 ease-butter',
-      isScrolled
-        ? 'border-border-strong bg-background/95 backdrop-blur-sm'
-        : 'border-transparent bg-transparent',
-    ]"
+    class="sticky top-0 z-40 overflow-x-clip border-b border-border bg-background/95 py-4 backdrop-blur-sm"
     aria-label="site header"
   >
     <div class="content-grid">
-      <div class="flex items-center gap-6">
+      <div class="col-rail flex items-center gap-6 px-6">
         <NuxtLink
           :to="`/${locale}`"
           :aria-label="`${config.siteName} - Homepage`"
@@ -60,6 +50,7 @@ const isScrolled = computed(() => y.value > 8)
         </NavigationMenu>
         <div class="ml-auto flex items-center gap-4">
           <div class="hidden items-center gap-4 sm:flex">
+            <ThemeSwitch />
             <GithubStars class="hidden md:inline-flex" />
             <B10cksComponent
               v-for="action in config.actions"
@@ -177,7 +168,8 @@ const isScrolled = computed(() => y.value > 8)
           </div>
         </nav>
       </div>
-      <div class="flex flex-wrap justify-center gap-6 py-3">
+      <div class="flex flex-wrap items-center justify-center gap-6 py-3">
+        <ThemeSwitch />
         <B10cksComponent
           v-for="action in config.actions"
           :key="action.id"

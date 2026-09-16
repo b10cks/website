@@ -33,8 +33,8 @@ const chipRows = computed(() =>
     class="fx-group grid gap-4"
     :data-visible="isVisible"
   >
-    <div class="block-grid lg:grid-cols-2">
-      <div class="fx-item fx-fade flex flex-col items-start gap-6 bg-card p-8">
+    <div class="block-grid fx-item lg:grid-cols-2">
+      <div class="flex flex-col items-start gap-6 bg-card p-8">
         <img
           v-if="block.logo"
           v-editable-field="{ id: block.id, field: 'logo' }"
@@ -89,10 +89,7 @@ const chipRows = computed(() =>
           </div>
         </dl>
       </div>
-      <div
-        class="fx-item fx-fade bg-stripes grid min-h-72 bg-background p-6 lg:p-10"
-        style="--fx-i: 1"
-      >
+      <div class="bg-stripes grid min-h-72 bg-background p-6 lg:p-10">
         <figure
           v-if="block.media"
           v-editable-field="{ id: block.id, field: 'media' }"

@@ -33,7 +33,7 @@ const props = defineProps<{
           :alt="block.logo.data?.alt"
           class="h-10 w-auto object-cover"
         />
-        <div class="h-12 w-px bg-gray-800" />
+        <div class="h-12 w-px bg-border-strong" />
       </template>
       <div class="font-mono uppercase">
         <h3

@@ -162,13 +162,13 @@ const { elRef, isVisible } = useOnceVisible()
 
     <ol
       v-if="filteredEntries.length"
-      class="block-grid sm:grid-cols-2 xl:grid-cols-3"
+      class="block-grid fx-item sm:grid-cols-2 xl:grid-cols-3"
+      style="--fx-i: 4"
     >
       <li
-        v-for="(entry, index) in filteredEntries"
+        v-for="entry in filteredEntries"
         :key="entry.id"
-        class="fx-item fx-fade bg-card"
-        :style="{ '--fx-i': Math.min(index, 8) }"
+        class="bg-card"
       >
         <article
           class="group relative flex h-full flex-col transition-shadow duration-300 ease-butter focus-within:shadow-[inset_0_0_0_1px_var(--color-mark)] hover:shadow-[inset_0_0_0_1px_var(--color-mark)]"

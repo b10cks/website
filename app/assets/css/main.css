@@ -58,32 +58,36 @@
   --color-gray-900: oklch(0.206 0.008 277.83);
   --color-gray-950: oklch(0.151 0.004 285.34);
 
-  --background: var(--color-gray-950);
-  --foreground: var(--color-gray-400);
-  --card: var(--color-gray-900);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: var(--color-gray-900);
-  --popover-foreground: var(--color-gray-400);
-  --primary: var(--color-gray-50);
-  --primary-foreground: var(--color-gray-900);
-  --secondary: var(--color-gray-800);
-  --secondary-foreground: var(--color-gray-50);
+  /*
+   * Every surface token carries both palettes. `light-dark()` picks one from the nearest
+   * `color-scheme`, so a section can flip its own scheme and everything inside follows.
+   */
+  --background: light-dark(oklch(0.988 0.002 95), var(--color-gray-950));
+  --foreground: light-dark(var(--color-gray-600), var(--color-gray-400));
+  --card: light-dark(oklch(1 0 0), var(--color-gray-900));
+  --card-foreground: light-dark(var(--color-gray-950), oklch(0.985 0 0));
+  --popover: light-dark(oklch(1 0 0), var(--color-gray-900));
+  --popover-foreground: light-dark(var(--color-gray-600), var(--color-gray-400));
+  --primary: light-dark(var(--color-gray-950), var(--color-gray-50));
+  --primary-foreground: light-dark(oklch(1 0 0), var(--color-gray-900));
+  --secondary: light-dark(var(--color-gray-100), var(--color-gray-800));
+  --secondary-foreground: light-dark(var(--color-gray-950), var(--color-gray-50));
   --muted: var(--color-gray-600);
-  --muted2: var(--color-gray-850);
-  --elevated: var(--color-gray-850);
+  --muted2: light-dark(var(--color-gray-100), var(--color-gray-850));
+  --elevated: light-dark(var(--color-gray-100), var(--color-gray-850));
   --muted-foreground: var(--color-gray-500);
-  --accent: var(--color-gray-800);
-  --accent-foreground: var(--color-gray-50);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --border-strong: oklch(1 0 0 / 21%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --accent-1: var(--color-blue-500);
-  --accent-2: oklch(0.696 0.17 162.48);
-  --accent-3: oklch(0.769 0.188 70.08);
-  --accent-4: oklch(0.627 0.265 303.9);
-  --accent-5: oklch(0.645 0.246 16.439);
+  --accent: light-dark(var(--color-gray-100), var(--color-gray-800));
+  --accent-foreground: light-dark(var(--color-gray-950), var(--color-gray-50));
+  --destructive: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
+  --border: light-dark(oklch(0 0 0 / 12%), oklch(1 0 0 / 12%));
+  --border-strong: light-dark(oklch(0 0 0 / 21%), oklch(1 0 0 / 21%));
+  --input: light-dark(oklch(0 0 0 / 15%), oklch(1 0 0 / 15%));
+  --ring: light-dark(oklch(0.45 0 0), oklch(0.556 0 0));
+  --accent-1: light-dark(var(--color-blue-700), var(--color-blue-500));
+  --accent-2: light-dark(oklch(0.55 0.14 162.48), oklch(0.696 0.17 162.48));
+  --accent-3: light-dark(oklch(0.58 0.15 70.08), oklch(0.769 0.188 70.08));
+  --accent-4: light-dark(oklch(0.5 0.22 303.9), oklch(0.627 0.265 303.9));
+  --accent-5: light-dark(oklch(0.55 0.21 16.439), oklch(0.645 0.246 16.439));
 }
 
 @theme inline {
@@ -117,24 +121,82 @@
   --color-chart-4: var(--accent-4);
   --color-chart-5: var(--accent-5);
 
-  --color-line: color-mix(in oklab, oklch(1 0 0) 21%, var(--background));
+  --color-line: light-dark(oklch(0 0 0 / 21%), oklch(1 0 0 / 21%));
 }
 
 @theme {
-  --stripe-ink: oklch(1 0 0 / 15%);
+  --stripe-ink: light-dark(oklch(0 0 0 / 10%), oklch(1 0 0 / 15%));
   --pattern-size: 14px;
-  --rail-pad: clamp(28px, 4.2vw, 64px);
-  --section-space: clamp(64px, 7vw, 104px);
+  --rail-pad: clamp(24px, 6.25vw, 80px);
+  --section-space: clamp(64px, 7.5vw, 96px);
   --page-margin: 2rem;
-  --color-mark: oklch(1 0 0 / 48%);
+  --color-mark: light-dark(oklch(0 0 0 / 40%), oklch(1 0 0 / 48%));
 }
 
 @layer base {
   :root {
     --grid-margin: 0px;
-    --content-max-width: 1280px;
+    --content-max-width: 1360px;
+    color-scheme: dark;
 
     @apply lg:[--grid-margin:3rem];
+  }
+
+  /* An explicit choice (cookie, mirrored onto <html>) wins; without one the OS decides. */
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      color-scheme: light;
+    }
+  }
+
+  /*
+   * Section tones. Color and deep pin their own scheme so the light-dark() tokens resolve dark
+   * inside them whatever the page is set to; soft only nudges the paper.
+   */
+  .tone-color {
+    color-scheme: dark;
+    --background: oklch(0.46 0.16 251);
+    --foreground: oklch(0.9 0.03 240);
+    --card: oklch(1 0 0 / 7%);
+    --card-foreground: oklch(1 0 0);
+    --popover: oklch(0.44 0.15 250);
+    --primary: oklch(1 0 0);
+    --primary-foreground: oklch(0.44 0.15 250);
+    --secondary: oklch(1 0 0 / 14%);
+    --secondary-foreground: oklch(1 0 0);
+    --muted: oklch(0.9 0.03 240);
+    --muted-foreground: oklch(0.84 0.03 240);
+    --elevated: oklch(1 0 0 / 10%);
+    --muted2: oklch(1 0 0 / 10%);
+    --accent: oklch(1 0 0 / 12%);
+    --accent-foreground: oklch(1 0 0);
+    --border: oklch(1 0 0 / 18%);
+    --border-strong: oklch(1 0 0 / 32%);
+    --input: oklch(1 0 0 / 20%);
+    --ring: oklch(1 0 0 / 60%);
+    --accent-1: oklch(0.93 0.07 215);
+    --accent-2: oklch(0.9 0.12 162);
+    --stripe-ink: oklch(1 0 0 / 16%);
+    --color-mark: oklch(1 0 0 / 60%);
+    --color-line: oklch(1 0 0 / 18%);
+  }
+
+  .tone-deep {
+    color-scheme: dark;
+    --background: oklch(0.2 0.008 278);
+    --card: oklch(0.235 0.01 278);
+    --elevated: oklch(0.27 0.012 278);
+    --muted2: oklch(0.27 0.012 278);
+    --secondary: oklch(0.3 0.015 278);
+    --accent-1: oklch(0.76 0.12 240);
+  }
+
+  .tone-soft {
+    --background: light-dark(oklch(0.965 0.003 95), oklch(0.18 0.006 278));
   }
 
   * {
@@ -160,10 +222,6 @@
     background-size: var(--pattern-size) var(--pattern-size);
   }
 
-  .rail-pad {
-    padding-inline: var(--rail-pad);
-  }
-
   .mask-radial {
     -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 80%);
     mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 80%);
@@ -179,6 +237,15 @@
     mask-image: radial-gradient(125% 125% at 50% 90%, transparent 40%, #000 80%);
   }
 
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--stripe-ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--stripe-ink) 1px, transparent 1px);
+    background-size: calc(var(--pattern-size) * 4) calc(var(--pattern-size) * 4);
+    background-position: center top;
+    opacity: 0.45;
+  }
+
   .bg-sm {
     --pattern-size: 8px;
   }
@@ -191,9 +258,16 @@
     --pattern-size: 24px;
   }
 
+  /*
+   * The page frame: a 1360px box whose side rules sit on the `rail` lines, with the content inset
+   * by --rail-pad inside them. Blocks land in the content column by default; a block that wants
+   * to touch the frame (stripes, header) takes `col-rail`, a full-bleed one `content-full-width`.
+   */
   .content-grid {
     --content-gap: 1.5rem;
-    --content-col: calc((var(--content-max-width) - 11 * var(--content-gap)) / 12);
+    --content-col: calc(
+      (var(--content-max-width) - 2 * var(--rail-pad) - 11 * var(--content-gap)) / 12
+    );
 
     display: grid;
     row-gap: 1.5rem;
@@ -201,6 +275,8 @@
     grid-template-columns:
       [full-width-start]
       minmax(var(--grid-margin), 1fr)
+      [rail-start]
+      var(--rail-pad)
       [content-start]
       repeat(2, minmax(0, var(--content-col)))
       [narrow-start]
@@ -208,6 +284,8 @@
       [narrow-end]
       repeat(2, minmax(0, var(--content-col)))
       [content-end]
+      var(--rail-pad)
+      [rail-end]
       minmax(var(--grid-margin), 1fr)
       [full-width-end];
   }
@@ -226,12 +304,8 @@
     grid-column: full-width;
   }
 
-  .content-grid > .col-gutter-left {
-    grid-column: full-width-start / content-start;
-  }
-
-  .content-grid > .col-gutter-right {
-    grid-column: content-end / full-width-end;
+  .content-grid > .col-rail {
+    grid-column: rail;
   }
 
   .nav-within {
@@ -251,14 +325,19 @@
 }
 
 @layer components {
+  /*
+   * Entrance reveals are opacity only. Anything that moves or scales fights the drawn frame
+   * lines, and anything that composites (transform, filter) makes a card's own background flash
+   * against the grid rules behind it. Plates with gap-px rules fade as one unit, so the rules
+   * never show up before their cells do.
+   */
   .fx-group {
-    --fx-stagger: 90ms;
+    --fx-stagger: 80ms;
   }
 
   @keyframes fx-enter {
     from {
       opacity: 0;
-      translate: 0 var(--fx-rise, 1.5rem);
     }
   }
 
@@ -269,12 +348,8 @@
 
   .fx-group[data-visible='true'] .fx-item,
   .fx-item[data-visible='true'] {
-    animation: fx-enter 0.7s var(--ease-butter) backwards;
+    animation: fx-enter 900ms cubic-bezier(0.33, 0, 0.2, 1) backwards;
     animation-delay: calc(var(--fx-i, 0) * var(--fx-stagger));
-  }
-
-  .fx-item.fx-fade {
-    --fx-rise: 0rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -295,13 +370,12 @@
   }
 
   .eyebrow {
-    @apply inline-flex w-fit items-center gap-3 font-mono text-xs tracking-wider text-muted uppercase;
+    @apply inline-flex w-fit items-center gap-2.5 font-mono text-[11px] leading-[1.5] tracking-[0.07em] text-accent uppercase;
   }
 
   .eyebrow::before {
     content: '';
-    @apply size-1.5 shrink-0;
-    background: var(--accent);
+    @apply size-[5px] shrink-0 bg-current;
   }
 
   .eyebrow-accent {
@@ -320,11 +394,30 @@
     box-shadow: inset 0 0 0 1px var(--accent);
   }
 
+  /*
+   * A corner gradient that is quietly present at rest and lifts on hover. The strength is a
+   * registered property so the gradient itself can be transitioned; a plain background-image
+   * would jump between the two states.
+   */
+  @property --wash-strength {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+
   .cell-wash {
-    @apply transition-[box-shadow,background-color] duration-300 ease-butter;
+    --wash-strength: 7%;
+    background-color: color-mix(in oklab, var(--accent) 1.5%, var(--background));
+    background-image: linear-gradient(
+      140deg,
+      color-mix(in oklab, var(--accent) var(--wash-strength), transparent),
+      transparent 75%
+    );
+    @apply transition-[box-shadow,background-color,--wash-strength] duration-500 ease-butter;
   }
 
   .cell-wash:is(:hover, :focus-within) {
+    --wash-strength: 16%;
     background-color: color-mix(in oklab, var(--accent) 5%, var(--background));
   }
 
@@ -338,6 +431,31 @@
 
   .cell-arrow {
     @apply absolute top-6 right-6 size-4 text-muted-foreground transition-[transform,color] duration-300 ease-butter group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary lg:top-8 lg:right-8;
+  }
+
+  @keyframes caret-blink {
+    0%,
+    48% {
+      opacity: 1;
+    }
+    52%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /** Block caret trailing a shell command, sized off the surrounding mono text. */
+  .caret {
+    @apply inline-block w-[0.5em] shrink-0 self-center bg-accent;
+    height: 1.05em;
+    animation: caret-blink 1.2s steps(1, end) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caret {
+      animation: none;
+      opacity: 0.6;
+    }
   }
 
   .frame-layer {
@@ -359,91 +477,6 @@
 
   .frame-rails-mask {
     border-color: var(--color-background);
-  }
-
-  .page-frame {
-    @apply pointer-events-none absolute inset-0 hidden select-none;
-  }
-
-  @media (min-width: 1536px) {
-    .page-frame {
-      display: block;
-    }
-  }
-
-  .page-frame-edge {
-    @apply absolute inset-y-0;
-
-    width: var(--page-margin);
-    background-color: var(--color-background);
-    border-color: var(--color-border-strong);
-  }
-
-  .reg-mark {
-    --reg-size: 13px;
-    --reg-arm: 100%;
-
-    @apply absolute z-10;
-
-    width: var(--reg-size);
-    height: var(--reg-size);
-    background-image:
-      linear-gradient(var(--color-mark), var(--color-mark)),
-      linear-gradient(var(--color-mark), var(--color-mark));
-    background-size:
-      var(--reg-arm) 1px,
-      1px var(--reg-arm);
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-
-  .reg-mark-corner {
-    --reg-size: 16px;
-    --reg-arm: 50%;
-  }
-
-  .reg-mark-corner.reg-mark-tl {
-    background-position:
-      right center,
-      center bottom;
-  }
-
-  .reg-mark-corner.reg-mark-tr {
-    background-position:
-      left center,
-      center bottom;
-  }
-
-  .reg-mark-corner.reg-mark-bl {
-    background-position:
-      right center,
-      center top;
-  }
-
-  .reg-mark-corner.reg-mark-br {
-    background-position:
-      left center,
-      center top;
-  }
-
-  .reg-mark-tl {
-    top: calc(var(--reg-size) / -2);
-    left: calc(0.5px - var(--reg-size) / 2);
-  }
-
-  .reg-mark-tr {
-    top: calc(var(--reg-size) / -2);
-    right: calc(0.5px - var(--reg-size) / 2);
-  }
-
-  .reg-mark-bl {
-    bottom: calc(var(--reg-size) / -2);
-    left: calc(0.5px - var(--reg-size) / 2);
-  }
-
-  .reg-mark-br {
-    bottom: calc(var(--reg-size) / -2);
-    right: calc(0.5px - var(--reg-size) / 2);
   }
 
   @keyframes pattern-drift {
@@ -908,13 +941,13 @@
       @apply relative my-4 ml-8 list-disc;
     }
     blockquote {
-      @apply mb-12 border-l-4 border-gray-500 py-4 pl-4 text-gray-600 italic;
+      @apply mb-12 border-l-4 border-border-strong py-4 pl-4 text-muted italic;
     }
     * + blockquote {
       @apply mt-12;
     }
     hr {
-      @apply my-6 border-t border-gray-300;
+      @apply my-6 border-t border-border;
     }
 
     table {
@@ -924,10 +957,10 @@
       @apply mt-12;
     }
     th {
-      @apply border border-gray-800 bg-gray-900 px-4 py-2 font-mono text-xs font-medium text-accent uppercase;
+      @apply border border-border bg-card px-4 py-2 font-mono text-xs font-medium text-accent uppercase;
     }
     td {
-      @apply border border-gray-800 px-4 py-2;
+      @apply border border-border px-4 py-2;
     }
   }
 }

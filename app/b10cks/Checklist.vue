@@ -19,19 +19,16 @@ const gridClass = computed(
     v-if="items.length"
     ref="elRef"
     v-editable="block"
-    :class="['fx-group block-grid', gridClass]"
+    :class="['fx-group fx-item block-grid', gridClass]"
     :data-visible="isVisible"
     :style="block.accent ? { '--accent': `var(--${block.accent})` } : undefined"
   >
     <li
-      v-for="(item, index) in items"
+      v-for="item in items"
       :key="item.id"
       v-editable="item"
-      class="wash-band fx-item fx-fade flex items-center justify-center gap-2 bg-background px-4 py-8 text-center font-mono text-xs tracking-wider text-foreground uppercase"
-      :style="{
-        '--fx-i': index,
-        ...(item.accent ? { '--accent': `var(--${item.accent})` } : {}),
-      }"
+      class="wash-band flex items-center justify-center gap-2 bg-background px-4 py-8 text-center font-mono text-xs tracking-wider text-foreground uppercase"
+      :style="item.accent ? { '--accent': `var(--${item.accent})` } : undefined"
     >
       <Icon
         v-if="item.icon"

@@ -22,61 +22,63 @@ const socialLinks = computed(() => {
     role="contentinfo"
     aria-label="Site footer"
   >
-    <section class="content-grid relative pb-10">
-      <FrameCorners edge="bottom" />
-      <StripeBand />
+    <section class="content-grid">
+      <StripeBand height="md" />
 
-      <div class="rail-pad grid w-full gap-12 pt-10 pb-8 lg:grid-cols-12 lg:gap-8 lg:pt-14">
-        <div
-          class="flex flex-col items-start gap-6 border-border lg:col-span-4 lg:border-r lg:pr-12"
-        >
+      <div
+        class="grid w-full gap-10 pt-10 pb-8 lg:grid-cols-[minmax(220px,0.85fr)_minmax(0,2.15fr)] lg:gap-12 lg:pt-16 lg:pb-14"
+      >
+        <div class="flex flex-col items-start gap-6 border-border lg:border-r lg:pr-8">
           <NuxtLink
             :to="`/${locale}`"
             :aria-label="`${config?.siteName} - To Home`"
             class="shrink-0 text-primary"
           >
-            <OverdrawnBorder class="w-fit p-2">
-              <Logo
-                class="size-5"
-                aria-hidden="true"
-                :aria-label="`${config?.siteName} - Logo`"
-              />
-            </OverdrawnBorder>
+            <span class="inline-flex items-center gap-4">
+              <OverdrawnBorder class="w-fit p-2">
+                <Logo
+                  class="size-5"
+                  aria-hidden="true"
+                  :aria-label="`${config?.siteName} - Logo`"
+                />
+              </OverdrawnBorder>
+            </span>
           </NuxtLink>
           <Markdown
             v-if="config?.footerText"
             v-editable-field="{ id: config?.id, field: 'footerText' }"
             :content="config.footerText"
-            class="prose prose-invert max-w-xs text-sm text-muted-foreground"
+            class="prose max-w-[29ch] text-[15px] leading-[1.75] text-foreground"
           />
-          <div class="mt-auto pt-6">
+          <div class="mt-auto pt-4">
             <div
               v-if="config?.socialHeader"
               v-editable-field="{ id: config.id, field: 'socialHeader' }"
-              class="mb-4 font-mono text-xs tracking-wider text-muted-foreground uppercase"
+              class="mb-4 font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase"
             >
               {{ config?.socialHeader }}
             </div>
-            <div class="flex gap-x-5">
+            <div class="flex gap-x-3">
               <NuxtLink
                 v-for="{ url, icon, name } in socialLinks"
                 :key="url"
                 :to="url"
                 :title="name"
                 target="_blank"
+                class="transition-colors duration-300 ease-butter hover:text-accent-foreground"
               >
                 <component
                   :is="icon"
                   :aria-label="name"
                   :alt="name"
-                  class="size-5 text-muted-foreground transition-colors duration-300 hover:text-primary"
+                  class="size-[18px]"
                 />
               </NuxtLink>
             </div>
           </div>
         </div>
         <nav
-          class="nav-within grid grid-cols-2 gap-x-8 gap-y-10 text-sm sm:grid-cols-3 lg:col-span-8 lg:pl-4"
+          class="nav-within grid grid-cols-2 gap-x-6 gap-y-9 text-sm sm:grid-cols-3 lg:grid-cols-4"
           aria-label="Footer"
         >
           <B10cksComponent
@@ -88,7 +90,7 @@ const socialLinks = computed(() => {
       </div>
 
       <div
-        class="rail-pad flex w-full flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+        class="flex w-full flex-col gap-4 border-t border-border pt-6 pb-8 text-xs text-muted-foreground sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
       >
         <Markdown
           v-if="config?.copyright"
@@ -98,7 +100,7 @@ const socialLinks = computed(() => {
         />
         <div
           v-editable-field="{ id: config?.id, field: 'footerLinks' }"
-          class="nav-within flex flex-wrap gap-x-6 gap-y-2"
+          class="nav-within flex flex-wrap gap-x-5 gap-y-2"
         >
           <B10cksComponent
             v-for="block in config?.footerLinks"

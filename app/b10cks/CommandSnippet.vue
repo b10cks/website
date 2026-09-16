@@ -41,26 +41,26 @@ onUnmounted(() => clearTimeout(resetTimer))
   <div
     v-if="isPanel"
     v-editable="block"
-    class="block-panel mx-4 flex flex-col bg-background sm:mx-6"
+    class="block-panel flex flex-col bg-card"
     :aria-label="block.label || undefined"
   >
     <div
-      class="flex items-center justify-between gap-4 border-b border-border px-5 py-4 font-mono text-[10px] tracking-wider text-foreground uppercase"
+      class="flex items-center justify-between gap-4 border-b border-border px-5 py-4 font-mono text-[10px] leading-[1.6] tracking-[0.04em] text-muted-foreground uppercase"
     >
       <span v-editable-field="{ id: block.id, field: 'heading' }">{{ block.heading }}</span>
       <span
         v-if="block.badge"
-        class="shrink-0 border border-border-strong px-2 py-1 text-accent"
+        class="shrink-0 text-accent"
         >{{ block.badge }}</span
       >
     </div>
 
     <code
-      class="flex scrollbar-none items-center gap-2 overflow-x-auto px-5 py-6 font-mono text-sm whitespace-nowrap"
+      class="flex scrollbar-none items-baseline gap-3 overflow-x-auto px-5 py-8 font-mono text-xs leading-[1.9] whitespace-nowrap"
     >
       <span
         aria-hidden="true"
-        class="text-muted-foreground select-none"
+        class="text-accent select-none"
         >{{ block.prefix ?? '$' }}</span
       >
       <span
@@ -68,19 +68,23 @@ onUnmounted(() => clearTimeout(resetTimer))
         class="text-primary"
         >{{ block.command }}</span
       >
+      <span
+        aria-hidden="true"
+        class="caret"
+      />
     </code>
 
     <div class="flex items-center justify-between gap-4 border-t border-border px-5 py-4">
       <p
         role="status"
         aria-live="polite"
-        class="font-mono text-[10px] tracking-wide text-muted-foreground"
+        class="font-mono text-[11px] leading-[1.6] text-muted-foreground"
       >
         {{ copied ? t('commandSnippet.copied', 'Copied to clipboard') : block.note }}
       </p>
       <button
         type="button"
-        class="flex shrink-0 cursor-pointer items-center gap-2 border border-border-strong px-3 py-2 font-mono text-[10px] tracking-wider text-foreground uppercase transition-colors duration-300 ease-butter hover:bg-elevated hover:text-primary focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+        class="flex shrink-0 cursor-pointer items-center gap-2 rounded-[2px] border border-border bg-elevated px-2.5 py-2 text-xs text-primary transition-colors duration-300 ease-butter hover:border-accent focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
         :aria-label="t('commandSnippet.copy', 'Copy command')"
         @click="copyCommand"
       >
@@ -113,6 +117,10 @@ onUnmounted(() => clearTimeout(resetTimer))
         class="text-primary"
         >{{ block.command }}</span
       >
+      <span
+        aria-hidden="true"
+        class="caret"
+      />
     </code>
     <button
       type="button"

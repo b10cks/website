@@ -55,12 +55,12 @@ const leave = (element: HTMLElement) => {
 <template>
   <div
     v-editable="block"
-    class="rail-pad grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16"
+    class="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14"
   >
     <h2
       v-if="block.header"
       v-editable-field="{ id: block.id, field: 'header' }"
-      class="text-[clamp(26px,2.6vw,33px)] leading-[1.15] font-medium tracking-[-0.045em] text-balance text-primary"
+      class="text-[clamp(32px,3.75vw,48px)] leading-[1.08] font-medium tracking-[-0.035em] text-balance whitespace-pre-line text-primary"
     >
       {{ block.header }}
     </h2>
@@ -80,20 +80,20 @@ const leave = (element: HTMLElement) => {
           :answer="item.answer"
         />
         <button
-          class="flex w-full cursor-pointer items-start justify-between gap-6 py-7 text-left"
+          class="flex w-full cursor-pointer items-start justify-between gap-6 py-6 text-left"
           :aria-expanded="isActive(item)"
           :aria-controls="`accordion-${item.id}`"
           @click="toggleItem(item)"
         >
           <h3
             v-editable-field="{ id: item.id, field: 'question' }"
-            class="text-[17px] font-medium text-balance text-primary"
+            class="text-base leading-[1.5] font-medium text-balance text-primary"
           >
             {{ item.question }}
           </h3>
           <span
             aria-hidden="true"
-            class="shrink-0 font-mono text-[17px] leading-[1.5] text-muted-foreground"
+            class="shrink-0 font-mono text-xl leading-[1.2] text-accent"
             >{{ isActive(item) ? '−' : '+' }}</span
           >
         </button>
@@ -109,7 +109,7 @@ const leave = (element: HTMLElement) => {
             class="overflow-hidden"
           >
             <Markdown
-              class="prose max-w-prose pr-6 pb-7 text-base leading-[1.8]"
+              class="prose max-w-prose pr-7 pb-6 text-[15px] leading-[1.75]"
               :content="item.answer"
             />
           </div>

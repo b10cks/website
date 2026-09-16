@@ -22,23 +22,23 @@ const diagramLabels = computed(() =>
     v-editable="block"
     v-bind="link"
     :class="[
-      'diagram-host cell cell-wash wash-paper group gap-0 px-[clamp(24px,2.2vw,36px)] pt-9 pb-10 lg:pt-10 lg:pb-11',
+      'diagram-host cell-wash group flex h-full min-w-0 flex-col p-5 lg:p-6',
       link && 'cell-link',
     ]"
     :style="block.accent ? { '--accent': `var(--${block.accent})` } : undefined"
   >
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between gap-2">
       <span
         v-if="block.count"
         v-editable-field="{ id: block.id, field: 'count' }"
-        class="font-mono text-[11px] tracking-wider text-muted-foreground uppercase"
+        class="font-mono text-[10px] leading-[1.5] tracking-[0.035em] text-muted-foreground uppercase"
         >{{ block.count }}</span
       >
       <Icon
         v-if="block.icon"
         :name="block.icon"
         aria-hidden="true"
-        class="ml-auto size-[23px] text-accent transition-transform duration-300 ease-butter group-hover:-translate-y-[3px]"
+        class="ml-auto size-[22px] text-accent transition-transform duration-300 ease-butter group-hover:-translate-y-[3px]"
       />
     </div>
 
@@ -46,19 +46,19 @@ const diagramLabels = computed(() =>
       v-if="block.diagram && block.diagram !== 'none'"
       :kind="block.diagram"
       :labels="diagramLabels"
-      class="mt-6 mb-8 lg:mt-8 lg:mb-10"
+      class="mt-5"
     />
 
     <h3
       v-editable-field="{ id: block.id, field: 'header' }"
-      class="mb-[18px] text-[26px] leading-[1.2] font-medium tracking-[-0.028em] text-balance text-primary lg:text-[27px]"
+      class="mt-4 text-[22px] leading-[1.25] font-medium tracking-[-0.02em] text-balance text-primary"
     >
       {{ block.header }}
     </h3>
     <p
       v-if="block.content"
       v-editable-field="{ id: block.id, field: 'content' }"
-      class="text-base leading-[1.8] text-foreground sm:max-w-[320px]"
+      class="mt-3.5 text-[15px] leading-[1.65] text-pretty text-foreground"
     >
       {{ block.content }}
     </p>
@@ -66,12 +66,12 @@ const diagramLabels = computed(() =>
     <span
       v-if="link"
       aria-hidden="true"
-      class="mt-auto flex items-center justify-between pt-7 font-mono text-[11px] tracking-wider text-muted-foreground uppercase lg:pt-8"
+      class="mt-auto flex items-center justify-between gap-2 pt-7 text-xs text-accent"
     >
       {{ block.linkLabel || t('featureCard.explore', 'Explore the feature') }}
       <Icon
         name="lucide:arrow-up-right"
-        class="size-4 transition-[transform,color] duration-300 ease-butter group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+        class="size-3.5 transition-transform duration-300 ease-butter group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
     </span>
   </component>
