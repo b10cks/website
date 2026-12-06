@@ -33,7 +33,8 @@ Eyebrows: the blue `.kicker` line shows only above a page heading (`h1`), where 
 reader is, or in place of a missing section title. `SectionIntro` applies this, so the CMS
 `eyebrow` field can stay filled. It has no leading rule.
 
-Horizontal scrollers (command lines, code windows, their tab rows, markdown tables) get
+Horizontal scrollers (command lines, terminal fragments, code windows, their tab rows, markdown
+tables) get
 `.scroll-cue`: the edge where more content waits fades out, driven by a scroll timeline with no
 script. Markdown tables are wrapped in `.table-scroll`; links in prose break anywhere.
 
@@ -115,7 +116,7 @@ Page `body` accepts blocks tagged `Section` plus `credits` (imprint) and `change
 | `cardGrid`        | linked `linkCard`s                                                                    |
 | `pricingPlans`    | plans loaded live from the plans API, never hardcoded                                 |
 | `faqSection`      | accordion with FAQ schema                                                             |
-| `ctaPanel`        | closing call to action, ends every marketing page                                     |
+| `ctaPanel`        | closing call to action, ends every marketing page; text only unless `visual` is set   |
 | `comparisonTable` | b10cks against one competitor, `rows` is a table field (`cells.feature/b10cks/other`) |
 | `richText`        | markdown, narrow or wide (legal pages, articles, changelog entries)                   |
 | `quoteBlock`      | real quotes only                                                                      |
@@ -150,7 +151,11 @@ CSS keyed off `v-reveal`, so it also respects reduced motion without JavaScript.
 previous group. Cells take `included`, `not included`, `add-on` (English or German keywords) or free
 text. With `source: plans` the columns come from the plans API (names, prices, CTAs) and each plan
 reads the column whose header label matches its name. The API lists features as free text per plan,
-so the per-feature values stay in the CMS. With `source: custom` the header labels are the columns.
+so the per-feature values stay in the CMS. With `source: custom` the header labels are the columns;
+a column whose header is empty or still the CMS default "Column N" and whose cells are empty is
+hidden. Only a meaningful column is highlighted: the recommended plan with `plans`, the column
+headed b10cks with `custom`. `searchLabel` overrides the search placeholder for matrices that do
+not compare features.
 
 Shared values: `visual` is one of `blocks`, `editor`, `model`, `canvas`, `locales`, `versions`, `api`,
 `media`, `ai`, `automations`, `none`. Icons are Lucide names without prefix, or `b10cks:logo-*` from
