@@ -16,8 +16,11 @@ const active = ref(0)
 const current = computed(() => props.files[active.value] ?? props.files[0])
 const tabId = useId()
 
+const { locale } = useI18n()
+
+/** Keyed by locale too: tab ids are the same in every language, their code is not. */
 const { data: highlighted } = await useAsyncData(
-  `code-${props.files.map((file) => file.id).join('-')}`,
+  `code-${locale.value}-${props.files.map((file) => file.id).join('-')}`,
   () =>
     Promise.all(
       props.files.map((file) =>
@@ -31,12 +34,15 @@ const { data: highlighted } = await useAsyncData(
 )
 
 const copied = ref(false)
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
 async function copy() {
   if (!current.value) return
   await navigator.clipboard.writeText(current.value.code)
   copied.value = true
-  setTimeout(() => (copied.value = false), 1600)
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => (copied.value = false), 1600)
 }
+onBeforeUnmount(() => clearTimeout(copiedTimer))
 
 function onKeydown(event: KeyboardEvent) {
   const last = props.files.length - 1
