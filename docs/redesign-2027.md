@@ -121,6 +121,36 @@ Page `body` accepts blocks tagged `Section` plus `credits` (imprint) and `change
 | `quoteBlock`      | real quotes only                                                                      |
 | `updatesFeed`     | latest changelog entries                                                              |
 | `imageFrame`      | screenshot in a browser frame                                                         |
+| `bentoSection`    | grid of `bentoCard`s, 2 or 3 `columns`, each card `single`, `wide` or `full`          |
+| `featureMatrix`   | searchable, grouped plan comparison, `rows` is a table field (see below)              |
+| `complianceBand`  | heading, lead, up to 4 `featureItem` capabilities, actions and a `badgeItem` row      |
+
+`hero` has a `steps` field of `heroStep`s (`label`, `target` anchor id). They render as a step rail
+under the actions that highlights the section in view. The new sections carry an `anchor` field that
+sets their `id`, so steps can point at them.
+
+`bentoCard` holds a `claim`, `text`, optional `link` and one block tagged `Fragment` in `fragment`.
+Fragments are small product mockups built from honest content:
+
+| Fragment               | Content                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `fragmentTerminal`     | `prompt`, `command`, `output` (lines starting with ✓ turn green)        |
+| `fragmentLogTail`      | `lines` table: `time`, `level` (info/notice/warning/error), message     |
+| `fragmentChecklist`    | `rows` table: `label`, `status`, `state` (on/off)                       |
+| `fragmentMeters`       | `rows` table: `label`, `value`, `max`, `unit`; `style` bars/gauges      |
+| `fragmentPrComment`    | `author`, `heading`, `body`, `commit`, `links` (one per line), `thread` |
+| `fragmentLocalePicker` | `rows` table: `group`, `label`, `code`, `state` (selected)              |
+| `fragmentSchema`       | `slug`, `kind`, `fields` table: `key`, `type`, `flags`                  |
+| `fragmentVisual`       | one of the shared `visual` values                                       |
+
+Fragment components live in `app/components/molecules/fragments` and never hydrate. Their motion is
+CSS keyed off `v-reveal`, so it also respects reduced motion without JavaScript.
+
+`featureMatrix.rows` columns are `group`, `feature` and `c1` to `c6`. A blank `group` continues the
+previous group. Cells take `included`, `not included`, `add-on` (English or German keywords) or free
+text. With `source: plans` the columns come from the plans API (names, prices, CTAs) and each plan
+reads the column whose header label matches its name. The API lists features as free text per plan,
+so the per-feature values stay in the CMS. With `source: custom` the header labels are the columns.
 
 Shared values: `visual` is one of `blocks`, `editor`, `model`, `canvas`, `locales`, `versions`, `api`,
 `media`, `ai`, `automations`, `none`. Icons are Lucide names without prefix, or `b10cks:logo-*` from

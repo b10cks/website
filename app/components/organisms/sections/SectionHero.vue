@@ -74,6 +74,11 @@ const homeVisual = computed(() =>
             class="mt-3"
           />
         </SectionIntro>
+        <StepRail
+          v-if="block.steps?.length"
+          :steps="block.steps"
+          class="mt-12 w-full md:mt-16"
+        />
       </div>
 
       <div

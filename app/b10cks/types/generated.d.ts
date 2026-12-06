@@ -200,9 +200,100 @@ export interface B10cksComparisonTableRowsTable {
   rows: B10cksComparisonTableRowsTableRow[]
 }
 
+export interface B10cksFragmentLogTailLinesTableRow {
+  id: string
+  cells: {
+    "time"?: string
+    "level"?: 'info' | 'notice' | 'warning' | 'error' | null
+    "message"?: string
+  }
+}
+
+export interface B10cksFragmentLogTailLinesTable {
+  header: Partial<Record<"time" | "level" | "message", string>>
+  rows: B10cksFragmentLogTailLinesTableRow[]
+}
+
+export interface B10cksFragmentChecklistRowsTableRow {
+  id: string
+  cells: {
+    "label"?: string
+    "status"?: string
+    "state"?: 'on' | 'off' | null
+  }
+}
+
+export interface B10cksFragmentChecklistRowsTable {
+  header: Partial<Record<"label" | "status" | "state", string>>
+  rows: B10cksFragmentChecklistRowsTableRow[]
+}
+
+export interface B10cksFragmentMetersRowsTableRow {
+  id: string
+  cells: {
+    "label"?: string
+    "value"?: number | null
+    "max"?: number | null
+    "unit"?: string
+  }
+}
+
+export interface B10cksFragmentMetersRowsTable {
+  header: Partial<Record<"label" | "value" | "max" | "unit", string>>
+  rows: B10cksFragmentMetersRowsTableRow[]
+}
+
+export interface B10cksFragmentLocalePickerRowsTableRow {
+  id: string
+  cells: {
+    "group"?: string
+    "label"?: string
+    "code"?: string
+    "state"?: 'selected' | 'available' | null
+  }
+}
+
+export interface B10cksFragmentLocalePickerRowsTable {
+  header: Partial<Record<"group" | "label" | "code" | "state", string>>
+  rows: B10cksFragmentLocalePickerRowsTableRow[]
+}
+
+export interface B10cksFragmentSchemaFieldsTableRow {
+  id: string
+  cells: {
+    "key"?: string
+    "type"?: string
+    "flags"?: string
+  }
+}
+
+export interface B10cksFragmentSchemaFieldsTable {
+  header: Partial<Record<"key" | "type" | "flags", string>>
+  rows: B10cksFragmentSchemaFieldsTableRow[]
+}
+
+export interface B10cksFeatureMatrixRowsTableRow {
+  id: string
+  cells: {
+    "group"?: string
+    "feature"?: string
+    "c1"?: string
+    "c2"?: string
+    "c3"?: string
+    "c4"?: string
+    "c5"?: string
+    "c6"?: string
+  }
+}
+
+export interface B10cksFeatureMatrixRowsTable {
+  header: Partial<Record<"group" | "feature" | "c1" | "c2" | "c3" | "c4" | "c5" | "c6", string>>
+  rows: B10cksFeatureMatrixRowsTableRow[]
+}
+
 export interface B10cksPage extends B10cksItem {
 	block: "page"
-	body?: Array<B10cksCredits | B10cksChangelogOverview | B10cksHero | B10cksLogoStrip | B10cksFeatureTabs | B10cksCapabilityGrid | B10cksSplitSection | B10cksCodeShowcase | B10cksStatsBand | B10cksSteps | B10cksCardGrid | B10cksPricingPlans | B10cksFaqSection | B10cksCtaPanel | B10cksComparisonTable | B10cksRichText | B10cksQuoteBlock | B10cksUpdatesFeed | B10cksImageFrame>
+	body?: Array<B10cksCredits | B10cksChangelogOverview | B10cksHero | B10cksLogoStrip | B10cksFeatureTabs | B10cksCapabilityGrid | B10cksSplitSection | B10cksCodeShowcase | B10cksStatsBand | B10cksSteps | B10cksCardGrid | B10cksPricingPlans | B10cksFaqSection | B10cksCtaPanel | B10cksComparisonTable | B10cksRichText | B10cksQuoteBlock | B10cksUpdatesFeed | B10cksImageFrame | B10cksBentoSection | B10cksFeatureMatrix | B10cksComplianceBand>
 	meta?: B10cksMeta
 }
 
@@ -268,7 +359,7 @@ export interface B10cksSimpletext extends B10cksItem {
 export interface B10cksCredits extends B10cksItem {
 	block: "credits"
 	logo?: B10cksAsset
-	content?: Array<B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab | B10cksSimpletext>
+	content?: Array<B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab | B10cksBadgeItem | B10cksHeroStep | B10cksSimpletext>
 }
 
 export interface B10cksDefinitionItem extends B10cksItem {
@@ -279,8 +370,8 @@ export interface B10cksDefinitionItem extends B10cksItem {
 
 export interface B10cksOverlapHero extends B10cksItem {
 	block: "overlapHero"
-	content?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
-	overlap?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
+	content?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
+	overlap?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
 }
 
 export interface B10cksMedia extends B10cksItem {
@@ -295,8 +386,8 @@ export interface B10cksSideBySide extends B10cksItem {
 	fullA?: boolean
 	split?: "default" | "even"
 	bottom?: boolean
-	columnA?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab>
-	columnB?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab>
+	columnA?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard | B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab | B10cksBadgeItem | B10cksHeroStep>
+	columnB?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard | B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab | B10cksBadgeItem | B10cksHeroStep>
 	halfBleed?: boolean
 	rowFooter?: B10cksRowFooter[]
 	orientation: "a-b" | "b-a"
@@ -305,7 +396,7 @@ export interface B10cksSideBySide extends B10cksItem {
 export interface B10cksContentOverImage extends B10cksItem {
 	block: "contentOverImage"
 	media: B10cksAsset
-	content?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
+	content?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
 	imageHeight?: string
 }
 
@@ -426,7 +517,7 @@ export interface B10cksBentoGridItem extends B10cksItem {
 	icon?: string
 	link?: B10cksLink
 	rows: number
-	items?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard>
+	items?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard>
 	title?: string
 	variant?: "icon"
 	linkLabel?: string
@@ -451,7 +542,7 @@ export interface B10cksCardsScrollSection extends B10cksItem {
 export interface B10cksCard extends B10cksItem {
 	block: "card"
 	media?: Array<B10cksMedia | B10cksMediaContainer>
-	content?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard>
+	content?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard>
 }
 
 export interface B10cksQuote extends B10cksItem {
@@ -506,7 +597,7 @@ export interface B10cksChangelogEntry extends B10cksItem {
 
 export interface B10cksBlogEntry extends B10cksItem {
 	block: "blogEntry"
-	body?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
+	body?: Array<B10cksSimpletext | B10cksMedia | B10cksMediaContainer | B10cksFeatureLinksGroup | B10cksAccordion | B10cksImageList | B10cksDivider | B10cksIconCards | B10cksProductPanel | B10cksChecklist | B10cksCodePanel | B10cksPricePanel | B10cksNoteRow | B10cksStatPanel | B10cksOfferCard | B10cksBentoCard | B10cksPage | B10cksCredits | B10cksOverlapHero | B10cksSideBySide | B10cksContentOverImage | B10cksNumberHighlights | B10cksSection | B10cksBentoGrid | B10cksPricingTable | B10cksCardsScrollSection | B10cksQuotesSlider | B10cksChangelogOverview | B10cksCtaBand | B10cksCaseStudyTeaser | B10cksIntegrationsPanel | B10cksProductShowcase | B10cksBlogOverview | B10cksInsightsCarousel | B10cksFeatureGrid | B10cksProductTabs | B10cksLogoCloud | B10cksManifesto | B10cksStoryGrid>
 	date: string
 	meta?: B10cksMeta
 	type?: "article" | "story"
@@ -577,7 +668,7 @@ export interface B10cksCtaBand extends B10cksItem {
 	intro?: string
 	accent?: "primary" | "secondary" | "muted" | "accent-1" | "accent-2" | "accent-3" | "accent-4"
 	header: string
-	actions?: Array<B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab>
+	actions?: Array<B10cksButton | B10cksDefinitionItem | B10cksFeatureLinkItem | B10cksNumberFeature | B10cksFaq | B10cksCommandSnippet | B10cksWhatsNewPill | B10cksIconCard | B10cksChip | B10cksIntegrationLogo | B10cksRowFooter | B10cksProductShowcaseRow | B10cksProductShowcaseRowFooter | B10cksDrawingPlate | B10cksDimensionLine | B10cksFeatureCard | B10cksProductTab | B10cksStory | B10cksCommandLine | B10cksFeatureItem | B10cksStatItem | B10cksLogoItem | B10cksCodeTab | B10cksStepItem | B10cksLinkCard | B10cksFeatureTab | B10cksBadgeItem | B10cksHeroStep>
 	pattern?: "grid" | "cross"
 }
 
@@ -898,6 +989,7 @@ export interface B10cksHero extends B10cksItem {
 	lead?: string
 	size?: "home" | "page" | "compact"
 	image?: B10cksAsset
+	steps?: B10cksHeroStep[]
 	title: string
 	visual?: "none" | "blocks" | "editor" | "model" | "canvas" | "locales" | "versions" | "api" | "media" | "ai" | "automations"
 	actions?: Array<B10cksButton | B10cksCommandLine>
@@ -1043,6 +1135,119 @@ export interface B10cksImageFrame extends B10cksItem {
 	caption?: string
 }
 
+export interface B10cksFragmentLogTail extends B10cksItem {
+	block: "fragmentLogTail"
+	lines?: B10cksFragmentLogTailLinesTable
+	title?: string
+}
+
+export interface B10cksFragmentTerminal extends B10cksItem {
+	block: "fragmentTerminal"
+	title?: string
+	output?: string
+	prompt?: string
+	command: string
+}
+
+export interface B10cksFragmentChecklist extends B10cksItem {
+	block: "fragmentChecklist"
+	rows?: B10cksFragmentChecklistRowsTable
+	title?: string
+}
+
+export interface B10cksFragmentMeters extends B10cksItem {
+	block: "fragmentMeters"
+	rows?: B10cksFragmentMetersRowsTable
+	style?: "bars" | "gauges"
+	title?: string
+}
+
+export interface B10cksFragmentPrComment extends B10cksItem {
+	block: "fragmentPrComment"
+	body?: string
+	time?: string
+	links?: string
+	author: string
+	commit?: string
+	thread?: string
+	heading?: string
+}
+
+export interface B10cksFragmentLocalePicker extends B10cksItem {
+	block: "fragmentLocalePicker"
+	rows?: B10cksFragmentLocalePickerRowsTable
+	title?: string
+	search?: string
+}
+
+export interface B10cksFragmentSchema extends B10cksItem {
+	block: "fragmentSchema"
+	kind?: string
+	slug: string
+	fields?: B10cksFragmentSchemaFieldsTable
+}
+
+export interface B10cksFragmentVisual extends B10cksItem {
+	block: "fragmentVisual"
+	visual: "blocks" | "editor" | "model" | "canvas" | "locales" | "versions" | "api" | "media" | "ai" | "automations"
+}
+
+export interface B10cksBentoCard extends B10cksItem {
+	block: "bentoCard"
+	link?: B10cksLink
+	span?: "single" | "wide" | "full"
+	text?: string
+	claim: string
+	fragment?: Array<B10cksFragmentLogTail | B10cksFragmentTerminal | B10cksFragmentChecklist | B10cksFragmentMeters | B10cksFragmentPrComment | B10cksFragmentLocalePicker | B10cksFragmentSchema | B10cksFragmentVisual>
+	linkLabel?: string
+}
+
+export interface B10cksBadgeItem extends B10cksItem {
+	block: "badgeItem"
+	icon?: string
+	label: string
+}
+
+export interface B10cksHeroStep extends B10cksItem {
+	block: "heroStep"
+	label: string
+	target: string
+}
+
+export interface B10cksBentoSection extends B10cksItem {
+	block: "bentoSection"
+	lead?: string
+	items?: B10cksBentoCard[]
+	title: string
+	anchor?: string
+	columns?: "2" | "3"
+	eyebrow?: string
+	titleRest?: string
+}
+
+export interface B10cksFeatureMatrix extends B10cksItem {
+	block: "featureMatrix"
+	lead?: string
+	note?: string
+	rows?: B10cksFeatureMatrixRowsTable
+	title?: string
+	anchor?: string
+	source?: "plans" | "custom"
+	eyebrow?: string
+}
+
+export interface B10cksComplianceBand extends B10cksItem {
+	block: "complianceBand"
+	lead?: string
+	title: string
+	anchor?: string
+	badges?: B10cksBadgeItem[]
+	actions?: Array<B10cksButton | B10cksCommandLine>
+	eyebrow?: string
+	badgesLabel?: string
+	capabilities?: B10cksFeatureItem[]
+}
+
 /** Every block type, keyed by block slug. */
 export interface B10cksBlockMap {
 	"page": B10cksPage
@@ -1139,6 +1344,20 @@ export interface B10cksBlockMap {
 	"quoteBlock": B10cksQuoteBlock
 	"updatesFeed": B10cksUpdatesFeed
 	"imageFrame": B10cksImageFrame
+	"fragmentLogTail": B10cksFragmentLogTail
+	"fragmentTerminal": B10cksFragmentTerminal
+	"fragmentChecklist": B10cksFragmentChecklist
+	"fragmentMeters": B10cksFragmentMeters
+	"fragmentPrComment": B10cksFragmentPrComment
+	"fragmentLocalePicker": B10cksFragmentLocalePicker
+	"fragmentSchema": B10cksFragmentSchema
+	"fragmentVisual": B10cksFragmentVisual
+	"bentoCard": B10cksBentoCard
+	"badgeItem": B10cksBadgeItem
+	"heroStep": B10cksHeroStep
+	"bentoSection": B10cksBentoSection
+	"featureMatrix": B10cksFeatureMatrix
+	"complianceBand": B10cksComplianceBand
 }
 
 /** Any block of this space. */
