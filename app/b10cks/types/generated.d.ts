@@ -1087,6 +1087,7 @@ export interface B10cksCtaPanel extends B10cksItem {
 	block: "ctaPanel"
 	lead?: string
 	title: string
+	visual?: "none" | "blocks" | "editor" | "model" | "canvas" | "locales" | "versions" | "api" | "media" | "ai" | "automations"
 	actions?: Array<B10cksButton | B10cksCommandLine>
 	eyebrow?: string
 }
@@ -1234,6 +1235,7 @@ export interface B10cksFeatureMatrix extends B10cksItem {
 	anchor?: string
 	source?: "plans" | "custom"
 	eyebrow?: string
+	searchLabel?: string
 }
 
 export interface B10cksComplianceBand extends B10cksItem {
