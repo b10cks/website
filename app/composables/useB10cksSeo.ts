@@ -151,6 +151,13 @@ export function useB10cksSeo(options: UseB10cksSeoOptions) {
 
     return ''
   })
+  /** Only locales this site serves; the CMS may still hold versions in other languages. */
+  const servedLocales = computed(
+    () =>
+      new Set<string>(
+        locales.value.map((entry) => (typeof entry === 'string' ? entry : entry.code))
+      )
+  )
   const $img = useImage()
 
   const content = computed(() => toValue(options.content) || null)
@@ -251,7 +258,7 @@ export function useB10cksSeo(options: UseB10cksSeoOptions) {
           siteUrl.value
         )
 
-        if (!hreflang || !href) {
+        if (!hreflang || !href || !servedLocales.value.has(hreflang)) {
           return null
         }
 

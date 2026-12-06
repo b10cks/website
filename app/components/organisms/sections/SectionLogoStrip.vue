@@ -11,6 +11,14 @@ const marquee = computed(() => props.block.style === 'marquee')
 function linkOf(logo: B10cksLogoItem) {
   return toLink(logo.link)
 }
+
+const LOGO_HEIGHT = 28
+
+/** Intrinsic width at the rendered logo height, so the browser reserves the box before load. */
+function logoWidth(logo: B10cksLogoItem) {
+  const { width, height } = logo.logo?.metadata ?? {}
+  return width && height ? Math.round((LOGO_HEIGHT * width) / height) : LOGO_HEIGHT * 4
+}
 </script>
 
 <template>
@@ -82,7 +90,8 @@ function linkOf(logo: B10cksLogoItem) {
             provider="ilum"
             :src="logo.logo.full_path"
             :alt="logo.name"
-            height="28"
+            :width="logoWidth(logo)"
+            :height="LOGO_HEIGHT"
             class="h-7 w-auto opacity-70 grayscale invert transition-opacity duration-500 group-hover/logo:opacity-100"
             loading="lazy"
           />

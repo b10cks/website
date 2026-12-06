@@ -1,6 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 import svgLoader from 'vite-svg-loader'
 
+const appUrl = process.env.NUXT_PUBLIC_APP_URL || 'https://b10cks.com'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -28,8 +30,10 @@ export default defineNuxtConfig({
     public: {
       appEnv: process.env.NUXT_PUBLIC_APP_ENV || 'production',
       githubRepo: process.env.NUXT_PUBLIC_GITHUB_REPO || 'b10cks/cms',
-      appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://b10cks.com',
-      siteUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://b10cks.com',
+      appUrl,
+      siteUrl: appUrl,
+      // Absolute hreflang and canonical links from @nuxtjs/i18n.
+      i18n: { baseUrl: appUrl },
       umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID,
       umamiScriptUrl: process.env.NUXT_PUBLIC_UMAMI_SCRIPT_URL,
     },
@@ -133,14 +137,14 @@ export default defineNuxtConfig({
 
   site: {
     name: 'b10cks CMS',
-    url: process.env.NUXT_PUBLIC_APP_URL,
+    url: appUrl,
   },
 
   schemaOrg: {
     identity: {
       type: 'Organization',
       name: 'b10cks CMS',
-      url: process.env.NUXT_PUBLIC_APP_URL,
+      url: appUrl,
       logo: '/favicon.svg',
       sameAs: [
         'https://b10cks.com',
@@ -197,6 +201,7 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    compressPublicAssets: true,
     inlineDynamicImports: true,
     prerender: {
       failOnError: false,
@@ -208,7 +213,6 @@ export default defineNuxtConfig({
   experimental: {
     payloadExtraction: true,
   },
-  compressPublicAssets: true,
 
   hooks: {
     // Lazy chunks (deferred hydration, below-the-fold sections) load when they are needed. Prefetch
