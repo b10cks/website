@@ -27,3 +27,4 @@ logs
 # Project specific files
 localhost.crt
 localhost.key
+.demo
