@@ -3,34 +3,39 @@ import { marked } from 'marked'
 
 const props = defineProps<{ content: string }>()
 
-const html = computed(() => {
-  return marked.parse(props.content as string)
-})
+const { withVersion } = useContentVersion()
 
-function onClick(e: MouseEvent) {
-  if (!((e.target as HTMLElement).tagName === 'A')) {
-    return
-  }
+const html = computed(() =>
+  marked.parse(props.content, {
+    async: false,
+    walkTokens: (token) => {
+      if (token.type === 'link') token.href = withVersion(token.href)
+    },
+  })
+)
 
-  const url = new URL((e.target as HTMLLinkElement).href, useRequestURL())
-  if (url.protocol === 'mailto:') {
-    return
-  }
+/** Internal links navigate client-side, external ones open in a new tab. */
+function onClick(event: MouseEvent) {
+  const anchor = event.target instanceof Element ? event.target.closest('a') : null
+  if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
 
-  e.preventDefault()
+  const url = new URL(anchor.href, location.href)
+  if (url.protocol === 'mailto:' || url.protocol === 'tel:') return
+
+  event.preventDefault()
   if (url.host !== location.host) {
-    window.open(url, '_blank')
+    window.open(url, '_blank', 'noopener')
     return
   }
 
-  navigateTo(url.pathname)
+  navigateTo(`${url.pathname}${url.search}${url.hash}`)
 }
 </script>
 
 <template>
   <div
     class="prose"
-    @click.capture="onClick"
+    @click="onClick"
     v-html="html"
   />
 </template>

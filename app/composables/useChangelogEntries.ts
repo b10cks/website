@@ -2,10 +2,10 @@ import type { B10cksChangelogEntry } from '~/b10cks/types'
 
 export async function useChangelogEntries() {
   const { locale } = useI18n()
-  const route = useRoute()
+  const { version } = useContentVersion()
   const { useContents } = useB10cksApi()
 
-  const vid = typeof route.query.b10cks_vid === 'string' ? route.query.b10cks_vid : 'published'
+  const vid = version.value
   const { data: entries } = await useContents<B10cksChangelogEntry>(
     {
       vid,

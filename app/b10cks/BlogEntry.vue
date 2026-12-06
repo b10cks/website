@@ -10,9 +10,8 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const { locale } = useI18n()
-const { useB10cksConfig } = useB10cksApi()
-const { config } = await useB10cksConfig<B10cksConfig>()
+const toContent = useContentPath()
+const config = inject<Ref<B10cksConfig>>('config')
 
 const { t } = await useB10cksTranslations()
 const { categoryLabel, categoryAccent } = await useBlogCategories()
@@ -27,9 +26,9 @@ useB10cksSeo({
     ...props.block.meta,
     title: props.block.meta?.title || props.block.title,
     description: props.block.meta?.description || props.block.teaser,
-    ogImage: props.block.meta?.ogImage || props.block.image || config.value?.ogImage,
+    ogImage: props.block.meta?.ogImage || props.block.image || config?.value?.ogImage,
   }),
-  defaultOgImage: config.value?.ogImage,
+  defaultOgImage: config?.value?.ogImage,
 })
 
 useSchemaOrg([
@@ -97,7 +96,7 @@ const hasCustomerPanel = computed(
 
 const backPath = computed(() => {
   const parentSlug = props.content.full_slug.split('/').slice(0, -1).join('/')
-  return contentPath(locale.value, parentSlug)
+  return toContent(parentSlug)
 })
 const entryIndex = computed(() =>
   (entries.value ?? []).findIndex((entry) => entry.id === props.content.id)
@@ -110,7 +109,7 @@ const newerEntry = computed(() =>
 )
 
 function entryPath(entry: IBContent<B10cksBlogEntry>) {
-  return contentPath(locale.value, entry.full_slug)
+  return toContent(entry.full_slug)
 }
 </script>
 

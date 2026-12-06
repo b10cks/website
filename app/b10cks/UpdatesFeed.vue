@@ -3,7 +3,7 @@ import type { B10cksUpdatesFeed } from '~/b10cks/types'
 
 const props = defineProps<{ block: B10cksUpdatesFeed }>()
 
-const { locale } = useI18n()
+const toContent = useContentPath()
 const { entries } = await useChangelogEntries()
 const { categoryLabel } = await useChangelogCategories()
 const formatDate = useIntlDateFormat({ dateStyle: 'medium' })
@@ -52,7 +52,7 @@ const link = computed(() => toLink(props.block.link))
         </span>
         <h3 class="text-[1.125rem] leading-snug font-[540] tracking-[-0.015em] text-ink">
           <NuxtLink
-            :to="contentPath(locale, entry.full_slug)"
+            :to="toContent(entry.full_slug)"
             class="after:absolute after:inset-0 after:z-2 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-brand"
             >{{ entry.content.title }}</NuxtLink
           >

@@ -2,12 +2,13 @@
 import type { B10cksConfig } from '~/b10cks/types'
 
 const { locale } = useI18n()
-const route = useRoute()
+const { version } = useContentVersion()
 const { useB10cksConfig } = useB10cksApi()
 
-// Draft previews (`?b10cks_vid=draft`) show the draft menu and footer too
-const vid = typeof route.query.b10cks_vid === 'string' ? route.query.b10cks_vid : 'published'
-const { config } = await useB10cksConfig<B10cksConfig>({ language_iso: locale.value, vid })
+const { config } = await useB10cksConfig<B10cksConfig>({
+  language_iso: locale.value,
+  vid: version.value,
+})
 provide('config', config)
 
 const { t } = await useB10cksTranslations()

@@ -8,7 +8,7 @@ import type { B10cksConfig, B10cksMegaMenu, B10cksMenu, B10cksMenuitem } from '~
  * Escape and outside clicks close them. Below `lg` a full-screen sheet takes over.
  */
 const config = inject<Ref<B10cksConfig>>('config')
-const { locale } = useI18n()
+const toContent = useContentPath()
 const route = useRoute()
 const { t } = await useB10cksTranslations()
 const toLink = useB10cksLink()
@@ -24,7 +24,9 @@ const groupsOf = (item: B10cksMegaMenu) => {
     if (child.block === 'menu') groups.push(child)
     else loose.push(child)
   }
-  return loose.length ? [...groups, { id: `${item.id}-loose`, block: 'menu', items: loose } as B10cksMenu] : groups
+  return loose.length
+    ? [...groups, { id: `${item.id}-loose`, block: 'menu', items: loose } as B10cksMenu]
+    : groups
 }
 
 const open = ref<string | null>(null)
@@ -83,7 +85,7 @@ onMounted(() => {
     />
     <div class="frame flex h-full items-center gap-8 px-[clamp(20px,4vw,56px)]">
       <NuxtLink
-        :to="`/${locale}`"
+        :to="toContent('home')"
         :aria-label="t('a11y.home', 'b10cks home')"
         class="shrink-0"
       >
@@ -115,7 +117,10 @@ onMounted(() => {
                 {{ item.name }}
                 <Icon
                   name="lucide:chevron-down"
-                  :class="['size-3.5 transition-transform duration-300 ease-out', open === item.id && 'rotate-180']"
+                  :class="[
+                    'size-3.5 transition-transform duration-300 ease-out',
+                    open === item.id && 'rotate-180',
+                  ]"
                 />
               </button>
               <Transition
@@ -131,7 +136,9 @@ onMounted(() => {
                 >
                   <div
                     class="frame grid gap-x-10 gap-y-8 px-[clamp(20px,4vw,56px)] py-10"
-                    :style="{ gridTemplateColumns: `repeat(${Math.max(groupsOf(item).length, 1)}, minmax(0, 1fr))` }"
+                    :style="{
+                      gridTemplateColumns: `repeat(${Math.max(groupsOf(item).length, 1)}, minmax(0, 1fr))`,
+                    }"
                   >
                     <div
                       v-for="group in groupsOf(item)"
@@ -161,7 +168,9 @@ onMounted(() => {
                           />
                         </span>
                         <span class="flex flex-col gap-0.5">
-                          <span class="flex items-center gap-2 text-[0.9375rem] font-[520] text-ink">
+                          <span
+                            class="flex items-center gap-2 text-[0.9375rem] font-[520] text-ink"
+                          >
                             {{ entry.label }}
                             <UiBadge
                               v-if="entry.badge"
@@ -209,14 +218,22 @@ onMounted(() => {
           class="relative grid size-10 cursor-pointer place-items-center text-ink lg:hidden"
           :aria-expanded="sheet"
           aria-controls="site-sheet"
-          :aria-label="sheet ? t('a11y.close_menu', 'Close menu') : t('a11y.open_menu', 'Open menu')"
+          :aria-label="
+            sheet ? t('a11y.close_menu', 'Close menu') : t('a11y.open_menu', 'Open menu')
+          "
           @click="sheet = !sheet"
         >
           <span
-            :class="['absolute h-px w-5 bg-current transition-transform duration-300 ease-out', sheet ? 'rotate-45' : '-translate-y-1']"
+            :class="[
+              'absolute h-px w-5 bg-current transition-transform duration-300 ease-out',
+              sheet ? 'rotate-45' : '-translate-y-1',
+            ]"
           />
           <span
-            :class="['absolute h-px w-5 bg-current transition-transform duration-300 ease-out', sheet ? '-rotate-45' : 'translate-y-1']"
+            :class="[
+              'absolute h-px w-5 bg-current transition-transform duration-300 ease-out',
+              sheet ? '-rotate-45' : 'translate-y-1',
+            ]"
           />
         </button>
       </div>

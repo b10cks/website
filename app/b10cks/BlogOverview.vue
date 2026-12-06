@@ -7,7 +7,7 @@ import type { B10cksBlogOverview } from './types'
 
 defineProps<{ block: B10cksBlogOverview; isFirst?: boolean }>()
 
-const { locale } = useI18n()
+const toContent = useContentPath()
 const route = useRoute()
 const router = useRouter()
 
@@ -49,7 +49,7 @@ function setCategory(key: string | null) {
 }
 
 function entryPath(entry: IBContent<B10cksBlogEntry>) {
-  return contentPath(locale.value, entry.full_slug)
+  return toContent(entry.full_slug)
 }
 
 function filterClass(active: boolean) {

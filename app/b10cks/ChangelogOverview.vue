@@ -5,7 +5,7 @@ import type { B10cksChangelogEntry, B10cksChangelogOverview } from '~/b10cks/typ
 
 const props = defineProps<{ block: B10cksChangelogOverview; isFirst?: boolean }>()
 
-const { locale } = useI18n()
+const toContent = useContentPath()
 const route = useRoute()
 const router = useRouter()
 
@@ -62,7 +62,7 @@ function setCategory(key: string | null) {
 }
 
 function entryPath(entry: IBContent<B10cksChangelogEntry>) {
-  return contentPath(locale.value, entry.full_slug)
+  return toContent(entry.full_slug)
 }
 
 function filterClass(active: boolean) {

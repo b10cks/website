@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Links to the newest changelog entry. Renders nothing while there is none. */
-const { locale } = useI18n()
+const toContent = useContentPath()
 const { t } = await useB10cksTranslations()
 const { entries } = await useChangelogEntries()
 
@@ -10,7 +10,7 @@ const latest = computed(() => entries.value?.[0])
 <template>
   <NuxtLink
     v-if="latest"
-    :to="contentPath(locale, latest.full_slug)"
+    :to="toContent(latest.full_slug)"
     class="group/pill inline-flex h-8 max-w-full items-center gap-2.5 rounded-md border border-line-strong bg-raised/60 pr-3 pl-1 text-sm backdrop-blur-sm transition-colors duration-300 hover:border-line-bright hover:bg-raised"
   >
     <span

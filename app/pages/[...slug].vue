@@ -5,9 +5,10 @@ const slug = Array.isArray(route.params.slug)
   ? route.params.slug.join('/')
   : route.params.slug || 'home'
 
+const { version } = useContentVersion()
 const { useContent } = useB10cksApi()
 const { data: content } = await useContent(slug, {
-  vid: route.query.b10cks_vid || 'published',
+  vid: version.value,
   language_iso: locale.value,
 })
 

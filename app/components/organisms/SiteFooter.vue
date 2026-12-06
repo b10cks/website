@@ -6,7 +6,7 @@ import getSocialImage from '~/utils/socialLogos'
 
 /** Footer: brand and statement, link columns from the CMS, legal row, and a quiet giant mark. */
 const config = inject<Ref<B10cksConfig>>('config')
-const { locale } = useI18n()
+const toContent = useContentPath()
 const { t } = await useB10cksTranslations()
 const toLink = useB10cksLink()
 
@@ -39,7 +39,7 @@ const socialLinks = computed(
       <div class="grid gap-14 py-16 md:py-24 lg:grid-cols-[0.8fr_2.6fr]">
         <div class="flex flex-col items-start gap-6">
           <NuxtLink
-            :to="`/${locale}`"
+            :to="toContent('home')"
             :aria-label="t('a11y.home', 'b10cks home')"
           >
             <BrandMark />

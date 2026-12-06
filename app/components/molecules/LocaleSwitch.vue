@@ -6,6 +6,7 @@ import type { IBContent } from '@b10cks/client'
  * otherwise to the other language's home page.
  */
 const { locale, locales } = useI18n()
+const toContent = useContentPath()
 const content = inject<Ref<IBContent | null>>('content', ref(null))
 
 const targets = computed(() =>
@@ -16,7 +17,7 @@ const targets = computed(() =>
     return {
       code,
       active: code === locale.value,
-      to: contentPath(code, slug),
+      to: toContent(slug, code),
       name: typeof entry === 'string' ? entry : (entry.name ?? code),
     }
   })
