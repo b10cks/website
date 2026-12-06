@@ -4,8 +4,6 @@ export interface BlogCategory {
   accent: string
 }
 
-const ACCENT_COUNT = 5
-
 export async function useBlogCategories() {
   const { locale } = useI18n()
   const { useDataEntries } = useB10cksApi()
@@ -19,7 +17,7 @@ export async function useBlogCategories() {
     (data.value ?? []).map((entry, index) => ({
       key: entry.key,
       label: entry.value,
-      accent: `var(--accent-${(index % ACCENT_COUNT) + 1})`,
+      accent: categoryAccentAt(index),
     }))
   )
 
@@ -27,7 +25,7 @@ export async function useBlogCategories() {
     categories.value.find((category) => category.key === key)?.label ?? key
 
   const categoryAccent = (key: string) =>
-    categories.value.find((category) => category.key === key)?.accent ?? 'var(--muted)'
+    categories.value.find((category) => category.key === key)?.accent ?? 'var(--color-ink-faint)'
 
   return { categories, categoryLabel, categoryAccent }
 }

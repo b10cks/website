@@ -42,7 +42,7 @@ useSchemaOrg([
 
 const backPath = computed(() => {
   const parentSlug = props.content.full_slug.split('/').slice(0, -1).join('/')
-  return `/${locale.value}/${parentSlug}`
+  return contentPath(locale.value, parentSlug)
 })
 const entryIndex = computed(() =>
   (entries.value ?? []).findIndex((entry) => entry.id === props.content.id)
@@ -55,83 +55,73 @@ const newerEntry = computed(() =>
 )
 
 function entryPath(entry: IBContent<B10cksChangelogEntry>) {
-  return `/${locale.value}/${entry.full_slug}`
+  return contentPath(locale.value, entry.full_slug)
 }
 </script>
 
 <template>
-  <main
-    v-editable="block"
-    class="content-grid mb-24 space-y-24 xl:mb-48 xl:space-y-32 [&>:first-child]:mt-24 xl:[&>:first-child]:mt-32"
-  >
-    <header class="content-narrow space-y-6">
-      <p>
-        <NuxtLink
-          :to="backPath"
-          class="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors duration-200 hover:text-primary"
-        >
-          <Icon
-            name="lucide:arrow-left"
-            aria-hidden="true"
-          />
-          {{ t('changelog.back', 'Back to changelog') }}
-        </NuxtLink>
-      </p>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <time
-          :datetime="block.date"
-          class="font-mono text-xs tracking-wider text-primary uppercase"
-        >
-          {{ formatDate(block.date) }}
-        </time>
-        <span
-          v-if="block.version"
-          v-editable-field="{ id: block.id, field: 'version' }"
-          class="font-mono text-xs text-muted-foreground"
-        >
-          {{ block.version }}
-        </span>
-        <ul
-          v-if="block.categories?.length"
-          class="flex flex-wrap gap-2"
-        >
-          <li
-            v-for="key in block.categories"
-            :key="key"
+  <main v-editable="block">
+    <PageSection
+      as="header"
+      :seam="false"
+      pad="sm"
+    >
+      <div class="flex max-w-[52rem] flex-col items-start gap-6">
+        <UiArrowLink :to="backPath">{{ t('changelog.back', 'Back to changelog') }}</UiArrowLink>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-mute">
+          <time :datetime="block.date">{{ formatDate(block.date) }}</time>
+          <UiBadge v-if="block.version">
+            <span v-editable-field="{ id: block.id, field: 'version' }">{{ block.version }}</span>
+          </UiBadge>
+          <ul
+            v-if="block.categories?.length"
+            class="flex flex-wrap gap-2"
           >
-            <ChangelogCategoryTag
-              :label="categoryLabel(key)"
-              :accent="categoryAccent(key)"
-            />
-          </li>
-        </ul>
+            <li
+              v-for="key in block.categories"
+              :key="key"
+            >
+              <ChangelogCategoryTag
+                :label="categoryLabel(key)"
+                :accent="categoryAccent(key)"
+              />
+            </li>
+          </ul>
+        </div>
+        <h1
+          v-editable-field="{ id: block.id, field: 'title' }"
+          class="text-title text-balance text-ink"
+        >
+          {{ block.title }}
+        </h1>
+        <p
+          v-editable-field="{ id: block.id, field: 'teaser' }"
+          class="max-w-[58ch] text-lead text-ink-soft"
+        >
+          {{ block.teaser }}
+        </p>
       </div>
-      <h1
-        v-editable-field="{ id: block.id, field: 'title' }"
-        class="text-4xl font-semibold tracking-tight text-balance text-primary md:text-6xl"
-      >
-        {{ block.title }}
-      </h1>
-      <p
-        v-editable-field="{ id: block.id, field: 'teaser' }"
-        class="max-w-prose text-lg text-muted-foreground"
-      >
-        {{ block.teaser }}
-      </p>
-    </header>
+    </PageSection>
 
-    <figure v-if="block.image">
-      <NuxtImg
-        :src="block.image.full_path"
-        :alt="block.image.data?.alt || ''"
-        :width="block.image.metadata?.width"
-        :height="block.image.metadata?.height"
-        sizes="xs:100vw xl:1296px"
-        loading="eager"
-        fetchpriority="high"
-        class="w-full rounded-lg border border-border-strong object-cover"
-      />
-    </figure>
+    <PageSection
+      v-if="block.image"
+      as="div"
+      :seam="false"
+      pad="none"
+    >
+      <figure>
+        <NuxtImg
+          :src="block.image.full_path"
+          :alt="block.image.data?.alt || ''"
+          :width="block.image.metadata?.width"
+          :height="block.image.metadata?.height"
+          sizes="xs:100vw xl:1296px"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full rounded-sm border border-line-strong object-cover"
+        />
+      </figure>
+    </PageSection>
 
     <B10cksComponent
       v-for="b in block.body"
@@ -140,54 +130,57 @@ function entryPath(entry: IBContent<B10cksChangelogEntry>) {
       :is-first="false"
     />
 
-    <nav
+    <PageSection
       v-if="olderEntry || newerEntry"
-      class="content-narrow grid gap-4 md:grid-cols-2"
+      as="div"
+      pad="sm"
     >
-      <article
-        v-if="olderEntry"
-        class="group block-panel relative space-y-2 p-6 transition-colors duration-200 focus-within:border-ring hover:border-border-strong"
-      >
-        <p
-          class="flex items-center gap-1.5 font-mono text-xs tracking-wider text-muted-foreground uppercase"
+      <nav class="grid gap-4 md:grid-cols-2">
+        <div
+          v-if="olderEntry"
+          v-spotlight
+          class="spotlight panel group/entry flex flex-col gap-2 p-6"
         >
-          <Icon
-            name="lucide:arrow-left"
-            aria-hidden="true"
-          />
-          {{ t('changelog.previous', 'Previous update') }}
-        </p>
-        <h2 class="font-semibold text-primary">
-          <NuxtLink
-            :to="entryPath(olderEntry)"
-            class="after:absolute after:inset-0 focus-visible:outline-none"
-          >
-            {{ olderEntry.content.title }}
-          </NuxtLink>
-        </h2>
-      </article>
-      <article
-        v-if="newerEntry"
-        class="group block-panel relative space-y-2 p-6 text-right transition-colors duration-200 focus-within:border-ring hover:border-border-strong md:col-start-2"
-      >
-        <p
-          class="flex items-center justify-end gap-1.5 font-mono text-xs tracking-wider text-muted-foreground uppercase"
+          <p class="flex items-center gap-1.5 text-sm text-ink-mute">
+            <Icon
+              name="lucide:arrow-left"
+              aria-hidden="true"
+              class="size-3.5"
+            />
+            {{ t('changelog.previous', 'Previous update') }}
+          </p>
+          <p class="text-[1.125rem] leading-snug font-[540] tracking-[-0.015em] text-ink">
+            <NuxtLink
+              :to="entryPath(olderEntry)"
+              class="after:absolute after:inset-0 after:z-2 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-brand"
+            >
+              {{ olderEntry.content.title }}
+            </NuxtLink>
+          </p>
+        </div>
+        <div
+          v-if="newerEntry"
+          v-spotlight
+          class="spotlight panel group/entry flex flex-col gap-2 p-6 text-right md:col-start-2"
         >
-          {{ t('changelog.next', 'Next update') }}
-          <Icon
-            name="lucide:arrow-right"
-            aria-hidden="true"
-          />
-        </p>
-        <h2 class="font-semibold text-primary">
-          <NuxtLink
-            :to="entryPath(newerEntry)"
-            class="after:absolute after:inset-0 focus-visible:outline-none"
-          >
-            {{ newerEntry.content.title }}
-          </NuxtLink>
-        </h2>
-      </article>
-    </nav>
+          <p class="flex items-center justify-end gap-1.5 text-sm text-ink-mute">
+            {{ t('changelog.next', 'Next update') }}
+            <Icon
+              name="lucide:arrow-right"
+              aria-hidden="true"
+              class="size-3.5"
+            />
+          </p>
+          <p class="text-[1.125rem] leading-snug font-[540] tracking-[-0.015em] text-ink">
+            <NuxtLink
+              :to="entryPath(newerEntry)"
+              class="after:absolute after:inset-0 after:z-2 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-brand"
+            >
+              {{ newerEntry.content.title }}
+            </NuxtLink>
+          </p>
+        </div>
+      </nav>
+    </PageSection>
   </main>
 </template>

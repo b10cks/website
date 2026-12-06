@@ -1,0 +1,155 @@
+<script setup lang="ts">
+import { marked } from 'marked'
+
+import type { B10cksConfig } from '~/b10cks/types'
+import getSocialImage from '~/utils/socialLogos'
+
+/** Footer: brand and statement, link columns from the CMS, legal row, and a quiet giant mark. */
+const config = inject<Ref<B10cksConfig>>('config')
+const { locale } = useI18n()
+const { t } = await useB10cksTranslations()
+const toLink = useB10cksLink()
+
+const year = String(new Date().getFullYear())
+/** `copyright` is inline markdown with a `{year}` placeholder. */
+const copyright = computed(() =>
+  config?.value?.copyright
+    ? marked.parseInline(config.value.copyright.replaceAll('{year}', year), { async: false })
+    : ''
+)
+const socialLinks = computed(
+  () =>
+    config?.value?.socialLinks
+      ?.split('\n')
+      .map((url) => url.trim())
+      .filter(Boolean)
+      .map(getSocialImage) ?? []
+)
+</script>
+
+<template>
+  <footer
+    v-editable="config"
+    class="rails relative overflow-hidden"
+  >
+    <PageSection
+      as="div"
+      pad="none"
+    >
+      <div class="grid gap-14 py-16 md:py-24 lg:grid-cols-[0.8fr_2.6fr]">
+        <div class="flex flex-col items-start gap-6">
+          <NuxtLink
+            :to="`/${locale}`"
+            :aria-label="t('a11y.home', 'b10cks home')"
+          >
+            <BrandMark />
+          </NuxtLink>
+          <p
+            v-if="config?.footerText"
+            class="max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-mute"
+          >
+            {{ config.footerText }}
+          </p>
+          <ul
+            v-if="socialLinks.length"
+            class="flex gap-1"
+            :aria-label="config?.socialHeader"
+          >
+            <li
+              v-for="social in socialLinks"
+              :key="social.url"
+            >
+              <NuxtLink
+                :to="social.url"
+                target="_blank"
+                rel="noopener"
+                :aria-label="social.name"
+                class="grid size-9 place-items-center rounded-sm text-ink-mute transition-colors duration-200 hover:bg-raised hover:text-ink"
+              >
+                <component
+                  :is="social.icon"
+                  v-if="social.icon"
+                  class="size-4"
+                  aria-hidden="true"
+                />
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+        <nav
+          :aria-label="t('a11y.footer_navigation', 'Footer')"
+          class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none"
+        >
+          <div
+            v-for="menu in config?.footerMenu"
+            :key="menu.id"
+            class="flex flex-col gap-4"
+          >
+            <p class="text-sm font-[540] text-ink">{{ menu.header }}</p>
+            <ul class="flex flex-col gap-2.5">
+              <li
+                v-for="item in menu.items"
+                :key="item.id"
+              >
+                <NuxtLink
+                  v-if="toLink(item.link)"
+                  :to="toLink(item.link)!.to"
+                  :target="toLink(item.link)!.target"
+                  class="text-[0.9375rem] text-ink-mute transition-colors duration-200 hover:text-ink"
+                >
+                  {{ item.label }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </PageSection>
+
+    <PageSection
+      as="div"
+      pad="none"
+    >
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-4 py-6 text-sm text-ink-mute">
+        <span
+          v-if="copyright"
+          v-editable-field="{ id: config?.id, field: 'copyright' }"
+          class="[&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-ink"
+          v-html="copyright"
+        />
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li
+            v-for="item in config?.footerLinks"
+            :key="item.id"
+          >
+            <NuxtLink
+              v-if="toLink(item.link)"
+              :to="toLink(item.link)!.to"
+              class="transition-colors duration-200 hover:text-ink"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+        <span class="ml-auto flex items-center gap-2">
+          <span class="relative flex size-2">
+            <span class="absolute inset-0 animate-ping rounded-full bg-hue-green opacity-50" />
+            <span class="relative size-2 rounded-full bg-hue-green" />
+          </span>
+          {{ t('footer.made_in', 'Built and hosted in the EU') }}
+        </span>
+      </div>
+    </PageSection>
+
+    <div
+      aria-hidden="true"
+      class="frame pointer-events-none relative -mb-[6vw] select-none"
+    >
+      <p
+        class="bg-gradient-to-b from-raised-3/70 to-transparent bg-clip-text text-center text-[23vw] leading-[0.8] font-[600] tracking-[-0.06em] text-transparent xl:text-[300px]"
+      >
+        b10cks
+      </p>
+    </div>
+  </footer>
+</template>

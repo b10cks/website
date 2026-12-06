@@ -7,11 +7,11 @@ defineProps<{ block: B10cksDefinitionItem }>()
 <template>
   <dl
     v-editable="block"
-    class="grid grid-cols-2 gap-4 md:gap-8"
+    class="grid gap-2 border-b border-line py-5 sm:grid-cols-[minmax(160px,0.6fr)_1.4fr] sm:gap-8"
   >
     <dt
       v-editable-field="{ id: block.id, field: 'term' }"
-      class="text-right text-sm leading-6 font-semibold text-foreground md:leading-8"
+      class="text-[0.9375rem] font-[520] text-ink"
     >
       {{ block.term }}
     </dt>
@@ -20,10 +20,8 @@ defineProps<{ block: B10cksDefinitionItem }>()
         v-if="block.definition"
         v-editable-field="{ id: block.id, field: 'definition' }"
         :content="block.definition"
-        class="prose text-sm leading-6 md:leading-8"
+        class="text-[0.9375rem]! leading-relaxed"
       />
     </dd>
   </dl>
 </template>
-
-<style scoped></style>

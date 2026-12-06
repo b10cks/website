@@ -62,15 +62,15 @@ function setCategory(key: string | null) {
 }
 
 function entryPath(entry: IBContent<B10cksChangelogEntry>) {
-  return `/${locale.value}/${entry.full_slug}`
+  return contentPath(locale.value, entry.full_slug)
 }
 
 function filterClass(active: boolean) {
   return [
-    'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+    'inline-flex h-9 items-center gap-2 rounded-xs border px-3 text-sm font-[520] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
     active
-      ? 'border-border-strong bg-secondary text-primary'
-      : 'border-border text-muted-foreground hover:border-border-strong hover:text-primary',
+      ? 'border-line-bright bg-raised-2 text-ink'
+      : 'border-line text-ink-mute hover:border-line-strong hover:text-ink',
   ]
 }
 
@@ -84,52 +84,26 @@ useHead({
     },
   ],
 })
-
-const { elRef, isVisible } = useOnceVisible()
 </script>
 
 <template>
-  <section
-    ref="elRef"
+  <PageSection
     v-editable="block"
-    class="fx-group space-y-12"
-    :data-visible="isVisible"
+    pad="md"
   >
-    <header
+    <SectionIntro
       v-if="block.header || block.subheader || block.intro"
-      class="space-y-6"
-    >
-      <p
-        v-if="block.subheader"
-        v-editable-field="{ id: block.id, field: 'subheader' }"
-        class="eyebrow fx-item"
-      >
-        {{ block.subheader }}
-      </p>
-      <component
-        :is="isFirst ? 'h1' : 'h2'"
-        v-if="block.header"
-        v-editable-field="{ id: block.id, field: 'header' }"
-        class="fx-item text-4xl font-semibold tracking-tight text-balance text-primary md:text-5xl"
-        style="--fx-i: 1"
-      >
-        {{ block.header }}
-      </component>
-      <p
-        v-if="block.intro"
-        v-editable-field="{ id: block.id, field: 'intro' }"
-        class="fx-item max-w-prose text-lg text-muted-foreground"
-        style="--fx-i: 2"
-      >
-        {{ block.intro }}
-      </p>
-    </header>
-
+      :block-id="block.id"
+      :eyebrow="block.subheader"
+      :title="block.header"
+      :lead="block.intro"
+      :as="isFirst ? 'h1' : 'h2'"
+    />
     <div
+      v-reveal
       role="group"
       :aria-label="t('changelog.filterLabel', 'Filter updates by category')"
-      class="fx-item flex flex-wrap items-center gap-2"
-      style="--fx-i: 3"
+      class="mt-12 flex flex-wrap items-center gap-2"
     >
       <button
         type="button"
@@ -140,7 +114,7 @@ const { elRef, isVisible } = useOnceVisible()
         {{ t('changelog.filter.all', 'All updates') }}
         <span
           aria-hidden="true"
-          class="text-muted-foreground"
+          class="text-ink-faint"
           >{{ entries?.length ?? 0 }}</span
         >
       </button>
@@ -154,13 +128,13 @@ const { elRef, isVisible } = useOnceVisible()
       >
         <span
           aria-hidden="true"
-          class="size-2 rounded-full"
+          class="size-1.5 rounded-full"
           :style="{ background: categoryAccent(category.key) }"
         />
         {{ category.label }}
         <span
           aria-hidden="true"
-          class="text-muted-foreground"
+          class="text-ink-faint"
           >{{ counts[category.key] ?? 0 }}</span
         >
       </button>
@@ -175,90 +149,83 @@ const { elRef, isVisible } = useOnceVisible()
 
     <div
       v-if="groupedByMonth.length"
-      class="space-y-16"
+      class="mt-16 space-y-16 md:mt-20 md:space-y-20"
     >
       <section
         v-for="group in groupedByMonth"
         :key="group.month"
       >
-        <h2 class="eyebrow mb-6">{{ group.month }}</h2>
-        <ol class="space-y-6">
+        <h2 class="mb-6 text-headline text-ink">{{ group.month }}</h2>
+        <ol
+          v-reveal
+          class="border-t border-line"
+        >
           <li
-            v-for="entry in group.items"
+            v-for="(entry, i) in group.items"
             :key="entry.id"
+            class="reveal-item group/entry relative grid gap-x-12 gap-y-4 border-b border-line py-8 transition-colors duration-300 focus-within:bg-raised/40 hover:bg-raised/40 lg:grid-cols-[11rem_1fr] lg:py-10"
+            :style="{ '--i': Math.min(i, 4) }"
           >
-            <article
-              class="group block-panel relative grid gap-x-8 gap-y-3 p-6 transition-colors duration-300 ease-butter focus-within:border-ring hover:border-[var(--color-mark)] md:grid-cols-[9.5rem_1fr] md:p-8"
+            <div
+              class="flex flex-wrap items-center gap-3 text-sm text-ink-mute lg:flex-col lg:items-start"
             >
-              <aside class="space-y-4">
-                <time
-                  :datetime="entry.content.date"
-                  class="block font-mono text-xs tracking-wider text-primary uppercase"
+              <time :datetime="entry.content.date">{{ formatDate(entry.content.date) }}</time>
+              <UiBadge v-if="entry.content.version">{{ entry.content.version }}</UiBadge>
+            </div>
+            <div class="flex max-w-[68ch] flex-col gap-3">
+              <ul
+                v-if="entry.content.categories?.length"
+                class="flex flex-wrap gap-2"
+              >
+                <li
+                  v-for="key in entry.content.categories"
+                  :key="key"
                 >
-                  {{ formatDate(entry.content.date) }}
-                </time>
-                <OverdrawnBorder
-                  v-if="entry.content.version"
-                  class="w-fit px-1.5 py-1 font-mono text-xs text-muted-foreground"
-                >
-                  {{ entry.content.version }}
-                </OverdrawnBorder>
-              </aside>
-              <div class="space-y-3">
-                <ul
-                  v-if="entry.content.categories?.length"
-                  class="flex flex-wrap gap-2"
-                >
-                  <li
-                    v-for="key in entry.content.categories"
-                    :key="key"
-                  >
-                    <ChangelogCategoryTag
-                      :label="categoryLabel(key)"
-                      :accent="categoryAccent(key)"
-                    />
-                  </li>
-                </ul>
-                <h3 class="text-2xl font-semibold tracking-tight text-balance text-primary">
-                  <NuxtLink
-                    :to="entryPath(entry)"
-                    class="after:absolute after:inset-0 focus-visible:outline-none"
-                  >
-                    {{ entry.content.title }}
-                  </NuxtLink>
-                </h3>
-                <p class="max-w-prose text-muted-foreground">{{ entry.content.teaser }}</p>
-                <NuxtImg
-                  v-if="entry.content.image"
-                  :src="entry.content.image.full_path"
-                  :alt="entry.content.image.data?.alt || ''"
-                  :width="entry.content.image.metadata?.width"
-                  :height="entry.content.image.metadata?.height"
-                  sizes="xs:100vw sm:90vw lg:720px"
-                  loading="lazy"
-                  class="mt-2 w-full rounded-md border border-border object-cover"
-                />
-                <p
-                  class="flex items-center gap-1.5 pt-1 font-mono text-xs tracking-wider text-accent-foreground uppercase"
-                >
-                  {{ t('changelog.readMore', 'Read more') }}
-                  <Icon
-                    name="lucide:arrow-right"
-                    aria-hidden="true"
-                    class="transition-[transform,color] duration-300 ease-butter group-hover:translate-x-0.5 group-hover:text-primary"
+                  <ChangelogCategoryTag
+                    :label="categoryLabel(key)"
+                    :accent="categoryAccent(key)"
                   />
-                </p>
-              </div>
-            </article>
+                </li>
+              </ul>
+              <h3 class="text-headline text-ink">
+                <NuxtLink
+                  :to="entryPath(entry)"
+                  class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand"
+                >
+                  {{ entry.content.title }}
+                </NuxtLink>
+              </h3>
+              <p class="text-lead text-ink-soft">{{ entry.content.teaser }}</p>
+              <NuxtImg
+                v-if="entry.content.image"
+                :src="entry.content.image.full_path"
+                :alt="entry.content.image.data?.alt || ''"
+                :width="entry.content.image.metadata?.width"
+                :height="entry.content.image.metadata?.height"
+                sizes="xs:100vw sm:90vw lg:720px"
+                loading="lazy"
+                class="mt-2 w-full rounded-sm border border-line object-cover"
+              />
+              <p
+                class="flex items-center gap-1.5 pt-1 text-[0.9375rem] font-[520] text-ink-soft transition-colors duration-300 group-hover/entry:text-brand-bright"
+              >
+                {{ t('changelog.readMore', 'Read more') }}
+                <Icon
+                  name="lucide:arrow-right"
+                  aria-hidden="true"
+                  class="size-3.5 transition-transform duration-300 ease-spring group-hover/entry:translate-x-0.5"
+                />
+              </p>
+            </div>
           </li>
         </ol>
       </section>
     </div>
     <p
       v-else
-      class="block-panel p-12 text-center text-muted-foreground"
+      class="panel mt-16 p-12 text-center text-ink-mute"
     >
       {{ t('changelog.empty', 'No updates match this filter yet.') }}
     </p>
-  </section>
+  </PageSection>
 </template>

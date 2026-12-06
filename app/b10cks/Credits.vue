@@ -1,39 +1,42 @@
 <script setup lang="ts">
 import type { B10cksCredits } from '~/b10cks/types'
 
-const props = defineProps<{ block: B10cksCredits }>()
+/** Imprint: the logo beside a definition list of legal facts. */
+defineProps<{ block: B10cksCredits }>()
 
-const processedBlocks = useProcessedBlocks(() => props.block?.content || [])
+const content = inject<Ref<{ name?: string } | null>>('content', ref(null))
 </script>
 
 <template>
-  <section
+  <PageSection
     v-editable="block"
-    class="content-full-width -mt-16 !-mb-36 bg-black"
+    :seam="false"
   >
-    <div class="h-[60vh]">
-      <div class="sticky top-1/2 mt-[30vh]">
+    <div class="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div
+        class="flex flex-col items-start gap-8 lg:sticky lg:top-[calc(var(--header-height)+48px)] lg:self-start"
+      >
         <img
-          v-if="block.logo"
+          v-if="block.logo?.url"
           v-editable-field="{ id: block.id, field: 'logo' }"
-          :src="`${block.logo.url}`"
-          :alt="block.logo.data?.alt"
-          class="mx-auto max-h-12"
+          :src="block.logo.url"
+          alt=""
+          class="size-12"
         />
+        <h1
+          v-if="content?.name"
+          class="text-title font-[540] text-ink"
+        >
+          {{ content.name }}
+        </h1>
       </div>
-    </div>
-    <div class="content-grid mt-24">
-      <div class="mx-auto flex w-full flex-col items-center gap-6">
+      <div class="border-t border-line">
         <B10cksComponent
-          v-for="item in processedBlocks"
+          v-for="item in block.content"
           :key="item.id"
           :block="item"
-          :style="item.style"
         />
       </div>
     </div>
-    <div class="sticky bottom-0 h-32 w-full bg-gradient-to-b from-transparent to-black" />
-  </section>
+  </PageSection>
 </template>
-
-<style scoped></style>

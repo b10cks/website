@@ -1,23 +1,18 @@
 <script setup lang="ts">
 import type { IBContent } from '@b10cks/client'
 
-import type { B10cksConfig } from '~/b10cks/types'
-
-import type { B10cksPage } from './types'
-
-const { useB10cksConfig } = useB10cksApi()
-const { config } = await useB10cksConfig<B10cksConfig>()
+import type { B10cksConfig, B10cksPage } from '~/b10cks/types'
 
 const props = defineProps<{ block: B10cksPage; content: IBContent }>()
-defineOptions({
-  inheritAttrs: false,
-})
+defineOptions({ inheritAttrs: false })
+
+const config = inject<Ref<B10cksConfig>>('config')
 
 useB10cksSeo({
   block: computed(() => props.block),
   content: computed(() => props.content),
   metaPath: 'meta',
-  defaultOgImage: config.value?.ogImage,
+  defaultOgImage: config?.value?.ogImage,
 })
 </script>
 
@@ -25,14 +20,13 @@ useB10cksSeo({
   <main
     id="main"
     v-editable="block"
-    class="content-grid relative isolate gap-y-0 [&>:first-child:not(.content-full-width)]:mt-16"
+    class="rails relative isolate flex-1"
   >
     <B10cksComponent
-      v-for="(b, i) in block.body"
-      :key="b.id"
-      :block="b"
-      :is-first="i === 0"
-      :joined-below="block.body?.[i + 1]?.top === true"
+      v-for="(section, index) in block.body"
+      :key="section.id"
+      :block="section"
+      :is-first="index === 0"
     />
   </main>
 </template>

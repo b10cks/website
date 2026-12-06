@@ -49,15 +49,15 @@ function setCategory(key: string | null) {
 }
 
 function entryPath(entry: IBContent<B10cksBlogEntry>) {
-  return `/${locale.value}/${entry.full_slug}`
+  return contentPath(locale.value, entry.full_slug)
 }
 
 function filterClass(active: boolean) {
   return [
-    'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+    'inline-flex h-9 items-center gap-2 rounded-xs border px-3 text-sm font-[520] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
     active
-      ? 'border-border-strong bg-secondary text-primary'
-      : 'border-border text-muted-foreground hover:border-border-strong hover:text-primary',
+      ? 'border-line-bright bg-raised-2 text-ink'
+      : 'border-line text-ink-mute hover:border-line-strong hover:text-ink',
   ]
 }
 
@@ -71,52 +71,26 @@ useHead({
     },
   ],
 })
-
-const { elRef, isVisible } = useOnceVisible()
 </script>
 
 <template>
-  <section
-    ref="elRef"
+  <PageSection
     v-editable="block"
-    class="fx-group space-y-12"
-    :data-visible="isVisible"
+    pad="md"
   >
-    <header
+    <SectionIntro
       v-if="block.header || block.subheader || block.intro"
-      class="space-y-6"
-    >
-      <p
-        v-if="block.subheader"
-        v-editable-field="{ id: block.id, field: 'subheader' }"
-        class="eyebrow fx-item"
-      >
-        {{ block.subheader }}
-      </p>
-      <component
-        :is="isFirst ? 'h1' : 'h2'"
-        v-if="block.header"
-        v-editable-field="{ id: block.id, field: 'header' }"
-        class="fx-item text-4xl font-semibold tracking-tight text-balance text-primary md:text-5xl"
-        style="--fx-i: 1"
-      >
-        {{ block.header }}
-      </component>
-      <p
-        v-if="block.intro"
-        v-editable-field="{ id: block.id, field: 'intro' }"
-        class="fx-item max-w-prose text-lg text-muted-foreground"
-        style="--fx-i: 2"
-      >
-        {{ block.intro }}
-      </p>
-    </header>
-
+      :block-id="block.id"
+      :eyebrow="block.subheader"
+      :title="block.header"
+      :lead="block.intro"
+      :as="isFirst ? 'h1' : 'h2'"
+    />
     <div
+      v-reveal
       role="group"
       :aria-label="t('blog.filterLabel', 'Filter posts by category')"
-      class="fx-item flex flex-wrap items-center gap-2"
-      style="--fx-i: 3"
+      class="mt-12 flex flex-wrap items-center gap-2"
     >
       <button
         type="button"
@@ -127,7 +101,7 @@ const { elRef, isVisible } = useOnceVisible()
         {{ t('blog.filter.all', 'All posts') }}
         <span
           aria-hidden="true"
-          class="text-muted-foreground"
+          class="text-ink-faint"
           >{{ entries?.length ?? 0 }}</span
         >
       </button>
@@ -141,13 +115,13 @@ const { elRef, isVisible } = useOnceVisible()
       >
         <span
           aria-hidden="true"
-          class="size-2 rounded-full"
+          class="size-1.5 rounded-full"
           :style="{ background: categoryAccent(category.key) }"
         />
         {{ category.label }}
         <span
           aria-hidden="true"
-          class="text-muted-foreground"
+          class="text-ink-faint"
           >{{ counts[category.key] ?? 0 }}</span
         >
       </button>
@@ -162,101 +136,89 @@ const { elRef, isVisible } = useOnceVisible()
 
     <ol
       v-if="filteredEntries.length"
-      class="block-grid fx-item sm:grid-cols-2 xl:grid-cols-3"
-      style="--fx-i: 4"
+      v-reveal
+      class="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
     >
       <li
-        v-for="entry in filteredEntries"
+        v-for="(entry, i) in filteredEntries"
         :key="entry.id"
-        class="bg-card"
+        v-spotlight
+        class="spotlight panel reveal-item group/entry flex flex-col overflow-hidden"
+        :style="{ '--i': Math.min(i, 5) }"
       >
-        <article
-          class="group relative flex h-full flex-col transition-shadow duration-300 ease-butter focus-within:shadow-[inset_0_0_0_1px_var(--color-mark)] hover:shadow-[inset_0_0_0_1px_var(--color-mark)]"
-        >
-          <NuxtImg
-            v-if="entry.content.image"
-            :src="entry.content.image.full_path"
-            :alt="entry.content.image.data?.alt || ''"
-            :width="entry.content.image.metadata?.width"
-            :height="entry.content.image.metadata?.height"
-            sizes="xs:100vw sm:50vw xl:33vw"
-            loading="lazy"
-            class="aspect-[3/2] w-full border-b border-border object-cover"
-          />
-          <div class="flex flex-1 flex-col gap-3 p-6">
-            <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <time
-                :datetime="entry.content.date"
-                class="font-mono text-xs tracking-wider text-primary uppercase"
-              >
-                {{ formatDate(entry.content.date) }}
-              </time>
-              <span
-                v-if="entry.content.type === 'story'"
-                class="eyebrow"
-              >
-                {{ t('blog.storyTag', 'Customer story') }}
-              </span>
-            </p>
-            <ul
-              v-if="entry.content.categories?.length"
-              class="flex flex-wrap gap-2"
+        <NuxtImg
+          v-if="entry.content.image"
+          :src="entry.content.image.full_path"
+          :alt="entry.content.image.data?.alt || ''"
+          :width="entry.content.image.metadata?.width"
+          :height="entry.content.image.metadata?.height"
+          sizes="xs:100vw sm:50vw xl:33vw"
+          loading="lazy"
+          class="aspect-[3/2] w-full border-b border-line object-cover"
+        />
+        <div class="flex flex-1 flex-col gap-3 p-6">
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-mute">
+            <time :datetime="entry.content.date">{{ formatDate(entry.content.date) }}</time>
+            <UiBadge
+              v-if="entry.content.type === 'story'"
+              tone="brand"
             >
-              <li
-                v-for="key in entry.content.categories"
-                :key="key"
-              >
-                <BlogCategoryTag
-                  :label="categoryLabel(key)"
-                  :accent="categoryAccent(key)"
-                />
-              </li>
-            </ul>
-            <h3 class="text-xl font-semibold tracking-tight text-balance text-primary">
-              <NuxtLink
-                :to="entryPath(entry)"
-                class="after:absolute after:inset-0 focus-visible:outline-none"
-              >
-                {{ entry.content.title }}
-              </NuxtLink>
-            </h3>
-            <p class="line-clamp-3 text-sm text-muted-foreground">{{ entry.content.teaser }}</p>
-            <p
-              class="mt-auto flex items-center gap-2 pt-2 font-mono text-xs tracking-wider text-muted-foreground uppercase"
+              {{ t('blog.storyTag', 'Customer story') }}
+            </UiBadge>
+          </p>
+          <ul
+            v-if="entry.content.categories?.length"
+            class="flex flex-wrap gap-2"
+          >
+            <li
+              v-for="key in entry.content.categories"
+              :key="key"
             >
-              <NuxtImg
-                v-if="entry.content.type === 'story' && entry.content.customerLogo"
-                :src="entry.content.customerLogo.full_path"
-                :alt="entry.content.customerName || ''"
-                height="20"
-                sizes="80px"
-                loading="lazy"
-                class="h-5 w-auto"
+              <BlogCategoryTag
+                :label="categoryLabel(key)"
+                :accent="categoryAccent(key)"
               />
-              <span v-if="entry.content.type === 'story' && entry.content.customerName">
-                {{ entry.content.customerName }}
-              </span>
-              <span
-                v-else-if="entry.content.author"
-                class="normal-case"
-              >
-                {{ entry.content.author }}
-              </span>
-              <Icon
-                name="lucide:arrow-right"
-                aria-hidden="true"
-                class="ml-auto text-accent-foreground transition-[transform,color] duration-300 ease-butter group-hover:translate-x-0.5 group-hover:text-primary"
-              />
-            </p>
-          </div>
-        </article>
+            </li>
+          </ul>
+          <h3 class="text-[1.125rem] leading-snug font-[540] tracking-[-0.015em] text-ink">
+            <NuxtLink
+              :to="entryPath(entry)"
+              class="after:absolute after:inset-0 after:z-2 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-brand"
+            >
+              {{ entry.content.title }}
+            </NuxtLink>
+          </h3>
+          <p class="line-clamp-3 text-[0.9375rem] leading-relaxed text-ink-mute">
+            {{ entry.content.teaser }}
+          </p>
+          <p class="mt-auto flex items-center gap-2 pt-2 text-sm text-ink-mute">
+            <NuxtImg
+              v-if="entry.content.type === 'story' && entry.content.customerLogo"
+              :src="entry.content.customerLogo.full_path"
+              :alt="entry.content.customerName || ''"
+              height="20"
+              sizes="80px"
+              loading="lazy"
+              class="h-5 w-auto"
+            />
+            <span v-if="entry.content.type === 'story' && entry.content.customerName">
+              {{ entry.content.customerName }}
+            </span>
+            <span v-else-if="entry.content.author">{{ entry.content.author }}</span>
+            <Icon
+              name="lucide:arrow-right"
+              aria-hidden="true"
+              class="ml-auto size-4 text-ink-faint transition-all duration-300 ease-spring group-hover/entry:translate-x-1 group-hover/entry:text-ink"
+            />
+          </p>
+        </div>
       </li>
     </ol>
     <p
       v-else
-      class="block-panel p-12 text-center text-muted-foreground"
+      class="panel mt-12 p-12 text-center text-ink-mute"
     >
       {{ t('blog.empty', 'No posts match this filter yet.') }}
     </p>
-  </section>
+  </PageSection>
 </template>

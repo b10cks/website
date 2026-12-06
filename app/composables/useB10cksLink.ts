@@ -16,17 +16,19 @@ export default function useB10cksLink() {
     }
 
     const { locale, strategy } = useI18n()
-    const { type, url, email, anchor, target } = link
 
-    if (type === 'email') {
-      return email ? { to: `mailto:${email}`, target: target ?? '_self' } : undefined
+    if (link.type === 'email') {
+      return link.email ? { to: `mailto:${link.email}`, target: '_self' } : undefined
     }
 
     // Unresolved internal links (unpublished/missing target) and assets have no url
-    if (!url) {
+    if (link.type === 'asset' || !link.url) {
       return
     }
 
+    const { url, target } = link
+    // Older entries may still carry an anchor the current link type no longer declares
+    const anchor = 'anchor' in link && typeof link.anchor === 'string' ? link.anchor : undefined
     let to = anchor ? `${url.trim()}#${anchor}` : url
 
     if (

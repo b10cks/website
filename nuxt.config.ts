@@ -7,6 +7,9 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
+  // Atomic folders (atoms, molecules, organisms, visuals) without name prefixes.
+  components: [{ path: '~/components', pathPrefix: false }],
+
   modules: ['@b10cks/nuxt', '@nuxtjs/i18n', '@nuxt/icon', '@nuxt/image', 'nuxt-schema-org'],
 
   b10cks: {
@@ -93,6 +96,9 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
+      // Lets CSS hide reveal-on-scroll content only when JavaScript will reveal it again.
+      script: [{ innerHTML: 'document.documentElement.dataset.js = ""', tagPosition: 'head' }],
+      meta: [{ name: 'theme-color', content: '#08090b' }],
       htmlAttrs: {
         lang: 'en',
         dir: 'ltr',
