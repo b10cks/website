@@ -45,14 +45,14 @@ const homeVisual = computed(() =>
     <div
       :class="[
         size === 'home' &&
-          'grid items-center gap-14 pt-16 pb-20 md:pt-24 md:pb-28 lg:grid-cols-[1.08fr_1fr] lg:gap-10',
+          'grid grid-cols-1 items-center gap-14 pt-16 pb-20 md:pt-24 md:pb-28 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-10',
         size === 'page' &&
           (hasVisual
-            ? 'grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1fr_1.05fr]'
+            ? 'grid grid-cols-1 items-center gap-14 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]'
             : 'py-20 md:py-32'),
       ]"
     >
-      <div class="flex flex-col items-start">
+      <div class="flex min-w-0 flex-col">
         <div
           v-if="block.showUpdates"
           class="mb-8"
@@ -78,7 +78,7 @@ const homeVisual = computed(() =>
 
       <div
         v-if="hasVisual || size === 'home'"
-        class="relative"
+        class="relative min-w-0"
       >
         <VisualStage
           :visual="size === 'home' ? homeVisual : block.visual"

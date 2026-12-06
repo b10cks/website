@@ -502,6 +502,57 @@
   .mask-fade-b {
     mask-image: linear-gradient(180deg, black 60%, transparent);
   }
+
+  .mask-fade-r {
+    mask-image: linear-gradient(90deg, black 82%, transparent);
+  }
+
+  /*
+   * Fades the edge of a horizontal scroller where more content waits: the end edge at the start,
+   * both edges mid-way, the start edge at the end. Driven by the element's own scroll position,
+   * so it needs no script and stays off when nothing overflows.
+   */
+  @supports (animation-timeline: scroll()) {
+    .scroll-cue {
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 var(--cue-start),
+        #000 calc(100% - var(--cue-end)),
+        transparent
+      );
+      animation: scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+
+@property --cue-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --cue-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes scroll-cue {
+  from {
+    --cue-start: 0px;
+    --cue-end: 32px;
+  }
+  8%,
+  92% {
+    --cue-start: 32px;
+    --cue-end: 32px;
+  }
+  to {
+    --cue-start: 32px;
+    --cue-end: 0px;
+  }
 }
 
 .page-enter-active,
@@ -528,6 +579,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* The scroll cue follows scroll position, not time, so it stays on. */
+  .scroll-cue {
+    animation-duration: auto !important;
   }
 
   :root[data-js] [data-reveal='out'] .reveal-item,

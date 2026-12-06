@@ -54,7 +54,7 @@ const item = computed(() => props.reveal && 'reveal-item')
     </p>
     <div
       v-if="$slots.default"
-      :class="['mt-3', item]"
+      :class="['mt-3 self-stretch', item]"
       style="--i: 3"
     >
       <slot />

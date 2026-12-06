@@ -17,9 +17,9 @@ onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <div class="inline-flex max-w-full flex-col gap-2">
+  <div class="inline-flex max-w-full min-w-0 flex-col gap-2">
     <div
-      class="group/cmd flex h-10 max-w-full items-center rounded-md border border-line-strong bg-sunken/80 pl-3.5 text-[0.8125rem] backdrop-blur-sm transition-colors duration-300 hover:border-line-bright"
+      class="group/cmd flex h-10 items-center rounded-md border border-line-strong bg-sunken/80 pl-3.5 text-[0.8125rem] backdrop-blur-sm transition-colors duration-300 hover:border-line-bright"
     >
       <span
         aria-hidden="true"
@@ -27,7 +27,8 @@ onBeforeUnmount(() => clearTimeout(timer))
         >$</span
       >
       <code
-        class="min-w-0 [scrollbar-width:none] overflow-x-auto font-mono whitespace-nowrap text-ink"
+        class="scroll-cue min-w-0 [scrollbar-width:none] overflow-x-auto font-mono whitespace-nowrap text-ink"
+        tabindex="0"
         >{{ command }}</code
       >
       <button
