@@ -14,7 +14,7 @@ interface Column {
 /**
  * Searchable comparison of plans or products, grouped into sections. With `plans` the columns
  * are the live plans and each table column is matched to a plan by its header; with `custom` the
- * table headers are the columns. The column header sticks while the rows scroll: to the page on
+ * table headers are the columns, minus those left empty or at the CMS default "Column N". The column header sticks while the rows scroll: to the page on
  * wide screens, inside its own scroll box on narrow ones, where the feature column sticks too.
  */
 const props = defineProps<{ block: B10cksFeatureMatrix; plans: Plan[] }>()
@@ -26,13 +26,18 @@ const KEYS: ColumnKey[] = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']
 const header = computed(() => props.block.rows?.header ?? {})
 const normalize = (value?: string) => value?.trim().toLocaleLowerCase() ?? ''
 
+/** The CMS fills new header cells with "Column N", which counts as empty. */
+const label = (key: ColumnKey) => {
+  const text = header.value[key]?.trim() ?? ''
+  return /^column \d+$/i.test(text) ? '' : text
+}
+
 const columns = computed<Column[]>(() => {
   if (props.block.source === 'custom') {
-    return KEYS.filter((key) => header.value[key]?.trim()).map((key) => ({
-      id: key,
-      key,
-      name: header.value[key] ?? '',
-    }))
+    const rows = props.block.rows?.rows ?? []
+    return KEYS.filter((key) => label(key) || rows.some((row) => row.cells[key]?.trim())).map(
+      (key) => ({ id: key, key, name: label(key) })
+    )
   }
   return props.plans.map((plan) => ({
     id: plan.id,
@@ -42,8 +47,11 @@ const columns = computed<Column[]>(() => {
   }))
 })
 
+/** Custom tables highlight the b10cks column, if they have one; plans the recommended plan. */
 const highlighted = computed(() =>
-  props.block.source === 'custom' ? columns.value[0]?.id : highlightedPlan(props.plans)?.id
+  props.block.source === 'custom'
+    ? columns.value.find((column) => /^b10cks\b/.test(normalize(column.name)))?.id
+    : highlightedPlan(props.plans)?.id
 )
 
 const offers = computed(
@@ -84,6 +92,9 @@ const labels = {
   excluded: t('labels.matrix.not_included', 'Not included'),
   addon: t('labels.matrix.add_on', 'Add-on'),
 }
+const searchLabel = computed(
+  () => props.block.searchLabel?.trim() || t('labels.matrix.search', 'Search features')
+)
 const searchId = useId()
 const highlight = 'shadow-[inset_0_0_0_999px_oklch(0.7_0.155_247/6%)]'
 </script>
@@ -105,7 +116,7 @@ const highlight = 'shadow-[inset_0_0_0_999px_oklch(0.7_0.155_247/6%)]'
       <label
         :for="searchId"
         class="sr-only"
-        >{{ t('labels.matrix.search', 'Search features') }}</label
+        >{{ searchLabel }}</label
       >
       <div
         class="flex h-10 w-full items-center gap-2.5 rounded-md border border-line-strong bg-raised/70 px-3.5 transition-colors focus-within:border-brand/60 sm:w-80"
@@ -119,7 +130,7 @@ const highlight = 'shadow-[inset_0_0_0_999px_oklch(0.7_0.155_247/6%)]'
           :id="searchId"
           v-model="query"
           type="search"
-          :placeholder="t('labels.matrix.search', 'Search features')"
+          :placeholder="searchLabel"
           autocomplete="off"
           class="h-full min-w-0 flex-1 bg-transparent text-[0.9375rem] text-ink placeholder:text-ink-mute focus:outline-none"
           @keydown.esc="query = ''"
@@ -137,7 +148,7 @@ const highlight = 'shadow-[inset_0_0_0_999px_oklch(0.7_0.155_247/6%)]'
 
     <div
       role="region"
-      :aria-label="block.title || t('labels.matrix.search', 'Search features')"
+      :aria-label="block.title || searchLabel"
       tabindex="0"
       class="relative max-h-[80svh] overflow-auto rounded-lg border border-line bg-raised xl:max-h-none xl:overflow-visible"
     >
