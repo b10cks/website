@@ -1,8 +1,18 @@
 <script setup lang="ts">
 import type { B10cksLinkCard } from '~/b10cks/types'
 
-/** A card leading to another page; with a `visual` it gets a drawn preview on top. */
+/**
+ * A card leading to another page. Product cards (the ones with an icon) show their `visual` as a
+ * drawn preview on top; text cards such as articles stay text, since a product view would not
+ * depict them.
+ */
 const props = defineProps<{ card: B10cksLinkCard }>()
+
+const visual = computed(() =>
+  props.card.icon && props.card.visual && props.card.visual !== 'none'
+    ? props.card.visual
+    : undefined
+)
 
 const toLink = useB10cksLink()
 const link = computed(() => toLink(props.card.link))
@@ -14,14 +24,14 @@ const link = computed(() => toLink(props.card.link))
     class="spotlight panel group/card flex h-full flex-col overflow-hidden transition-transform duration-500 ease-out hover:-translate-y-1"
   >
     <div
-      v-if="card.visual && card.visual !== 'none'"
+      v-if="visual"
       class="pointer-events-none border-b border-line bg-sunken/50"
     >
       <div
         class="origin-top scale-[0.98] transition-transform duration-700 ease-out group-hover/card:scale-100"
       >
         <VisualStage
-          :visual="card.visual"
+          :visual="visual"
           :framed="false"
         />
       </div>
