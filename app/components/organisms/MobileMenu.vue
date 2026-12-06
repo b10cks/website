@@ -107,7 +107,10 @@ onBeforeUnmount(() => {
             :key="action.id"
             :block="action"
           />
-          <LocaleSwitch class="ml-auto" />
+          <LocaleSwitch
+            :label="t('a11y.language', 'Language')"
+            class="ml-auto"
+          />
         </div>
       </nav>
     </div>

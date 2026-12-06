@@ -105,7 +105,7 @@ const socialLinks = computed(
           <div
             v-for="menu in config?.footerMenu"
             :key="menu.id"
-            class="flex flex-col gap-4"
+            class="flex min-w-0 flex-col gap-4"
           >
             <p class="text-sm font-[540] text-ink">{{ menu.header }}</p>
             <ul class="flex flex-col gap-2.5">
@@ -117,7 +117,7 @@ const socialLinks = computed(
                   v-if="toLink(item.link)"
                   :to="toLink(item.link)!.to"
                   :target="toLink(item.link)!.target"
-                  class="text-[0.9375rem] text-ink-mute transition-colors duration-200 hover:text-ink"
+                  class="text-[0.9375rem] hyphens-auto text-ink-mute transition-colors duration-200 [hyphenate-limit-chars:10_4_4] hover:text-ink"
                 >
                   {{ item.label }}
                 </NuxtLink>
@@ -162,9 +162,9 @@ const socialLinks = computed(
               <span class="absolute inset-0 animate-ping rounded-full bg-hue-green opacity-50" />
               <span class="relative size-2 rounded-full bg-hue-green" />
             </span>
-            {{ t('footer.made_in', 'Built and hosted in the EU') }}
+            {{ t('footer.made_in', 'Built in the EU, hosted in the EU or US') }}
           </span>
-          <LocaleSwitch />
+          <LocaleSwitch :label="t('a11y.language_footer', 'Language in the footer')" />
         </div>
       </div>
     </PageSection>

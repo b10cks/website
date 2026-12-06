@@ -3,8 +3,11 @@ import type { IBContent } from '@b10cks/client'
 
 /**
  * Switches between English and German. Links to the translated page when the CMS has one,
- * otherwise to the other language's home page.
+ * otherwise to the other language's home page. `label` names the landmark; each instance on a
+ * page needs its own.
  */
+defineProps<{ label: string }>()
+
 const { locale, locales } = useI18n()
 const toContent = useContentPath()
 const content = inject<Ref<IBContent | null>>('content', ref(null))
@@ -26,7 +29,7 @@ const targets = computed(() =>
 
 <template>
   <nav
-    :aria-label="targets.find((target) => target.active)?.name"
+    :aria-label="label"
     class="flex h-8 items-center rounded-sm border border-line p-0.5 text-xs font-[540]"
   >
     <NuxtLink

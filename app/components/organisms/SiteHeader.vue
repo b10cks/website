@@ -208,7 +208,10 @@ onMounted(() => {
         <div class="hidden md:block">
           <GithubStars />
         </div>
-        <LocaleSwitch class="hidden sm:flex" />
+        <LocaleSwitch
+          :label="t('a11y.language', 'Language')"
+          class="hidden sm:flex"
+        />
         <div class="hidden items-center gap-2 sm:flex">
           <B10cksComponent
             v-for="action in config?.actions"
