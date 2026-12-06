@@ -5,13 +5,17 @@ const props = defineProps<{ content: string }>()
 
 const { withVersion } = useContentVersion()
 
+/** Tables get a focusable scroll wrapper, so a wide table scrolls on its own on small screens. */
 const html = computed(() =>
-  marked.parse(props.content, {
-    async: false,
-    walkTokens: (token) => {
-      if (token.type === 'link') token.href = withVersion(token.href)
-    },
-  })
+  marked
+    .parse(props.content, {
+      async: false,
+      walkTokens: (token) => {
+        if (token.type === 'link') token.href = withVersion(token.href)
+      },
+    })
+    .replaceAll('<table>', '<div class="table-scroll scroll-cue" tabindex="0"><table>')
+    .replaceAll('</table>', '</table></div>')
 )
 
 /** Internal links navigate client-side, external ones open in a new tab. */

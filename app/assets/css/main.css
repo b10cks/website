@@ -359,6 +359,7 @@
   }
 
   .prose a {
+    overflow-wrap: anywhere;
     color: var(--color-ink);
     text-decoration: underline;
     text-decoration-color: var(--color-brand);
@@ -442,8 +443,14 @@
     margin-block: 3em;
   }
 
+  /* Markdown.vue wraps every table in .table-scroll, so wide tables scroll instead of the page. */
+  .prose .table-scroll {
+    overflow-x: auto;
+  }
+
   .prose table {
     width: 100%;
+    min-width: 32rem;
     border-collapse: collapse;
     font-size: 0.9375rem;
   }
