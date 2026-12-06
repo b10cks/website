@@ -1,8 +1,15 @@
 <script setup lang="ts">
 import type { B10cksCodeTab } from '~/b10cks/types'
 
-/** Tabbed editor window with server-highlighted code and a copy button per file. */
+/**
+ * Tabbed editor window with server-highlighted code and a copy button per file. The code area is
+ * as tall as the longest file, between 8 and 20 lines, so switching tabs never changes the height.
+ */
 const props = defineProps<{ files: B10cksCodeTab[] }>()
+
+const rows = computed(() =>
+  Math.min(Math.max(...props.files.map((file) => file.code.trimEnd().split('\n').length), 8), 20)
+)
 
 const { t } = await useB10cksTranslations()
 const active = ref(0)
@@ -63,7 +70,7 @@ function onKeydown(event: KeyboardEvent) {
       </span>
       <div
         role="tablist"
-        class="-mb-px flex min-w-0 [scrollbar-width:none] gap-1 self-stretch overflow-x-auto"
+        class="scroll-cue mr-1 -mb-px flex min-w-0 [scrollbar-width:none] gap-1 self-stretch overflow-x-auto"
         @keydown="onKeydown"
       >
         <button
@@ -107,7 +114,8 @@ function onKeydown(event: KeyboardEvent) {
       :id="`${tabId}-panel`"
       role="tabpanel"
       :aria-labelledby="`${tabId}-tab-${active}`"
-      class="code max-h-[460px] overflow-auto px-5 py-4"
+      class="code scroll-cue [scrollbar-width:thin] [scrollbar-color:var(--color-line-bright)_transparent] overflow-auto px-5 py-4"
+      :style="{ height: `calc(${rows} * 1.75em + 2rem)` }"
       tabindex="0"
     >
       <div
