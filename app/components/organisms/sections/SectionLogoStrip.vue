@@ -101,7 +101,7 @@ function linkOf(logo: B10cksLogoItem) {
           >
           <span
             v-if="logo.caption"
-            class="text-xs text-ink-faint transition-colors duration-500 group-hover/logo:text-ink-mute"
+            class="text-xs text-ink-mute transition-colors duration-500 group-hover/logo:text-ink-soft"
             >{{ logo.caption }}</span
           >
           <Icon

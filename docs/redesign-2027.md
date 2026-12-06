@@ -35,8 +35,9 @@ Brad Frost's tiers, plus one for illustrations. A component lives in the lowest 
 - `app/components/molecules`: small groups of atoms with one job. `SectionIntro`, `ActionRow`,
   `CheckList`, `CommandCopy`, `CodeWindow`, `FeatureCell`, `BrowserFrame`, `DefinitionRow`,
   `CategoryFilter`, `EntryPager`, the cards `LinkCard`, `PostCard`, `UpdateCard`, `PlanCard`,
-  `CustomerPanel`, and the header parts `GithubStars`, `LocaleSwitch`, `UpdatesPill`.
-- `app/components/organisms`: distinct page sections. `SiteHeader`, `SiteFooter`, `ArticleHeader`
+  `CustomerPanel`, and the header parts `MenuLink`, `GithubStars`, `LocaleSwitch`, `UpdatesPill`.
+- `app/components/organisms`: distinct page sections. `SiteHeader` (bar and mega menus),
+  `MobileMenu` (the sheet below `lg`), `SiteFooter`, `ArticleHeader`
   (opens blog posts and changelog entries), and in `organisms/sections` one organism per section
   block, named `Section` plus the block name without a trailing "Section" or "Block":
   `SectionHero`, `SectionFeatureTabs`, `SectionSplit`, `SectionFaq`, `SectionQuote`,

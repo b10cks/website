@@ -41,6 +41,7 @@ const socialLinks = computed(
           <NuxtLink
             :to="toContent('home')"
             :aria-label="t('a11y.home', 'b10cks home')"
+            class="-m-2 grid size-10 place-items-center rounded-sm"
           >
             <BrandMark />
           </NuxtLink>

@@ -39,7 +39,7 @@ function buttonClass(active: boolean) {
         {{ allLabel }}
         <span
           aria-hidden="true"
-          class="text-ink-faint"
+          class="text-ink-mute"
           >{{ total }}</span
         >
       </button>
@@ -59,7 +59,7 @@ function buttonClass(active: boolean) {
         {{ option.label }}
         <span
           aria-hidden="true"
-          class="text-ink-faint"
+          class="text-ink-mute"
           >{{ option.count }}</span
         >
       </button>
