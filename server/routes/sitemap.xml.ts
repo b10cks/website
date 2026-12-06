@@ -4,16 +4,7 @@ export default defineEventHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig(event)
   const siteUrl = resolveSiteUrl(runtimeConfig)
   const xml = renderSitemapIndex(
-    [
-      '/sitemap-en.xml',
-      '/sitemap-de.xml',
-      '/sitemap-fr.xml',
-      '/sitemap-it.xml',
-      '/sitemap-es.xml',
-      '/sitemap-pt.xml',
-      '/sitemap-pl.xml',
-      '/sitemap-nl.xml',
-    ],
+    ['/sitemap-en.xml', '/sitemap-de.xml'],
     siteUrl
   )
 

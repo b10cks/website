@@ -57,12 +57,6 @@ export default defineNuxtConfig({
     locales: [
       { code: 'de', language: 'de-AT', name: 'Deutsch' },
       { code: 'en', language: 'en-US', name: 'English' },
-      { code: 'fr', language: 'fr-FR', name: 'Français' },
-      { code: 'it', language: 'it-IT', name: 'Italiano' },
-      { code: 'es', language: 'es-ES', name: 'Español' },
-      { code: 'nl', language: 'nl-NL', name: 'Nederlands' },
-      { code: 'pl', language: 'pl-PL', name: 'Polski' },
-      { code: 'pt', language: 'pt-PT', name: 'Português' },
     ],
   },
 

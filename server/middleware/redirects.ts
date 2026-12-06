@@ -72,6 +72,12 @@ export default defineEventHandler(async (event) => {
     return
   }
 
+  // Only en and de are served. Retired locales land on the English home page.
+  const retiredLocale = /^\/(fr|it|es|nl|pl|pt)(\/|$)/.exec(path)
+  if (retiredLocale) {
+    return sendRedirect(event, '/en', 301)
+  }
+
   if (url.searchParams.has('b10cks_vid')) return
 
   try {
