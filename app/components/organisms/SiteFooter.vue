@@ -4,7 +4,11 @@ import { marked } from 'marked'
 import type { B10cksConfig } from '~/b10cks/types'
 import getSocialImage from '~/utils/socialLogos'
 
-/** Footer: mark and statement, link columns from the CMS, legal row, and a quiet giant mark. */
+/**
+ * Footer: mark and statement, link columns from the CMS, a bottom row with copyright, the links
+ * no column already holds (such as the status page), hosting note and language switch, and a
+ * quiet giant mark.
+ */
 const config = inject<Ref<B10cksConfig>>('config')
 const toContent = useContentPath()
 const { t } = await useB10cksTranslations()
@@ -16,6 +20,23 @@ const copyright = computed(() =>
   config?.value?.copyright
     ? marked.parseInline(config.value.copyright.replaceAll('{year}', year), { async: false })
     : ''
+)
+const columnTargets = computed(
+  () =>
+    new Set(
+      config?.value?.footerMenu?.flatMap(
+        (menu) => menu.items?.map((item) => toLink(item.link)?.to) ?? []
+      )
+    )
+)
+const bottomLinks = computed(
+  () =>
+    config?.value?.footerLinks?.flatMap((item) => {
+      const link = toLink(item.link)
+      return link && !columnTargets.value.has(link.to)
+        ? [{ id: item.id, label: item.label, ...link }]
+        : []
+    }) ?? []
 )
 const socialLinks = computed(
   () =>
@@ -118,27 +139,33 @@ const socialLinks = computed(
           class="[&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-ink"
           v-html="copyright"
         />
-        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <ul
+          v-if="bottomLinks.length"
+          class="flex flex-wrap gap-x-6 gap-y-2"
+        >
           <li
-            v-for="item in config?.footerLinks"
+            v-for="item in bottomLinks"
             :key="item.id"
           >
             <NuxtLink
-              v-if="toLink(item.link)"
-              :to="toLink(item.link)!.to"
+              :to="item.to"
+              :target="item.target"
               class="transition-colors duration-200 hover:text-ink"
             >
               {{ item.label }}
             </NuxtLink>
           </li>
         </ul>
-        <span class="ml-auto flex items-center gap-2">
-          <span class="relative flex size-2">
-            <span class="absolute inset-0 animate-ping rounded-full bg-hue-green opacity-50" />
-            <span class="relative size-2 rounded-full bg-hue-green" />
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-4 sm:ml-auto">
+          <span class="flex items-center gap-2">
+            <span class="relative flex size-2">
+              <span class="absolute inset-0 animate-ping rounded-full bg-hue-green opacity-50" />
+              <span class="relative size-2 rounded-full bg-hue-green" />
+            </span>
+            {{ t('footer.made_in', 'Built and hosted in the EU') }}
           </span>
-          {{ t('footer.made_in', 'Built and hosted in the EU') }}
-        </span>
+          <LocaleSwitch />
+        </div>
       </div>
     </PageSection>
 
