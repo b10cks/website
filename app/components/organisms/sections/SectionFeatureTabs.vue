@@ -2,17 +2,17 @@
 import type { B10cksFeatureTabs } from '~/b10cks/types'
 
 /**
- * Product tour. Tabs advance on their own while the section is on screen, with a progress line
- * under the active tab; any interaction, hover or focus stops the autoplay for good.
+ * Product tour. While the section is on screen the tabs advance on their own: a CSS animation
+ * draws the progress line under the active tab and moves on when it ends. Any interaction, hover
+ * or focus stops the autoplay for good; reduced motion never starts it.
  */
 const props = defineProps<{ block: B10cksFeatureTabs }>()
 
-const DURATION = 7000
 const tabs = computed(() => props.block.tabs ?? [])
 const active = ref(0)
 const current = computed(() => tabs.value[active.value])
-const autoplay = ref(true)
-const progress = ref(0)
+const autoplay = ref(false)
+const visible = ref(false)
 const root = ref<HTMLElement>()
 const tabId = useId()
 
@@ -20,10 +20,13 @@ const toLink = useB10cksLink()
 const link = computed(() => toLink(current.value?.link))
 const points = computed(() => current.value?.points?.split('\n').filter(Boolean) ?? [])
 
-function select(index: number, user = true) {
+function select(index: number) {
   active.value = index
-  progress.value = 0
-  if (user) autoplay.value = false
+  autoplay.value = false
+}
+
+function advance() {
+  active.value = (active.value + 1) % tabs.value.length
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -44,36 +47,14 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    autoplay.value = false
-    return
-  }
-  let visible = false
-  let last = performance.now()
-  let frame = 0
+  if (tabs.value.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  autoplay.value = true
   const observer = new IntersectionObserver(
-    ([entry]) => (visible = Boolean(entry?.isIntersecting)),
-    {
-      threshold: 0.35,
-    }
+    ([entry]) => (visible.value = Boolean(entry?.isIntersecting)),
+    { threshold: 0.35 }
   )
   if (root.value) observer.observe(root.value)
-
-  const tick = (now: number) => {
-    const delta = now - last
-    last = now
-    if (autoplay.value && visible && tabs.value.length > 1) {
-      progress.value += delta / DURATION
-      if (progress.value >= 1) select((active.value + 1) % tabs.value.length, false)
-    }
-    frame = requestAnimationFrame(tick)
-  }
-  frame = requestAnimationFrame(tick)
-
-  onBeforeUnmount(() => {
-    cancelAnimationFrame(frame)
-    observer.disconnect()
-  })
+  onBeforeUnmount(() => observer.disconnect())
 })
 </script>
 
@@ -132,11 +113,14 @@ onMounted(() => {
           />
           <span class="font-[520] whitespace-nowrap">{{ tab.label }}</span>
           <span
-            class="absolute inset-x-0 top-0 h-px origin-left bg-brand"
-            :style="{
-              transform: `scaleX(${i === active ? (autoplay ? progress : 1) : 0})`,
-              transition: autoplay ? 'none' : 'transform 0.4s var(--ease-out)',
-            }"
+            :key="i === active && autoplay ? `run-${active}` : 'idle'"
+            :class="[
+              'absolute inset-x-0 top-0 h-px origin-left bg-brand transition-transform duration-400 ease-out',
+              i === active ? 'scale-x-100' : 'scale-x-0',
+              i === active && autoplay && 'tab-progress',
+              !visible && '[animation-play-state:paused]',
+            ]"
+            @animationend="advance"
           />
         </button>
       </div>
@@ -196,7 +180,7 @@ onMounted(() => {
           <Transition
             mode="out-in"
             enter-active-class="transition duration-700 ease-out"
-            enter-from-class="opacity-0 scale-[0.985] blur-sm"
+            enter-from-class="opacity-0 scale-[0.985]"
             leave-active-class="transition duration-200 ease-out"
             leave-to-class="opacity-0"
           >
@@ -213,3 +197,15 @@ onMounted(() => {
     </div>
   </PageSection>
 </template>
+
+<style scoped>
+.tab-progress {
+  animation: tab-progress 7s linear;
+}
+
+@keyframes tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+</style>

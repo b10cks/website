@@ -8,12 +8,22 @@
   src: url(~/assets/fonts/BadVF.woff2) format('woff2');
 }
 
+/* Arial scaled to Bad VF's width and vertical metrics, so the swap to Bad does not shift layout. */
+@font-face {
+  font-family: 'Bad Fallback';
+  src: local('Arial');
+  size-adjust: 104.92%;
+  ascent-override: 75.77%;
+  descent-override: 19.54%;
+  line-gap-override: 0%;
+}
+
 /*
  * Tokens. The site is dark only, so every value is a single colour. Surfaces step up in small,
  * even increments; hairlines are translucent white so they read the same on every surface.
  */
 @theme {
-  --font-sans: 'Bad', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Bad', 'Bad Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
 
@@ -302,18 +312,15 @@
   :root[data-js] [data-reveal='out'].reveal-item {
     opacity: 0;
     transform: translateY(14px);
-    filter: blur(4px);
   }
 
   [data-reveal='in'] .reveal-item,
   [data-reveal='in'].reveal-item {
     opacity: 1;
     transform: none;
-    filter: none;
     transition:
       opacity 0.9s var(--ease-out),
-      transform 0.9s var(--ease-out),
-      filter 0.9s var(--ease-out);
+      transform 0.9s var(--ease-out);
     transition-delay: calc(var(--i, 0) * 70ms);
   }
 
@@ -527,6 +534,5 @@
   :root[data-js] [data-reveal='out'].reveal-item {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }

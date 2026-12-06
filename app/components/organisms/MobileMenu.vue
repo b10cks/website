@@ -2,8 +2,8 @@
 import type { B10cksButton } from '~/b10cks/types'
 
 /**
- * The navigation below `lg`: a full-height sheet under the header. While it is open the page
- * behind it is inert and does not scroll, and focus starts on its first link.
+ * The navigation below `lg`: a full-height sheet under the header, mounted on first open. While it
+ * is open the page behind it is inert and does not scroll, and focus starts on its first link.
  */
 const props = defineProps<{ open: boolean; items: TopMenuItem[]; actions?: B10cksButton[] }>()
 
@@ -11,20 +11,20 @@ const { t } = await useB10cksTranslations()
 const toLink = useB10cksLink()
 const sheet = ref<HTMLElement>()
 
-watch(
-  () => props.open,
-  async (open) => {
-    document.documentElement.style.overflow = open ? 'hidden' : ''
-    // Everything beside the header: page content, footer, skip link
-    const header = sheet.value?.closest('header')
-    for (const el of header?.parentElement?.children ?? []) {
-      if (el !== header && el instanceof HTMLElement) el.inert = open
-    }
-    if (!open) return
-    await nextTick()
-    sheet.value?.querySelector<HTMLElement>('a, summary')?.focus()
+async function apply(open: boolean) {
+  document.documentElement.style.overflow = open ? 'hidden' : ''
+  // Everything beside the header: page content, footer, skip link
+  const header = sheet.value?.closest('header')
+  for (const el of header?.parentElement?.children ?? []) {
+    if (el !== header && el instanceof HTMLElement) el.inert = open
   }
-)
+  if (!open) return
+  await nextTick()
+  sheet.value?.querySelector<HTMLElement>('a, summary')?.focus()
+}
+
+watch(() => props.open, apply)
+onMounted(() => apply(props.open))
 
 onBeforeUnmount(() => {
   document.documentElement.style.overflow = ''
@@ -33,6 +33,7 @@ onBeforeUnmount(() => {
 
 <template>
   <Transition
+    appear
     enter-active-class="transition duration-400 ease-out"
     enter-from-class="opacity-0"
     leave-active-class="transition duration-200 ease-out"

@@ -51,6 +51,9 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    // Only locale routing runs through vue-i18n; UI strings come from the b10cks translations
+    // data source, so the message compiler and global components stay out of the bundle.
+    bundle: { fullInstall: false, dropMessageCompiler: true },
     defaultLocale: 'en',
     strategy: 'prefix',
     detectBrowserLanguage: {
@@ -206,4 +209,12 @@ export default defineNuxtConfig({
     payloadExtraction: true,
   },
   compressPublicAssets: true,
+
+  hooks: {
+    // Lazy chunks (deferred hydration, below-the-fold sections) load when they are needed. Prefetch
+    // hints for all of them at page load compete with the critical path on slow connections.
+    'build:manifest': (manifest) => {
+      for (const chunk of Object.values(manifest)) chunk.prefetch = false
+    },
+  },
 })

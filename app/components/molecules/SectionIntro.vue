@@ -1,6 +1,9 @@
 <script setup lang="ts">
-/** Eyebrow, title and lead shared by every section. Reveals itself on scroll. */
-withDefaults(
+/**
+ * Eyebrow, title and lead shared by every section. Its parts reveal on scroll unless `reveal` is
+ * off, as in the hero, where the heading has to paint right away.
+ */
+const props = withDefaults(
   defineProps<{
     blockId: string
     eyebrow?: string
@@ -9,9 +12,12 @@ withDefaults(
     as?: 'h1' | 'h2'
     size?: 'display' | 'title' | 'headline'
     align?: 'start' | 'center'
+    reveal?: boolean
   }>(),
-  { as: 'h2', size: 'title', align: 'start' }
+  { as: 'h2', size: 'title', align: 'start', reveal: true }
 )
+
+const item = computed(() => props.reveal && 'reveal-item')
 </script>
 
 <template>
@@ -25,7 +31,7 @@ withDefaults(
     <p
       v-if="eyebrow"
       v-editable-field="{ id: blockId, field: 'eyebrow' }"
-      class="kicker reveal-item"
+      :class="['kicker', item]"
     >
       {{ eyebrow }}
     </p>
@@ -35,20 +41,20 @@ withDefaults(
       :as="as"
       :size="size"
       :text="title"
-      class="reveal-item max-w-[22ch]"
+      :class="['max-w-[22ch]', item]"
       style="--i: 1"
     />
     <p
       v-if="lead"
       v-editable-field="{ id: blockId, field: 'lead' }"
-      :class="['reveal-item max-w-[58ch] text-lead text-ink-soft', align === 'center' && 'mx-auto']"
+      :class="['max-w-[58ch] text-lead text-ink-soft', align === 'center' && 'mx-auto', item]"
       style="--i: 2"
     >
       {{ lead }}
     </p>
     <div
       v-if="$slots.default"
-      class="reveal-item mt-3"
+      :class="['mt-3', item]"
       style="--i: 3"
     >
       <slot />

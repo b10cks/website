@@ -16,27 +16,13 @@ export type VisualKey =
 
 /**
  * Picks the drawn product view for a CMS `visual` value, or shows the uploaded image instead.
- * Everything here is decorative; the surrounding section carries the meaning.
+ * Everything here is decorative; the surrounding section carries the meaning. Each view is its
+ * own chunk and never hydrates, since it has no behaviour beyond CSS. `priority` marks an image
+ * above the fold as the LCP candidate.
  */
-const props = withDefaults(
-  defineProps<{ visual?: VisualKey; image?: B10cksAsset; framed?: boolean }>(),
-  { visual: 'none', framed: true }
-)
-
-const views = {
-  editor: resolveComponent('VisualEditor'),
-  model: resolveComponent('VisualModel'),
-  canvas: resolveComponent('VisualCanvas'),
-  locales: resolveComponent('VisualLocales'),
-  versions: resolveComponent('VisualVersions'),
-  api: resolveComponent('VisualApi'),
-  media: resolveComponent('VisualMedia'),
-  ai: resolveComponent('VisualAi'),
-  automations: resolveComponent('VisualAutomations'),
-}
-
-const view = computed(() =>
-  props.visual === 'none' || props.visual === 'blocks' ? null : views[props.visual]
+withDefaults(
+  defineProps<{ visual?: VisualKey; image?: B10cksAsset; framed?: boolean; priority?: boolean }>(),
+  { visual: 'none', framed: true, priority: false }
 )
 </script>
 
@@ -52,7 +38,9 @@ const view = computed(() =>
       :width="image.metadata?.width"
       :height="image.metadata?.height"
       sizes="xs:100vw md:50vw xl:640px"
-      loading="lazy"
+      :loading="priority ? 'eager' : 'lazy'"
+      :fetchpriority="priority ? 'high' : undefined"
+      :preload="priority"
       class="block h-auto w-full"
     />
   </div>
@@ -68,12 +56,47 @@ const view = computed(() =>
     />
   </div>
   <div
-    v-else-if="view"
+    v-else-if="visual !== 'none'"
     :class="['relative', framed && 'panel overflow-hidden']"
     aria-hidden="true"
   >
     <div class="aspect-[16/11] w-full">
-      <component :is="view" />
+      <LazyVisualEditor
+        v-if="visual === 'editor'"
+        hydrate-never
+      />
+      <LazyVisualModel
+        v-else-if="visual === 'model'"
+        hydrate-never
+      />
+      <LazyVisualCanvas
+        v-else-if="visual === 'canvas'"
+        hydrate-never
+      />
+      <LazyVisualLocales
+        v-else-if="visual === 'locales'"
+        hydrate-never
+      />
+      <LazyVisualVersions
+        v-else-if="visual === 'versions'"
+        hydrate-never
+      />
+      <LazyVisualApi
+        v-else-if="visual === 'api'"
+        hydrate-never
+      />
+      <LazyVisualMedia
+        v-else-if="visual === 'media'"
+        hydrate-never
+      />
+      <LazyVisualAi
+        v-else-if="visual === 'ai'"
+        hydrate-never
+      />
+      <LazyVisualAutomations
+        v-else-if="visual === 'automations'"
+        hydrate-never
+      />
     </div>
   </div>
 </template>

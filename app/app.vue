@@ -1,6 +1,12 @@
 <script setup lang="ts">
+import fontUrl from '~/assets/fonts/BadVF.woff2?url'
+
 const config = useRuntimeConfig().public
 const localeHead = useLocaleHead()
+
+useHead({
+  link: [{ rel: 'preload', as: 'font', type: 'font/woff2', href: fontUrl, crossorigin: '' }],
+})
 
 if (config.umamiWebsiteId && config.umamiScriptUrl) {
   useHead({

@@ -23,6 +23,6 @@ const { t } = await useB10cksTranslations()
     >
     <SiteHeader />
     <slot />
-    <SiteFooter />
+    <LazySiteFooter hydrate-on-visible />
   </div>
 </template>

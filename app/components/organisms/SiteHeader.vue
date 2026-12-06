@@ -22,6 +22,9 @@ const open = ref<string | null>(null)
 /** Opened by click or keyboard: pointer leaving the header does not close it. */
 const pinned = ref(false)
 const sheet = ref(false)
+/** The sheet renders on first use, so its links stay out of the server HTML. */
+const sheetUsed = ref(false)
+watch(sheet, (open) => open && (sheetUsed.value = true))
 const scrolled = ref(false)
 let hoverTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -240,7 +243,8 @@ onMounted(() => {
       </div>
     </div>
 
-    <MobileMenu
+    <LazyMobileMenu
+      v-if="sheetUsed"
       :open="sheet"
       :items="items"
       :actions="config?.actions"

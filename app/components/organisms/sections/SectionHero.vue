@@ -3,7 +3,8 @@ import type { B10cksHero } from '~/b10cks/types'
 
 /**
  * Page opener. `home` pairs the headline with the assembling b10cks mark, `page` places a product
- * view beside the text, `compact` is text only for documents and listings.
+ * view beside the text, `compact` is text only for documents and listings. Nothing here waits for
+ * a scroll reveal: the heading is usually the LCP element and must paint with the first frame.
  */
 const props = defineProps<{ block: B10cksHero }>()
 
@@ -54,8 +55,7 @@ const homeVisual = computed(() =>
       <div class="flex flex-col items-start">
         <div
           v-if="block.showUpdates"
-          v-reveal
-          class="reveal-item mb-8"
+          class="mb-8"
         >
           <UpdatesPill />
         </div>
@@ -66,6 +66,7 @@ const homeVisual = computed(() =>
           :lead="block.lead"
           as="h1"
           :size="size === 'home' ? 'display' : 'title'"
+          :reveal="false"
         >
           <ActionRow
             v-if="block.actions?.length"
@@ -77,13 +78,12 @@ const homeVisual = computed(() =>
 
       <div
         v-if="hasVisual || size === 'home'"
-        v-reveal
-        class="reveal-item relative"
-        style="--i: 3"
+        class="relative"
       >
         <VisualStage
           :visual="size === 'home' ? homeVisual : block.visual"
           :image="block.image"
+          priority
         />
       </div>
     </div>
