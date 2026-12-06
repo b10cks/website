@@ -25,6 +25,32 @@ it explains something.
 | `--color-brand`                                         | b10cks blue, links, focus, primary buttons   |
 | `--color-hue-{green,amber,violet,rose}`                 | illustration accents                         |
 
+Text contrast: any text under 15px meets WCAG AA (4.5:1) with margin. `ink-mute` is 5.9:1 on
+`raised` and 5.5:1 on `raised-2`, so it is the floor for small text. `ink-faint` (2.3:1) is for
+hairline-like decoration, dividers and icons that sit next to a label, never for text.
+
+Eyebrows: the blue `.kicker` line shows only above a page heading (`h1`), where it says where the
+reader is, or in place of a missing section title. `SectionIntro` applies this, so the CMS
+`eyebrow` field can stay filled. It has no leading rule.
+
+Horizontal scrollers (command lines, code windows, their tab rows, markdown tables) get
+`.scroll-cue`: the edge where more content waits fades out, driven by a scroll timeline with no
+script. Markdown tables are wrapped in `.table-scroll`; links in prose break anywhere.
+
+## Visuals
+
+Product vignettes read as real UI, not as texture:
+
+- Base text 12px, 13px from a 32rem stage; nothing renders below 11px. Key content uses `ink` or
+  `ink-soft`, labels `ink-mute`.
+- `VisualStage` is a size container with a fixed aspect per width band: square below 28rem, 4:3
+  below 32rem, 16:11 above. Each view lays itself out for its band with container queries
+  (`@md`, `@lg`) and drops or restacks secondary parts on narrow stages instead of scaling down.
+  The aspect is pure CSS, so there is no layout shift, and the container's inline-size
+  containment keeps a view from widening its grid column.
+- Link cards show a vignette only when the card has an icon (a product card). Text cards such as
+  articles stay text. In cards the iso blocks fit the same box as every other view.
+
 ## Atomic structure
 
 Brad Frost's tiers, plus one for illustrations. A component lives in the lowest tier it fits.
@@ -61,8 +87,10 @@ sources (changelog entries, plans, categories) comes in as separate props.
 Hydration: adapters render their organism with `Lazy` and `hydrate-on-visible`, or
 `hydrate-never` when the section has no controls and no internal links of its own (`steps`,
 `logoStrip`, `faqSection`, `comparisonTable`, `richText`, `imageFrame`, `pricingPlans`,
-`credits`). Links inside never-hydrated sections still work as plain page loads. `v-reveal` and
-the `.spotlight` pointer light work on server-rendered markup, so they need no hydration.
+`credits`, `statsBand`). Links inside never-hydrated sections still work as plain page loads. `v-reveal`,
+`v-count-up` and the `.spotlight` pointer light work on server-rendered markup, so they need no
+hydration. `v-count-up` keeps the final figure as the only text in the HTML and counts up only
+figures that start below the fold.
 `SiteFooter` hydrates on visibility, `MobileMenu` mounts on first open, and the product vignettes
 in `VisualStage` never hydrate. The hero skips the scroll reveal because its heading is the LCP
 element. Lazy chunks get no prefetch hints (`build:manifest` hook in nuxt.config).
