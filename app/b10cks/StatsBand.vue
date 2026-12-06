@@ -7,6 +7,6 @@ defineProps<{ block: B10cksStatsBand }>()
 <template>
   <LazySectionStatsBand
     :block="block"
-    hydrate-on-visible
+    hydrate-never
   />
 </template>
