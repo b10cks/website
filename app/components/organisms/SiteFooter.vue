@@ -4,7 +4,7 @@ import { marked } from 'marked'
 import type { B10cksConfig } from '~/b10cks/types'
 import getSocialImage from '~/utils/socialLogos'
 
-/** Footer: brand and statement, link columns from the CMS, legal row, and a quiet giant mark. */
+/** Footer: mark and statement, link columns from the CMS, legal row, and a quiet giant mark. */
 const config = inject<Ref<B10cksConfig>>('config')
 const toContent = useContentPath()
 const { t } = await useB10cksTranslations()
@@ -143,13 +143,11 @@ const socialLinks = computed(
 
     <div
       aria-hidden="true"
-      class="frame pointer-events-none relative -mb-[6vw] select-none"
+      class="frame pointer-events-none relative -mb-[6vw] flex justify-center pt-6 select-none xl:-mb-[80px]"
     >
-      <p
-        class="bg-gradient-to-b from-raised-3/70 to-transparent bg-clip-text text-center text-[23vw] leading-[0.8] font-[600] tracking-[-0.06em] text-transparent xl:text-[300px]"
-      >
-        b10cks
-      </p>
+      <BrandMark
+        class="[mask-image:linear-gradient(black,transparent_75%)] text-[11vw] text-raised-3 [shape-rendering:crispEdges] xl:text-[150px]"
+      />
     </div>
   </footer>
 </template>

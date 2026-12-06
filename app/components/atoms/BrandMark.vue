@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /**
  * The b10cks mark: a 5×5 grid of cells drawn as individual squares, so hovering the logo can
- * nudge each cell on its own.
+ * nudge each cell on its own. It scales with the font size; pass `label` when the mark stands
+ * alone and needs an accessible name, otherwise it is decorative.
  */
-withDefaults(defineProps<{ wordmark?: boolean }>(), { wordmark: true })
+defineProps<{ label?: string }>()
 
 const cells = [
   [0, 0],
@@ -24,28 +25,27 @@ const cells = [
 </script>
 
 <template>
-  <span class="group/mark inline-flex items-center gap-2.5 text-ink">
-    <svg
-      viewBox="0 0 5 5"
-      class="size-[22px] overflow-visible"
-      aria-hidden="true"
-    >
-      <rect
-        v-for="([x, y], i) in cells"
-        :key="i"
-        :x="x"
-        :y="y"
-        width="1"
-        height="1"
-        fill="currentColor"
-        class="transition-transform duration-500 ease-spring group-hover/mark:[transform:translate(var(--dx),var(--dy))]"
-        :style="{ '--dx': `${(x - 2) * 0.08}px`, '--dy': `${(y - 2) * 0.08}px`, transitionDelay: `${i * 12}ms` }"
-      />
-    </svg>
-    <span
-      v-if="wordmark"
-      class="text-[1.1875rem] font-[580] tracking-[-0.03em]"
-      >b10cks</span
-    >
-  </span>
+  <svg
+    viewBox="0 0 5 5"
+    class="group/mark size-[1.375em] shrink-0 overflow-visible text-ink"
+    :role="label ? 'img' : undefined"
+    :aria-label="label"
+    :aria-hidden="label ? undefined : 'true'"
+  >
+    <rect
+      v-for="([x, y], i) in cells"
+      :key="i"
+      :x="x"
+      :y="y"
+      width="1"
+      height="1"
+      fill="currentColor"
+      class="transition-transform duration-500 ease-spring group-hover/mark:[transform:translate(var(--dx),var(--dy))]"
+      :style="{
+        '--dx': `${(x - 2) * 0.08}px`,
+        '--dy': `${(y - 2) * 0.08}px`,
+        transitionDelay: `${i * 12}ms`,
+      }"
+    />
+  </svg>
 </template>

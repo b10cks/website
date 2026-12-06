@@ -44,7 +44,7 @@ function kind(value?: string) {
               scope="col"
               class="bg-brand/[0.06] px-6 py-5"
             >
-              <BrandMark class="text-[0.9em]" />
+              <BrandMark label="b10cks" />
             </th>
             <th
               scope="col"
