@@ -100,16 +100,26 @@ const headline = t('visual.editor.headline', 'Built for the way teams write.')
 </template>
 
 <style scoped>
+/* The selection ring pulses through an overlay's opacity, so the motion stays on the compositor. */
 .selected {
-  outline: 1px solid var(--color-brand);
+  outline: 1px solid oklch(0.7 0.155 247 / 55%);
   outline-offset: 0;
   background: oklch(0.7 0.155 247 / 5%);
+}
+
+.selected::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px var(--color-brand);
+  pointer-events: none;
   animation: select 3.2s var(--ease-in-out) infinite;
 }
 
 @keyframes select {
   50% {
-    outline-color: oklch(0.7 0.155 247 / 55%);
+    opacity: 0;
   }
 }
 </style>
