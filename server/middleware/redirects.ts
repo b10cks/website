@@ -72,14 +72,9 @@ export default defineEventHandler(async (event) => {
     return
   }
 
-  // Only en and de are served. Retired locales land on the English home page.
-  const retiredLocale = /^\/(fr|it|es|nl|pl|pt)(\/|$)/.exec(path)
-  if (retiredLocale) {
-    return sendRedirect(event, '/en', 301)
-  }
-
   if (url.searchParams.has('b10cks_vid')) return
 
+  // CMS redirects map retired-locale pages to their English counterpart, so they go first
   try {
     const redirects = await fetchRedirects()
     const redirect = redirects[path]
@@ -88,5 +83,10 @@ export default defineEventHandler(async (event) => {
     }
   } catch {
     // Silently fail; Nuxt handles the request normally
+  }
+
+  // Only en and de are served. Unmapped retired-locale URLs land on the English home page.
+  if (/^\/(fr|it|es|nl|pl|pt)(\/|$)/.test(path)) {
+    return sendRedirect(event, '/en', 301)
   }
 })
