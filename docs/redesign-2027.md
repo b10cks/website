@@ -99,6 +99,38 @@ element. Lazy chunks get no prefetch hints (`build:manifest` hook in nuxt.config
 Components register without path prefix (`components.dirs` in nuxt.config), so names must be
 unique across all folders, including `app/b10cks`.
 
+## Performance
+
+Target: Lighthouse mobile 95+ with LCP under 2 s and CLS 0 on home, pricing and product pages.
+Measured on a production build behind a brotli proxy with `?b10cks_vid=draft`, December 2026:
+mobile 100 on all three (LCP 1.5 to 1.7 s), up from 88 to 91 (LCP 2.9 to 3.2 s).
+
+Rendering model: every page is complete server HTML that paints without JavaScript. The client
+app starts after the first contentful paint and then hydrates only what needs behaviour.
+
+- The app loads after the first paint. `plugins/defer-entry.server.ts` swaps the entry
+  `<script type="module">` for a small inline loader that waits for the `first-contentful-paint`
+  entry (3 s fallback for background tabs). Before the first paint the browser only fetches the
+  document, CSS and the font. Lighthouse counts every module script that finishes before the
+  paint as render-blocking, so this took home from 93 to 100. The cost: controls become
+  interactive one script download after the first paint.
+- No script preload or prefetch hints (`build:manifest` hook). Chunks load when they are imported.
+  Dropping the hints for lazy chunks took home from 88 to 93.
+- Hydration per section as described above: `hydrate-on-visible` or `hydrate-never`. Never-hydrated
+  sections still need their data in the payload, because the adapter renders on the client.
+- Third-party scripts load after `onNuxtReady` (`plugins/umami.client.ts`), never from the head.
+
+Rules:
+
+- The first screen must look finished without JavaScript: no content that only appears after
+  hydration, no client-only placeholders above the fold, no `reveal` on the hero.
+- Don't add `<script>` tags, module preloads or third-party scripts to the head. Load them from a
+  client plugin after `onNuxtReady`.
+- Interactive controls work after hydration, which starts after the first paint. Links stay plain
+  `<a>` elements, so they work before that.
+- Reserve space for anything that loads late (images with width and height, fixed-size slots) so
+  CLS stays 0.
+
 ## CMS block model (space `01k119agamfvn54vb7tnjn87zr`)
 
 Page `body` accepts blocks tagged `Section` plus `credits` (imprint) and `changelogOverview`.
