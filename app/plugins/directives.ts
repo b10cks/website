@@ -1,58 +1,75 @@
 import type { Directive } from 'vue'
 
 /**
- * `v-reveal`: marks an element `data-reveal="out"` and flips it to `"in"` the first time it
- * scrolls into view. Styling lives in main.css (`.reveal-item`, staggered by `--i`).
+ * Scroll reveal and pointer spotlight. Both work on server-rendered markup without hydrating the
+ * component that owns it, so sections can use `hydrate-never` or hydrate late.
+ *
+ * `v-reveal` renders `data-reveal="out"`; one shared observer flips it to `"in"` the first time
+ * the element scrolls into view. Elements the client never mounts are picked up from the DOM
+ * after hydration and after every page change. Styling lives in main.css (`.reveal-item`).
  */
-const reveal: Directive<HTMLElement> = {
-  getSSRProps: () => ({ 'data-reveal': 'out' }),
-  mounted(el) {
-    el.dataset.reveal = 'out'
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return
-        el.dataset.reveal = 'in'
-        observer.disconnect()
-      },
-      { rootMargin: '0px 0px -10% 0px' }
-    )
-    observer.observe(el)
-    revealObservers.set(el, observer)
-  },
-  unmounted(el) {
-    revealObservers.get(el)?.disconnect()
-    revealObservers.delete(el)
-  },
+let revealObserver: IntersectionObserver | undefined
+
+function reveal(el: HTMLElement) {
+  if (el.dataset.reveal === 'in') return
+  el.dataset.reveal = 'out'
+  revealObserver ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const target = entry.target as HTMLElement
+        target.dataset.reveal = 'in'
+        revealObserver?.unobserve(target)
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' }
+  )
+  revealObserver.observe(el)
 }
 
-const revealObservers = new WeakMap<HTMLElement, IntersectionObserver>()
+const revealDirective: Directive<HTMLElement> = {
+  getSSRProps: () => ({ 'data-reveal': 'out' }),
+  mounted: reveal,
+  unmounted: (el) => revealObserver?.unobserve(el),
+}
 
-/** `v-spotlight`: feeds the pointer position into `--spot-x` / `--spot-y` for `.spotlight`. */
-const spotlight: Directive<HTMLElement> = {
-  getSSRProps: () => ({}),
-  mounted(el) {
-    let frame = 0
-    const onMove = (event: PointerEvent) => {
+function revealServerRendered() {
+  document.querySelectorAll<HTMLElement>('[data-reveal="out"]').forEach(reveal)
+}
+
+/**
+ * `.spotlight` cards get `--spot-x` / `--spot-y` from one delegated pointer listener, written at
+ * most once per frame.
+ */
+function trackSpotlight() {
+  let frame = 0
+  window.addEventListener(
+    'pointermove',
+    (event: PointerEvent) => {
+      const card =
+        event.target instanceof Element ? event.target.closest<HTMLElement>('.spotlight') : null
+      if (!card) return
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        const rect = el.getBoundingClientRect()
-        el.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
-        el.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+        const rect = card.getBoundingClientRect()
+        card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
+        card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
       })
-    }
-    el.addEventListener('pointermove', onMove, { passive: true })
-    spotlightHandlers.set(el, onMove)
-  },
-  unmounted(el) {
-    const handler = spotlightHandlers.get(el)
-    if (handler) el.removeEventListener('pointermove', handler)
-    spotlightHandlers.delete(el)
-  },
+    },
+    { passive: true }
+  )
 }
 
-const spotlightHandlers = new WeakMap<HTMLElement, (event: PointerEvent) => void>()
-
 export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.vueApp.directive('reveal', reveal)
-  nuxtApp.vueApp.directive('spotlight', spotlight)
+  nuxtApp.vueApp.directive('reveal', revealDirective)
+
+  if (import.meta.client) {
+    nuxtApp.hook('app:mounted', () => {
+      revealServerRendered()
+      trackSpotlight()
+    })
+    nuxtApp.hook('page:finish', () => {
+      requestAnimationFrame(revealServerRendered)
+    })
+  }
 })

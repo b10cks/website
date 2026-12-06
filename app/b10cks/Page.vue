@@ -23,10 +23,9 @@ useB10cksSeo({
     class="rails relative isolate flex-1"
   >
     <B10cksComponent
-      v-for="(section, index) in block.body"
+      v-for="section in block.body"
       :key="section.id"
       :block="section"
-      :is-first="index === 0"
     />
   </main>
 </template>

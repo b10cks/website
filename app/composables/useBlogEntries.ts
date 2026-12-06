@@ -21,8 +21,11 @@ export async function useBlogEntries() {
       allPages: true,
       // The delivery API left-joins the published version, so unpublished
       // drafts still appear as rows — drop them unless previewing.
+      // Lists only need the teaser fields, so bodies and SEO meta stay out of the payload.
       transform: (items) =>
-        vid === 'published' ? items.filter((item) => Boolean(item.published_at)) : items,
+        (vid === 'published' ? items.filter((item) => Boolean(item.published_at)) : items).map(
+          (item) => ({ ...item, content: { ...item.content, body: undefined, meta: undefined } })
+        ),
     }
   )
 

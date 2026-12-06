@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** A blog or changelog category: its label behind a dot in the category accent. */
 defineProps<{ label: string; accent: string }>()
 </script>
 

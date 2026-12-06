@@ -233,8 +233,7 @@
     position: relative;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
-    background:
-      linear-gradient(180deg, oklch(1 0 0 / 2.5%), transparent 40%), var(--color-raised);
+    background: linear-gradient(180deg, oklch(1 0 0 / 2.5%), transparent 40%), var(--color-raised);
     box-shadow:
       0 0 0 1px oklch(0 0 0 / 40%),
       0 1px 0 0 oklch(1 0 0 / 5%) inset,
@@ -242,8 +241,8 @@
   }
 
   /*
-   * Spotlight: a soft light that follows the pointer across a card border. The v-spotlight
-   * directive writes --spot-x / --spot-y; without it the card simply has no highlight.
+   * Spotlight: a soft light that follows the pointer across a card border. A delegated
+   * listener (plugins/directives.ts) writes --spot-x / --spot-y; without it the card simply has no highlight.
    */
   .spotlight {
     position: relative;

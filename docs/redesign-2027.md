@@ -27,17 +27,44 @@ it explains something.
 
 ## Atomic structure
 
-- `app/components/atoms`: `UiButton`, `UiArrowLink`, `UiBadge`, `UiTitle`, `Markdown`, `BrandMark`, category tags
-- `app/components/molecules`: `SectionIntro`, `ActionRow`, `CommandCopy`, `CodeWindow`, `FeatureCell`,
-  `BrowserFrame`, `CountUp`, `GithubStars`, `LocaleSwitch`, `UpdatesPill`
-- `app/components/organisms`: `SiteHeader` (mega menus, mobile sheet), `SiteFooter`
-- `app/components/layout`: `PageSection` (rails, seams, padding)
-- `app/components/visuals`: `IsoBlocks` (isometric box engine), `VisualStage` and the product vignettes
-  `VisualEditor`, `VisualModel`, `VisualCanvas`, `VisualLocales`, `VisualVersions`, `VisualApi`,
-  `VisualMedia`, `VisualAi`, `VisualAutomations`. Their strings are `visual.*` translation keys.
-- `app/b10cks`: one thin component per CMS block, composing the above
+Brad Frost's tiers, plus one for illustrations. A component lives in the lowest tier it fits.
 
-Components register without path prefix (`components.dirs` in nuxt.config).
+- `app/components/atoms`: indivisible pieces. `UiButton`, `UiArrowLink`, `UiBadge`, `UiTitle`,
+  `BrandMark` (the mark only, never a wordmark), `Markdown`, `CategoryTag`, `CountUp`, `CardLink`
+  (the stretched link that makes a whole card clickable).
+- `app/components/molecules`: small groups of atoms with one job. `SectionIntro`, `ActionRow`,
+  `CheckList`, `CommandCopy`, `CodeWindow`, `FeatureCell`, `BrowserFrame`, `DefinitionRow`,
+  `CategoryFilter`, `EntryPager`, the cards `LinkCard`, `PostCard`, `UpdateCard`, `PlanCard`,
+  `CustomerPanel`, and the header parts `GithubStars`, `LocaleSwitch`, `UpdatesPill`.
+- `app/components/organisms`: distinct page sections. `SiteHeader`, `SiteFooter`, `ArticleHeader`
+  (opens blog posts and changelog entries), and in `organisms/sections` one organism per section
+  block, named `Section` plus the block name without a trailing "Section" or "Block":
+  `SectionHero`, `SectionFeatureTabs`, `SectionSplit`, `SectionFaq`, `SectionQuote`,
+  `SectionImprint` (`credits`), `SectionPostList` (`blogOverview`), `SectionChangelogList`
+  (`changelogOverview`) and so on.
+- `app/components/layout` and `app/layouts`: templates. `PageSection` (rails, seams, padding) and
+  the default layout.
+- `app/components/visuals`: illustrations, a tier of their own. The product vignettes are
+  decorative drawings with no CMS data and no behaviour beyond CSS, so they fit neither molecules
+  nor organisms. `VisualStage` picks one for a CMS `visual` value and loads only that one, never
+  hydrated. `IsoBlocks` is the isometric box engine. Their strings are `visual.*` translation keys.
+- `app/b10cks`: the pages tier, one thin adapter per CMS block. An adapter fetches what its
+  section needs, passes the block to its organism and picks the hydration strategy. It holds no
+  markup of its own. Root content types (`page`, `blogEntry`, `changelogEntry`) compose
+  organisms into a page.
+
+Organisms take the generated block type as their `block` prop. The CMS schema is the contract for
+section content, so a second prop interface per section would only restate it. Data from other
+sources (changelog entries, plans, categories) comes in as separate props.
+
+Hydration: adapters render their organism with `Lazy` and `hydrate-on-visible`, or
+`hydrate-never` when the section has no controls and no internal links of its own (`steps`,
+`logoStrip`, `faqSection`, `comparisonTable`, `richText`, `imageFrame`, `pricingPlans`,
+`credits`). Links inside never-hydrated sections still work as plain page loads. `v-reveal` and
+the `.spotlight` pointer light work on server-rendered markup, so they need no hydration.
+
+Components register without path prefix (`components.dirs` in nuxt.config), so names must be
+unique across all folders, including `app/b10cks`.
 
 ## CMS block model (space `01k119agamfvn54vb7tnjn87zr`)
 

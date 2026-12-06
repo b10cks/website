@@ -5,23 +5,10 @@ defineProps<{ block: B10cksDefinitionItem }>()
 </script>
 
 <template>
-  <dl
+  <DefinitionRow
     v-editable="block"
-    class="grid gap-2 border-b border-line py-5 sm:grid-cols-[minmax(160px,0.6fr)_1.4fr] sm:gap-8"
-  >
-    <dt
-      v-editable-field="{ id: block.id, field: 'term' }"
-      class="text-[0.9375rem] font-[520] text-ink"
-    >
-      {{ block.term }}
-    </dt>
-    <dd>
-      <Markdown
-        v-if="block.definition"
-        v-editable-field="{ id: block.id, field: 'definition' }"
-        :content="block.definition"
-        class="text-[0.9375rem]! leading-relaxed"
-      />
-    </dd>
-  </dl>
+    :block-id="block.id"
+    :term="block.term"
+    :definition="block.definition"
+  />
 </template>

@@ -4,18 +4,14 @@ import type { IBContent } from '@b10cks/client'
 import type { B10cksChangelogEntry, B10cksConfig } from '~/b10cks/types'
 
 const props = defineProps<{ block: B10cksChangelogEntry; content: IBContent }>()
-defineOptions({
-  inheritAttrs: false,
-})
+defineOptions({ inheritAttrs: false })
 
-const toContent = useContentPath()
 const config = inject<Ref<B10cksConfig>>('config')
-
 const { t } = await useB10cksTranslations()
-const { categoryLabel, categoryAccent } = await useChangelogCategories()
+const { resolve } = await useCategories('changelog-categories')
 const { entries } = await useChangelogEntries()
-
-const formatDate = useIntlDateFormat({ dateStyle: 'long' })
+const { older, newer } = useEntryNeighbours(entries, props.content.id)
+const toContent = useContentPath()
 
 useB10cksSeo({
   block: computed(() => props.block),
@@ -39,147 +35,65 @@ useSchemaOrg([
   }),
 ])
 
-const backPath = computed(() => {
-  const parentSlug = props.content.full_slug.split('/').slice(0, -1).join('/')
-  return toContent(parentSlug)
-})
-const entryIndex = computed(() =>
-  (entries.value ?? []).findIndex((entry) => entry.id === props.content.id)
-)
-const olderEntry = computed(() =>
-  entryIndex.value >= 0 ? entries.value?.[entryIndex.value + 1] : undefined
-)
-const newerEntry = computed(() =>
-  entryIndex.value > 0 ? entries.value?.[entryIndex.value - 1] : undefined
-)
-
-function entryPath(entry: IBContent<B10cksChangelogEntry>) {
-  return toContent(entry.full_slug)
-}
+const back = computed(() => ({
+  to: toContent(props.content.full_slug.split('/').slice(0, -1).join('/')),
+  label: t('changelog.back', 'Back to changelog'),
+}))
 </script>
 
 <template>
-  <main v-editable="block">
-    <PageSection
-      as="header"
-      :seam="false"
-      pad="sm"
+  <main
+    id="main"
+    v-editable="block"
+    class="rails relative isolate flex-1"
+  >
+    <ArticleHeader
+      :block-id="block.id"
+      :back="back"
+      :date="block.date"
+      :title="block.title"
+      :teaser="block.teaser"
+      :image="block.image"
     >
-      <div class="flex max-w-[52rem] flex-col items-start gap-6">
-        <UiArrowLink :to="backPath">{{ t('changelog.back', 'Back to changelog') }}</UiArrowLink>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-mute">
-          <time :datetime="block.date">{{ formatDate(block.date) }}</time>
-          <UiBadge v-if="block.version">
-            <span v-editable-field="{ id: block.id, field: 'version' }">{{ block.version }}</span>
-          </UiBadge>
-          <ul
-            v-if="block.categories?.length"
-            class="flex flex-wrap gap-2"
+      <template #meta>
+        <UiBadge v-if="block.version">
+          <span v-editable-field="{ id: block.id, field: 'version' }">{{ block.version }}</span>
+        </UiBadge>
+        <ul
+          v-if="block.categories?.length"
+          class="flex flex-wrap gap-2"
+        >
+          <li
+            v-for="category in resolve(block.categories)"
+            :key="category.key"
           >
-            <li
-              v-for="key in block.categories"
-              :key="key"
-            >
-              <ChangelogCategoryTag
-                :label="categoryLabel(key)"
-                :accent="categoryAccent(key)"
-              />
-            </li>
-          </ul>
-        </div>
-        <h1
-          v-editable-field="{ id: block.id, field: 'title' }"
-          class="text-title text-balance text-ink"
-        >
-          {{ block.title }}
-        </h1>
-        <p
-          v-editable-field="{ id: block.id, field: 'teaser' }"
-          class="max-w-[58ch] text-lead text-ink-soft"
-        >
-          {{ block.teaser }}
-        </p>
-      </div>
-    </PageSection>
-
-    <PageSection
-      v-if="block.image"
-      as="div"
-      :seam="false"
-      pad="none"
-    >
-      <figure>
-        <NuxtImg
-          :src="block.image.full_path"
-          :alt="block.image.data?.alt || ''"
-          :width="block.image.metadata?.width"
-          :height="block.image.metadata?.height"
-          sizes="xs:100vw xl:1296px"
-          loading="eager"
-          fetchpriority="high"
-          class="w-full rounded-sm border border-line-strong object-cover"
-        />
-      </figure>
-    </PageSection>
+            <CategoryTag
+              :label="category.label"
+              :accent="category.accent"
+            />
+          </li>
+        </ul>
+      </template>
+    </ArticleHeader>
 
     <B10cksComponent
-      v-for="b in block.body"
-      :key="b.id"
-      :block="b"
-      :is-first="false"
+      v-for="section in block.body"
+      :key="section.id"
+      :block="section"
     />
 
     <PageSection
-      v-if="olderEntry || newerEntry"
+      v-if="older || newer"
       as="div"
       pad="sm"
     >
-      <nav class="grid gap-4 md:grid-cols-2">
-        <div
-          v-if="olderEntry"
-          v-spotlight
-          class="spotlight panel group/entry flex flex-col gap-2 p-6"
-        >
-          <p class="flex items-center gap-1.5 text-sm text-ink-mute">
-            <Icon
-              name="lucide:arrow-left"
-              aria-hidden="true"
-              class="size-3.5"
-            />
-            {{ t('changelog.previous', 'Previous update') }}
-          </p>
-          <p class="text-[1.125rem] leading-snug font-[540] tracking-[-0.015em] text-ink">
-            <NuxtLink
-              :to="entryPath(olderEntry)"
-              class="after:absolute after:inset-0 after:z-2 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-brand"
-            >
-              {{ olderEntry.content.title }}
-            </NuxtLink>
-          </p>
-        </div>
-        <div
-          v-if="newerEntry"
-          v-spotlight
-          class="spotlight panel group/entry flex flex-col gap-2 p-6 text-right md:col-start-2"
-        >
-          <p class="flex items-center justify-end gap-1.5 text-sm text-ink-mute">
-            {{ t('changelog.next', 'Next update') }}
-            <Icon
-              name="lucide:arrow-right"
-              aria-hidden="true"
-              class="size-3.5"
-            />
-          </p>
-          <p class="text-[1.125rem] leading-snug font-[540] tracking-[-0.015em] text-ink">
-            <NuxtLink
-              :to="entryPath(newerEntry)"
-              class="after:absolute after:inset-0 after:z-2 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-brand"
-            >
-              {{ newerEntry.content.title }}
-            </NuxtLink>
-          </p>
-        </div>
-      </nav>
+      <EntryPager
+        :older="older"
+        :newer="newer"
+        :label="t('changelog.entryNav', 'More updates')"
+        :older-label="t('changelog.previous', 'Previous update')"
+        :newer-label="t('changelog.next', 'Next update')"
+      />
     </PageSection>
   </main>
 </template>

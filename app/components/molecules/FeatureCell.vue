@@ -31,12 +31,11 @@ const link = computed(() => toLink(props.item.link))
       v-editable-field="{ id: item.id, field: 'title' }"
       class="text-[1.0625rem] leading-snug font-[540] tracking-[-0.01em] text-ink"
     >
-      <NuxtLink
+      <CardLink
         v-if="link"
         :to="link.to"
         :target="link.target"
-        class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-sm focus-visible:after:outline-2 focus-visible:after:outline-brand"
-        >{{ item.title }}</NuxtLink
+        >{{ item.title }}</CardLink
       >
       <template v-else>{{ item.title }}</template>
     </h3>
