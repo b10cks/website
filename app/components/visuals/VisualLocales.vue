@@ -1,9 +1,12 @@
 <script setup lang="ts">
 /**
  * Field-level translation: each field shows its value per language and what it inherits. The
- * button row only shows from 32rem, so the inherited image stays in view on narrow stages.
+ * sample values are per language by nature, so they stay as written; the picker marks the reader's
+ * locale. The button row only shows from 32rem, so the inherited image stays in view on narrow
+ * stages, where long values wrap onto a second line.
  */
 const { t } = await useB10cksTranslations()
+const { locale } = useI18n()
 
 interface LocaleRow {
   field: string
@@ -41,8 +44,15 @@ const rows = computed<LocaleRow[]>(() => [
   <div class="flex h-full flex-col gap-3 p-4">
     <div class="flex items-center gap-2">
       <span class="flex rounded-xs border border-line-strong p-0.5">
-        <span class="rounded-[3px] bg-raised-3 px-2 py-0.5 text-ink">EN</span>
-        <span class="px-2 py-0.5 text-ink-soft">DE</span>
+        <span
+          v-for="lang in ['en', 'de']"
+          :key="lang"
+          :class="[
+            'rounded-[3px] px-2 py-0.5 uppercase',
+            lang === locale ? 'bg-raised-3 text-ink' : 'text-ink-soft',
+          ]"
+          >{{ lang }}</span
+        >
       </span>
       <span class="ml-auto flex min-w-0 items-center gap-1.5 text-ink-soft">
         <span class="relative grid size-3.5 place-items-center">
@@ -72,7 +82,7 @@ const rows = computed<LocaleRow[]>(() => [
             />
           </svg>
         </span>
-        <span class="truncate">{{
+        <span class="line-clamp-2 leading-tight">{{
           t('visual.locales.complete', '2 of 2 languages complete')
         }}</span>
       </span>
@@ -84,7 +94,7 @@ const rows = computed<LocaleRow[]>(() => [
         :class="['panel !rounded-md p-2.5', row.optional && 'hidden @lg:block']"
       >
         <span class="mb-1.5 block text-[11px] text-ink-mute">{{ row.field }}</span>
-        <div class="grid gap-1">
+        <div class="grid grid-cols-1 gap-1">
           <span
             v-for="value in row.values"
             :key="value.lang"
@@ -93,10 +103,10 @@ const rows = computed<LocaleRow[]>(() => [
             <span class="w-6 shrink-0 text-[11px] font-[560] text-ink-mute">{{ value.lang }}</span>
             <span
               :class="[
-                'min-w-0 flex-1 truncate rounded-xs px-1.5 py-1',
+                'min-w-0 flex-1 rounded-xs px-1.5 py-1 leading-tight',
                 value.inherited
-                  ? 'flex items-center gap-1 border border-dashed border-line-strong text-ink-mute'
-                  : 'bg-raised-2 text-ink',
+                  ? 'flex items-center gap-1 truncate border border-dashed border-line-strong text-ink-mute'
+                  : 'line-clamp-2 bg-raised-2 text-ink',
               ]"
             >
               <Icon

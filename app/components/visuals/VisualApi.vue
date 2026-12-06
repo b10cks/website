@@ -4,6 +4,7 @@
  * lines fade out at the right edge like in an editor instead of wrapping.
  */
 const { t } = await useB10cksTranslations()
+const { locale } = useI18n()
 </script>
 
 <template>
@@ -14,7 +15,9 @@ const { t } = await useB10cksTranslations()
         >GET</span
       >
       <span class="truncate text-ink"
-        >/v1/contents/home<span class="text-ink-mute">?language_iso=de</span></span
+        >/api/v1/contents/home<span class="text-ink-mute"
+          >?language_iso={{ locale }}&amp;vid=published</span
+        ></span
       >
       <span class="ml-auto flex shrink-0 items-center gap-1.5 font-sans text-[11px] text-ink-soft">
         <span class="size-1.5 animate-pulse-soft rounded-full bg-hue-green" />200 · 38 ms
@@ -22,9 +25,9 @@ const { t } = await useB10cksTranslations()
     </div>
     <pre
       class="mask-fade-r flex-1 overflow-hidden px-4 py-3 text-ink-soft"
-    ><code><span class="text-ink-mute">{</span>
+    ><code><span class="text-ink-mute">{ "data": {</span>
   <span class="text-brand-bright">"full_slug"</span>: <span class="text-hue-green">"home"</span>,
-  <span class="text-brand-bright">"language_iso"</span>: <span class="text-hue-green">"de"</span>,
+  <span class="text-brand-bright">"language_iso"</span>: <span class="text-hue-green">"{{ locale }}"</span>,
   <span class="text-brand-bright">"content"</span>: <span class="text-ink-mute">{</span>
     <span class="text-brand-bright">"body"</span>: <span class="text-ink-mute">[{</span>
       <span class="text-brand-bright">"block"</span>: <span class="text-hue-green">"hero"</span>,
@@ -32,7 +35,7 @@ const { t } = await useB10cksTranslations()
       <span class="text-brand-bright">"actions"</span>: <span class="text-ink-mute">[ … ]</span>
     <span class="text-ink-mute">}]</span>
   <span class="text-ink-mute">}</span>
-<span class="text-ink-mute">}</span></code></pre>
+<span class="text-ink-mute">} }</span></code></pre>
     <div class="flex gap-4 border-t border-line px-4 py-2 font-sans text-[11px] text-ink-mute">
       <span>{{ t('visual.api.cached', 'Edge cache: HIT') }}</span>
       <span class="truncate @max-md:hidden">{{

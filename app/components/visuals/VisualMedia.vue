@@ -5,10 +5,29 @@
  */
 const { t } = await useB10cksTranslations()
 
+/** Transformations as the image CDN takes them: a path segment plus format and quality params. */
 const crops = [
-  { ratio: '16:9', size: 'w=1600', weight: '84 KB', class: 'aspect-video' },
-  { ratio: '1:1', size: 'w=600', weight: '31 KB', class: 'aspect-square' },
-  { ratio: '4:5', size: 'w=480', weight: '22 KB', class: 'aspect-[4/5]' },
+  {
+    ratio: '16:9',
+    path: 'w_1600,h_900,c_fill',
+    query: '?format=webp',
+    weight: '84 KB',
+    class: 'aspect-video',
+  },
+  {
+    ratio: '1:1',
+    path: 'w_600,h_600,c_fill',
+    query: '?format=webp',
+    weight: '31 KB',
+    class: 'aspect-square',
+  },
+  {
+    ratio: '4:5',
+    path: 'w_480,h_600,c_fill',
+    query: '?quality=75',
+    weight: '22 KB',
+    class: 'aspect-[4/5]',
+  },
 ]
 </script>
 
@@ -44,16 +63,21 @@ const crops = [
             crop.class,
           ]"
         />
-        <span class="flex min-w-0 flex-col">
-          <span class="text-ink">{{ crop.ratio }}</span>
+        <span class="flex min-w-0 flex-1 flex-col">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-ink">{{ crop.ratio }}</span>
+            <span class="shrink-0 font-mono text-[11px] text-hue-green @max-md:hidden">{{
+              crop.weight
+            }}</span>
+          </span>
           <span class="truncate font-mono text-[11px] text-ink-mute @max-md:hidden"
-            >?{{ crop.size }}&amp;fm=avif</span
+            >/{{ crop.path }}</span
           >
+          <span class="truncate font-mono text-[11px] text-ink-mute @max-md:hidden">{{
+            crop.query
+          }}</span>
           <span class="font-mono text-[11px] text-hue-green @md:hidden">{{ crop.weight }}</span>
         </span>
-        <span class="ml-auto font-mono text-[11px] text-hue-green @max-md:hidden">{{
-          crop.weight
-        }}</span>
       </div>
     </div>
   </div>

@@ -1,9 +1,28 @@
 <script setup lang="ts">
 /**
  * Version history: a timeline of saves next to a field-level diff of the selected version. Below
- * 28rem the timeline turns into a row of the three latest versions above the diff.
+ * 28rem the timeline turns into a row of the draft and the published version above the diff.
  */
 const { t } = await useB10cksTranslations()
+const { localeProperties } = useI18n()
+const language = computed(() => localeProperties.value.language || 'en-US')
+
+/** A fixed Monday morning, so the scheduled slot reads the same on server and client. */
+const SCHEDULED = new Date(2027, 0, 4, 9, 0)
+
+const scheduled = computed(() =>
+  new Intl.DateTimeFormat(language.value, {
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(SCHEDULED)
+)
+const twoDaysAgo = computed(() =>
+  new Intl.RelativeTimeFormat(language.value, { numeric: 'auto', style: 'narrow' }).format(
+    -2,
+    'day'
+  )
+)
 
 const versions = computed(() => [
   {
@@ -11,14 +30,16 @@ const versions = computed(() => [
     meta: t('visual.versions.now', 'just now'),
     state: 'draft',
   },
-  { label: t('visual.versions.scheduled', 'Scheduled'), meta: 'Mon 09:00', state: 'scheduled' },
+  { label: t('visual.versions.scheduled', 'Scheduled'), meta: scheduled.value, state: 'scheduled' },
   { label: 'v14', meta: t('visual.versions.published', 'Published'), state: 'live' },
-  { label: 'v13', meta: '2d', state: 'old' },
+  { label: 'v13', meta: twoDaysAgo.value, state: 'old' },
 ])
 </script>
 
 <template>
-  <div class="grid h-full grid-rows-[auto_1fr] @md:grid-cols-[36%_1fr] @md:grid-rows-1">
+  <div
+    class="grid h-full grid-cols-1 grid-rows-[auto_1fr] @md:grid-cols-[36%_minmax(0,1fr)] @md:grid-rows-1"
+  >
     <ol
       class="relative flex gap-4 border-line p-4 @max-md:border-b @md:flex-col @md:gap-3.5 @md:border-r"
     >
@@ -29,7 +50,7 @@ const versions = computed(() => [
       <li
         v-for="(version, i) in versions"
         :key="version.label"
-        :class="['relative flex min-w-0 items-center gap-2.5', i === 3 && '@max-md:hidden']"
+        :class="['relative flex min-w-0 items-center gap-2.5', i % 2 && '@max-md:hidden']"
       >
         <span
           :class="[
@@ -56,14 +77,16 @@ const versions = computed(() => [
       }}</span>
       <span
         class="rounded-xs bg-hue-rose/10 px-2 py-1 text-hue-rose line-through decoration-hue-rose/50"
-        >title: Content for everyone.</span
+        >title: {{ t('visual.versions.old_title', 'Content for everyone.') }}</span
       >
       <span class="rounded-xs bg-hue-green/10 px-2 py-1 text-hue-green"
-        >title: Content for every team.</span
+        >title: {{ t('visual.versions.new_title', 'Content for every team.') }}</span
       >
-      <span class="px-2 py-1 text-ink-mute">lead: unchanged</span>
+      <span class="px-2 py-1 text-ink-mute"
+        >lead: {{ t('visual.versions.unchanged', 'unchanged') }}</span
+      >
       <span class="rounded-xs bg-hue-green/10 px-2 py-1 text-hue-green"
-        >+ actions[1]: Book a demo</span
+        >+ actions[1]: {{ t('visual.versions.new_action', 'Book a demo') }}</span
       >
       <span class="mt-auto flex gap-1.5 font-sans text-[12px] @lg:text-[13px]">
         <span
