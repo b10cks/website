@@ -9,10 +9,16 @@
  * nuxt.config), so they are requested once the entry runs. Browsers without paint timing load
  * the app after the first animation frame. Chrome reports no paint timing for pages loaded in a
  * background tab, so a 3 s timeout loads the app in any case.
+ *
+ * A dynamically added module script runs as soon as it arrives, not after parsing. It can
+ * otherwise start before the payload and config scripts at the end of the body exist, so the
+ * loader also waits for DOMContentLoaded.
  */
 const loader = (src: string) =>
-  `(()=>{let d;const l=()=>{if(d)return;d=1;const s=document.createElement('script');` +
+  `(()=>{let d;const a=()=>{const s=document.createElement('script');` +
   `s.type='module';s.crossOrigin='';s.src=${JSON.stringify(src)};document.head.append(s)};` +
+  `const l=()=>{if(d)return;d=1;document.readyState==='loading'?` +
+  `document.addEventListener('DOMContentLoaded',a,{once:true}):a()};` +
   `setTimeout(l,3e3);if(PerformanceObserver.supportedEntryTypes?.includes('paint'))new PerformanceObserver((e,o)=>{` +
   `if(e.getEntriesByName('first-contentful-paint').length){o.disconnect();l()}` +
   `}).observe({type:'paint',buffered:true});else requestAnimationFrame(()=>setTimeout(l))})()`
