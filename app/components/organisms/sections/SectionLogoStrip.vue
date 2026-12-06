@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { B10cksLogoItem, B10cksLogoStrip } from '~/b10cks/types'
 
-/** Logos in a hairline grid, or in a slow marquee that pauses on hover. */
+/**
+ * Logos in a hairline grid, or in a slow marquee that pauses on hover. Icon logos share a 144 by
+ * 64 box: wide wordmarks fill its width, square marks its height, so both read at a similar weight.
+ */
 const props = defineProps<{ block: B10cksLogoStrip }>()
 
 const toLink = useB10cksLink()
@@ -98,7 +101,7 @@ function logoWidth(logo: B10cksLogoItem) {
           <template v-else-if="logo.icon">
             <Icon
               :name="iconName(logo.icon)"
-              class="h-12! w-36! max-w-full opacity-80 transition-opacity duration-500 group-hover/logo:opacity-100"
+              class="h-16! w-36! max-w-full"
               aria-hidden="true"
             />
             <span class="sr-only">{{ logo.name }}</span>
