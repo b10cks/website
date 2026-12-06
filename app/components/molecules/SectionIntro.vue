@@ -2,6 +2,9 @@
 /**
  * Eyebrow, title and lead shared by every section. Its parts reveal on scroll unless `reveal` is
  * off, as in the hero, where the heading has to paint right away.
+ *
+ * The eyebrow only shows above a page heading (`h1`), where it says where the reader is, or in
+ * place of a missing title. Above section headings it only repeated the heading.
  */
 const props = withDefaults(
   defineProps<{
@@ -18,6 +21,7 @@ const props = withDefaults(
 )
 
 const item = computed(() => props.reveal && 'reveal-item')
+const showEyebrow = computed(() => Boolean(props.eyebrow) && (props.as === 'h1' || !props.title))
 </script>
 
 <template>
@@ -29,7 +33,7 @@ const item = computed(() => props.reveal && 'reveal-item')
     ]"
   >
     <p
-      v-if="eyebrow"
+      v-if="showEyebrow"
       v-editable-field="{ id: blockId, field: 'eyebrow' }"
       :class="['kicker', item]"
     >
