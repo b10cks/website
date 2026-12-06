@@ -4,7 +4,8 @@ import type { B10cksFragmentTerminal } from '~/b10cks/types'
 /**
  * A command and its output. The command types out once the fragment scrolls into view, driven
  * by `v-reveal` and CSS alone, so it needs no hydration. Without JavaScript, with reduced motion
- * or for screen readers the full text is there from the start.
+ * or for screen readers the full text is there from the start. Lines never wrap: a long command
+ * scrolls sideways behind the scroll cue, like in a real terminal.
  */
 const props = defineProps<{ block: B10cksFragmentTerminal }>()
 
@@ -33,7 +34,8 @@ function tone(line: string) {
       chrome="window"
     >
       <pre
-        class="overflow-hidden px-4 py-3.5 font-mono text-xs leading-[1.75] whitespace-pre-wrap"
+        class="scroll-cue [scrollbar-width:none] overflow-x-auto overflow-y-hidden px-4 py-3.5 font-mono text-xs leading-[1.75] whitespace-pre"
+        tabindex="0"
       ><code><span class="text-ink-faint select-none">{{ block.prompt || '$' }} </span><span class="sr-only">{{ block.command }}</span><span class="text-ink" aria-hidden="true"><span v-for="(char, i) in chars" :key="i" class="char" :style="{ '--d': `${START + i * STEP}ms` }"><span class="glyph">{{ char }}</span></span></span><span class="caret" aria-hidden="true" />
 <template v-for="(line, i) in output" :key="i"><span :class="['line', tone(line)]" :style="{ '--l': i }">{{ line }}</span>
 </template></code></pre>
