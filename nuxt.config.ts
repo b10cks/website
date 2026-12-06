@@ -215,10 +215,14 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // Lazy chunks (deferred hydration, below-the-fold sections) load when they are needed. Prefetch
-    // hints for all of them at page load compete with the critical path on slow connections.
+    // No preload or prefetch hints for scripts. The app starts after the first paint
+    // (plugins/defer-entry.server.ts), so hints would only pull scripts into the critical path.
+    // Lazy chunks load when they are needed.
     'build:manifest': (manifest) => {
-      for (const chunk of Object.values(manifest)) chunk.prefetch = false
+      for (const chunk of Object.values(manifest)) {
+        chunk.prefetch = false
+        if (chunk.resourceType === 'script') chunk.preload = false
+      }
     },
   },
 })
