@@ -1,8 +1,17 @@
 <script setup lang="ts">
-/** Field-level translation: each field shows its value per language and what it inherits. */
+/**
+ * Field-level translation: each field shows its value per language and what it inherits. The
+ * button row only shows from 32rem, so the inherited image stays in view on narrow stages.
+ */
 const { t } = await useB10cksTranslations()
 
-const rows = computed(() => [
+interface LocaleRow {
+  field: string
+  optional?: boolean
+  values: Array<{ lang: string; text: string; inherited?: boolean }>
+}
+
+const rows = computed<LocaleRow[]>(() => [
   {
     field: t('visual.editor.field_title', 'Title'),
     values: [
@@ -12,6 +21,7 @@ const rows = computed(() => [
   },
   {
     field: t('visual.locales.field_button', 'Button'),
+    optional: true,
     values: [
       { lang: 'EN', text: 'Start free' },
       { lang: 'DE', text: 'Kostenlos starten' },
@@ -28,13 +38,13 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <div class="flex h-full flex-col gap-3 p-4 text-[11px]">
+  <div class="flex h-full flex-col gap-3 p-4">
     <div class="flex items-center gap-2">
       <span class="flex rounded-xs border border-line-strong p-0.5">
         <span class="rounded-[3px] bg-raised-3 px-2 py-0.5 text-ink">EN</span>
-        <span class="px-2 py-0.5 text-ink-mute">DE</span>
+        <span class="px-2 py-0.5 text-ink-soft">DE</span>
       </span>
-      <span class="ml-auto flex items-center gap-1.5 text-ink-mute">
+      <span class="ml-auto flex min-w-0 items-center gap-1.5 text-ink-soft">
         <span class="relative grid size-3.5 place-items-center">
           <svg
             viewBox="0 0 16 16"
@@ -62,35 +72,37 @@ const rows = computed(() => [
             />
           </svg>
         </span>
-        {{ t('visual.locales.complete', '2 of 2 languages complete') }}
+        <span class="truncate">{{
+          t('visual.locales.complete', '2 of 2 languages complete')
+        }}</span>
       </span>
     </div>
     <div class="flex flex-1 flex-col gap-2">
       <div
         v-for="row in rows"
         :key="row.field"
-        class="panel !rounded-md p-2.5"
+        :class="['panel !rounded-md p-2.5', row.optional && 'hidden @lg:block']"
       >
-        <span class="mb-1.5 block text-ink-mute">{{ row.field }}</span>
+        <span class="mb-1.5 block text-[11px] text-ink-mute">{{ row.field }}</span>
         <div class="grid gap-1">
           <span
             v-for="value in row.values"
             :key="value.lang"
             class="flex items-center gap-2"
           >
-            <span class="w-5 shrink-0 text-[9px] font-[560] text-ink-faint">{{ value.lang }}</span>
+            <span class="w-6 shrink-0 text-[11px] font-[560] text-ink-mute">{{ value.lang }}</span>
             <span
               :class="[
                 'min-w-0 flex-1 truncate rounded-xs px-1.5 py-1',
                 value.inherited
-                  ? 'flex items-center gap-1 border border-dashed border-line-strong text-ink-faint'
-                  : 'bg-raised-2 text-ink-soft',
+                  ? 'flex items-center gap-1 border border-dashed border-line-strong text-ink-mute'
+                  : 'bg-raised-2 text-ink',
               ]"
             >
               <Icon
                 v-if="value.inherited"
                 name="lucide:corner-down-right"
-                class="size-2.5"
+                class="size-3 shrink-0"
               />{{ value.text }}</span
             >
           </span>

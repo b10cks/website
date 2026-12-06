@@ -1,9 +1,16 @@
 <script setup lang="ts">
-/** Version history: a timeline of saves next to a field-level diff of the selected version. */
+/**
+ * Version history: a timeline of saves next to a field-level diff of the selected version. Below
+ * 28rem the timeline turns into a row of the three latest versions above the diff.
+ */
 const { t } = await useB10cksTranslations()
 
 const versions = computed(() => [
-  { label: t('visual.versions.draft', 'Draft'), meta: t('visual.versions.now', 'just now'), state: 'draft' },
+  {
+    label: t('visual.versions.draft', 'Draft'),
+    meta: t('visual.versions.now', 'just now'),
+    state: 'draft',
+  },
   { label: t('visual.versions.scheduled', 'Scheduled'), meta: 'Mon 09:00', state: 'scheduled' },
   { label: 'v14', meta: t('visual.versions.published', 'Published'), state: 'live' },
   { label: 'v13', meta: '2d', state: 'old' },
@@ -11,16 +18,18 @@ const versions = computed(() => [
 </script>
 
 <template>
-  <div class="grid h-full grid-cols-[38%_1fr] text-[11px]">
-    <ol class="relative flex flex-col gap-3 border-r border-line p-4">
+  <div class="grid h-full grid-rows-[auto_1fr] @md:grid-cols-[36%_1fr] @md:grid-rows-1">
+    <ol
+      class="relative flex gap-4 border-line p-4 @max-md:border-b @md:flex-col @md:gap-3.5 @md:border-r"
+    >
       <span
-        class="absolute top-6 bottom-6 left-[21px] w-px bg-line-strong"
+        class="absolute top-6 bottom-6 left-[21px] hidden w-px bg-line-strong @md:block"
         aria-hidden="true"
       />
       <li
         v-for="(version, i) in versions"
         :key="version.label"
-        :class="['relative flex items-center gap-2.5', i === 0 && 'text-ink']"
+        :class="['relative flex min-w-0 items-center gap-2.5', i === 3 && '@max-md:hidden']"
       >
         <span
           :class="[
@@ -33,25 +42,38 @@ const versions = computed(() => [
             }[version.state],
           ]"
         />
-        <span class="flex flex-col">
-          <span :class="i === 0 ? 'font-[540] text-ink' : 'text-ink-soft'">{{ version.label }}</span>
-          <span class="text-[9px] text-ink-faint">{{ version.meta }}</span>
+        <span class="flex min-w-0 flex-col">
+          <span :class="['truncate', i === 0 ? 'font-[540] text-ink' : 'text-ink-soft']">{{
+            version.label
+          }}</span>
+          <span class="truncate text-[11px] text-ink-mute">{{ version.meta }}</span>
         </span>
       </li>
     </ol>
-    <div class="flex flex-col gap-2 p-4 font-mono text-[10px]">
-      <span class="mb-1 font-sans text-[11px] text-ink-mute">{{ t('visual.versions.changes', 'Changes to v14') }}</span>
-      <span class="rounded-xs bg-hue-rose/10 px-2 py-1 text-hue-rose line-through decoration-hue-rose/50">title: Content for everyone.</span>
-      <span class="rounded-xs bg-hue-green/10 px-2 py-1 text-hue-green">title: Content for every team.</span>
-      <span class="px-2 py-1 text-ink-faint">lead: unchanged</span>
-      <span class="rounded-xs bg-hue-green/10 px-2 py-1 text-hue-green">+ actions[1]: Book a demo</span>
-      <span class="mt-auto flex gap-1.5 font-sans">
-        <span class="flex h-6 flex-1 items-center justify-center rounded-xs border border-line-strong text-ink-soft">{{
-          t('visual.versions.restore', 'Restore')
-        }}</span>
-        <span class="flex h-6 flex-1 items-center justify-center rounded-xs bg-ink font-[560] text-canvas">{{
-          t('visual.editor.publish', 'Publish')
-        }}</span>
+    <div class="flex min-w-0 flex-col gap-2 p-4 font-mono text-[11px] @lg:text-[12px]">
+      <span class="mb-1 font-sans text-[12px] text-ink-soft @lg:text-[13px]">{{
+        t('visual.versions.changes', 'Changes to v14')
+      }}</span>
+      <span
+        class="rounded-xs bg-hue-rose/10 px-2 py-1 text-hue-rose line-through decoration-hue-rose/50"
+        >title: Content for everyone.</span
+      >
+      <span class="rounded-xs bg-hue-green/10 px-2 py-1 text-hue-green"
+        >title: Content for every team.</span
+      >
+      <span class="px-2 py-1 text-ink-mute">lead: unchanged</span>
+      <span class="rounded-xs bg-hue-green/10 px-2 py-1 text-hue-green"
+        >+ actions[1]: Book a demo</span
+      >
+      <span class="mt-auto flex gap-1.5 font-sans text-[12px] @lg:text-[13px]">
+        <span
+          class="flex h-7 flex-1 items-center justify-center rounded-xs border border-line-strong text-ink-soft"
+          >{{ t('visual.versions.restore', 'Restore') }}</span
+        >
+        <span
+          class="flex h-7 flex-1 items-center justify-center rounded-xs bg-ink font-[560] text-canvas"
+          >{{ t('visual.editor.publish', 'Publish') }}</span
+        >
       </span>
     </div>
   </div>

@@ -1,30 +1,51 @@
 <script setup lang="ts">
-/** An automation: a trigger fans out into actions, each with its last run status. */
+/**
+ * An automation: a trigger fans out into actions, each with its last run status. Below 28rem the
+ * actions hang under the trigger instead of beside it.
+ */
 const { t } = await useB10cksTranslations()
 
 const actions = computed(() => [
-  { icon: 'lucide:refresh-cw', label: t('visual.automations.purge', 'Purge CDN cache'), time: '120 ms' },
-  { icon: 'lucide:webhook', label: t('visual.automations.webhook', 'Rebuild storefront'), time: '340 ms' },
+  {
+    icon: 'lucide:refresh-cw',
+    label: t('visual.automations.purge', 'Purge CDN cache'),
+    time: '120 ms',
+  },
+  {
+    icon: 'lucide:webhook',
+    label: t('visual.automations.webhook', 'Rebuild storefront'),
+    time: '340 ms',
+  },
   { icon: 'lucide:bell', label: t('visual.automations.notify', 'Notify #content'), time: '90 ms' },
 ])
 </script>
 
 <template>
-  <div class="flex h-full items-center gap-[8%] p-5 text-[11px]">
-    <div class="panel flex w-[36%] shrink-0 flex-col gap-1.5 !rounded-md p-3 shadow-[0_0_0_1px_oklch(0.82_0.14_78/35%)]">
-      <span class="text-[9px] text-hue-amber">{{ t('visual.automations.trigger', 'Trigger') }}</span>
-      <span class="flex items-center gap-1.5 font-[540] text-ink">
+  <div
+    class="flex h-full flex-col justify-center gap-3 p-4 @md:flex-row @md:items-center @md:gap-[8%] @md:p-5"
+  >
+    <div
+      class="panel flex shrink-0 flex-col gap-1.5 !rounded-md p-3 shadow-[0_0_0_1px_oklch(0.82_0.14_78/35%)] @md:w-[38%]"
+    >
+      <span class="text-[11px] text-hue-amber">{{
+        t('visual.automations.trigger', 'Trigger')
+      }}</span>
+      <span class="flex min-w-0 items-center gap-1.5 font-[540] text-ink">
         <Icon
           name="lucide:zap"
-          class="size-3 text-hue-amber"
+          class="size-3.5 shrink-0 text-hue-amber"
         />
-        <span class="font-mono text-[10px]">content.published</span>
+        <span class="truncate font-mono text-[0.92em]">content.published</span>
       </span>
-      <span class="text-ink-faint">{{ t('visual.automations.scope', 'Folder: /stories') }}</span>
+      <span class="truncate text-ink-mute">{{
+        t('visual.automations.scope', 'Folder: /stories')
+      }}</span>
     </div>
-    <div class="relative flex flex-1 flex-col gap-2.5">
+    <div
+      class="relative flex min-w-0 flex-col gap-2.5 @max-md:ml-3 @max-md:border-l @max-md:border-hue-amber/40 @max-md:pl-3 @md:flex-1"
+    >
       <svg
-        class="absolute top-0 -left-[22%] h-full w-[22%]"
+        class="absolute top-0 -left-[22%] hidden h-full w-[22%] @md:block"
         viewBox="0 0 40 100"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -44,16 +65,16 @@ const actions = computed(() => [
       >
         <Icon
           :name="action.icon"
-          class="size-3 text-ink-mute"
+          class="size-3.5 shrink-0 text-ink-soft"
         />
-        <span class="truncate text-ink-soft">{{ action.label }}</span>
+        <span class="truncate text-ink">{{ action.label }}</span>
         <span
-          class="status ml-auto flex shrink-0 items-center gap-1 text-[9px] text-ink-faint"
+          class="status ml-auto flex shrink-0 items-center gap-1 text-[11px] text-ink-mute"
           :style="{ animationDelay: `${0.6 + i * 0.25}s` }"
         >
           <Icon
             name="lucide:circle-check"
-            class="size-3 text-hue-green"
+            class="size-3.5 text-hue-green"
           />{{ action.time }}
         </span>
       </div>

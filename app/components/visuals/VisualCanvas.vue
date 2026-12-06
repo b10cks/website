@@ -3,16 +3,16 @@
 const { t } = await useB10cksTranslations()
 
 const nodes = computed(() => [
-  { x: 40, y: 42, label: t('visual.canvas.home', 'Home'), tone: 'bg-brand', main: true },
+  { x: 37, y: 42, label: t('visual.canvas.home', 'Home'), tone: 'bg-brand', main: true },
   { x: 8, y: 14, label: t('visual.canvas.product', 'Product'), tone: 'bg-hue-green' },
-  { x: 70, y: 14, label: t('visual.canvas.stories', 'Stories'), tone: 'bg-hue-amber' },
+  { x: 66, y: 14, label: t('visual.canvas.stories', 'Stories'), tone: 'bg-hue-amber' },
   { x: 12, y: 72, label: t('visual.canvas.pricing', 'Pricing'), tone: 'bg-hue-violet' },
-  { x: 68, y: 72, label: t('visual.canvas.contact', 'Contact'), tone: 'bg-hue-rose' },
+  { x: 66, y: 72, label: t('visual.canvas.contact', 'Contact'), tone: 'bg-hue-rose' },
 ])
 </script>
 
 <template>
-  <div class="dot-field-full relative h-full overflow-hidden text-[11px]">
+  <div class="dot-field-full relative h-full overflow-hidden">
     <svg
       class="absolute inset-0 size-full"
       viewBox="0 0 100 100"
@@ -31,21 +31,26 @@ const nodes = computed(() => [
       v-for="node in nodes"
       :key="node.label"
       :class="[
-        'panel absolute flex w-[24%] flex-col gap-1.5 !rounded-md p-2.5',
-        node.main && 'w-[22%] shadow-[0_0_0_1px_oklch(0.7_0.155_247/45%),0_20px_40px_-20px_oklch(0.7_0.155_247/40%)]',
+        'panel absolute flex w-[26%] flex-col gap-1.5 !rounded-md p-2.5 @md:w-[24%]',
+        node.main &&
+          'shadow-[0_0_0_1px_oklch(0.7_0.155_247/45%),0_20px_40px_-20px_oklch(0.7_0.155_247/40%)]',
       ]"
       :style="{ left: `${node.x}%`, top: `${node.y}%` }"
     >
-      <span class="flex items-center gap-1.5 font-[540] text-ink">
-        <span :class="['size-1.5 rounded-full', node.tone]" />{{ node.label }}
+      <span class="flex min-w-0 items-center gap-1.5 font-[540] text-ink">
+        <span :class="['size-2 shrink-0 rounded-full', node.tone]" /><span class="truncate">{{
+          node.label
+        }}</span>
       </span>
       <span class="h-1 w-full rounded-full bg-raised-3" />
       <span class="h-1 w-2/3 rounded-full bg-raised-3" />
     </div>
-    <div class="absolute right-3 bottom-3 flex items-center gap-1 rounded-xs border border-line-strong bg-raised px-1.5 py-1 text-[9px] text-ink-mute">
+    <div
+      class="absolute right-3 bottom-3 flex items-center gap-1 rounded-xs border border-line-strong bg-raised px-1.5 py-1 text-[11px] text-ink-soft"
+    >
       <Icon
         name="lucide:mouse-pointer-2"
-        class="size-2.5"
+        class="size-3"
       />
       {{ t('visual.canvas.zoom', '84%') }}
     </div>

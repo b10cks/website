@@ -1,44 +1,59 @@
 <script setup lang="ts">
-/** Image delivery: one upload, a focal point, and the crops the CDN derives from it on request. */
+/**
+ * Image delivery: one upload, a focal point, and the crops the CDN derives from it on request.
+ * Below 28rem the crops line up in a row under the original.
+ */
 const { t } = await useB10cksTranslations()
 
 const crops = [
-  { ratio: '16:9', size: 'w=1600', class: 'aspect-video' },
-  { ratio: '1:1', size: 'w=600', class: 'aspect-square' },
-  { ratio: '4:5', size: 'w=480', class: 'aspect-[4/5]' },
+  { ratio: '16:9', size: 'w=1600', weight: '84 KB', class: 'aspect-video' },
+  { ratio: '1:1', size: 'w=600', weight: '31 KB', class: 'aspect-square' },
+  { ratio: '4:5', size: 'w=480', weight: '22 KB', class: 'aspect-[4/5]' },
 ]
 </script>
 
 <template>
-  <div class="grid h-full grid-cols-[1.15fr_1fr] gap-4 p-4 text-[10px]">
-    <div class="flex flex-col gap-2">
+  <div
+    class="grid h-full grid-rows-[1fr_auto] gap-4 p-4 @md:grid-cols-[1.15fr_1fr] @md:grid-rows-1"
+  >
+    <div class="flex min-h-0 flex-col gap-2">
       <div class="photo relative flex-1 overflow-hidden rounded-sm border border-line-strong">
-        <span class="absolute top-[38%] left-[58%] grid size-6 -translate-1/2 place-items-center rounded-full border border-white/80 shadow-[0_0_0_4px_oklch(1_0_0/12%)]">
+        <span
+          class="absolute top-[38%] left-[58%] grid size-6 -translate-1/2 place-items-center rounded-full border border-white/80 shadow-[0_0_0_4px_oklch(1_0_0/12%)]"
+        >
           <span class="size-1 rounded-full bg-white" />
         </span>
-        <span class="crop absolute inset-[14%_10%_22%_26%] rounded-[2px] border border-brand-bright" />
+        <span
+          class="crop absolute inset-[14%_10%_22%_26%] rounded-[2px] border border-brand-bright"
+        />
       </div>
-      <span class="flex items-center justify-between text-ink-mute">
-        <span>{{ t('visual.media.original', 'Original · 4032 × 3024') }}</span>
-        <span class="font-mono text-ink-faint">2.1 MB</span>
+      <span class="flex items-center justify-between gap-2 text-[11px] text-ink-soft">
+        <span class="truncate">{{ t('visual.media.original', 'Original · 4032 × 3024') }}</span>
+        <span class="shrink-0 font-mono text-ink-mute">2.1 MB</span>
       </span>
     </div>
-    <div class="flex flex-col justify-center gap-2.5">
+    <div class="grid grid-cols-3 gap-3 @md:flex @md:flex-col @md:justify-center @md:gap-3">
       <div
-        v-for="(crop, i) in crops"
+        v-for="crop in crops"
         :key="crop.ratio"
-        class="flex items-center gap-2.5"
+        class="flex items-end gap-2 @md:items-center @md:gap-2.5"
       >
-        <span :class="['photo w-10 shrink-0 rounded-[3px] border border-line-strong', crop.class]" />
-        <span class="flex min-w-0 flex-col">
-          <span class="text-ink-soft">{{ crop.ratio }}</span>
-          <span class="truncate font-mono text-[9px] text-ink-faint">?{{ crop.size }}&amp;fm=avif</span>
-        </span>
         <span
-          class="ml-auto font-mono text-[9px] text-hue-green"
-          :style="{ opacity: 1 - i * 0.15 }"
-          >{{ ['84 KB', '31 KB', '22 KB'][i] }}</span
-        >
+          :class="[
+            'photo w-8 shrink-0 rounded-[3px] border border-line-strong @md:w-10',
+            crop.class,
+          ]"
+        />
+        <span class="flex min-w-0 flex-col">
+          <span class="text-ink">{{ crop.ratio }}</span>
+          <span class="truncate font-mono text-[11px] text-ink-mute @max-md:hidden"
+            >?{{ crop.size }}&amp;fm=avif</span
+          >
+          <span class="font-mono text-[11px] text-hue-green @md:hidden">{{ crop.weight }}</span>
+        </span>
+        <span class="ml-auto font-mono text-[11px] text-hue-green @max-md:hidden">{{
+          crop.weight
+        }}</span>
       </div>
     </div>
   </div>

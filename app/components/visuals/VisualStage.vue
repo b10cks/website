@@ -19,6 +19,11 @@ export type VisualKey =
  * Everything here is decorative; the surrounding section carries the meaning. Each view is its
  * own chunk and never hydrates, since it has no behaviour beyond CSS. `priority` marks an image
  * above the fold as the LCP candidate.
+ *
+ * The stage is a size container with a fixed aspect per width band, so the views lay out for
+ * the space they get (square and simplified below 28rem, 4:3 below 32rem, 16:11 above) without
+ * scaling and without layout shift. `framed` off is the card variant: no panel, and the iso
+ * blocks fit the same box as every other view.
  */
 withDefaults(
   defineProps<{ visual?: VisualKey; image?: B10cksAsset; framed?: boolean; priority?: boolean }>(),
@@ -45,7 +50,7 @@ withDefaults(
     />
   </div>
   <div
-    v-else-if="visual === 'blocks'"
+    v-else-if="visual === 'blocks' && framed"
     class="relative"
     aria-hidden="true"
   >
@@ -57,12 +62,23 @@ withDefaults(
   </div>
   <div
     v-else-if="visual !== 'none'"
-    :class="['relative', framed && 'panel overflow-hidden']"
+    :class="['@container relative', framed && 'panel overflow-hidden']"
     aria-hidden="true"
   >
-    <div class="aspect-[16/11] w-full">
+    <div
+      class="aspect-square w-full overflow-hidden text-[12px] leading-snug @md:aspect-[4/3] @lg:aspect-[16/11] @lg:text-[13px]"
+    >
+      <div
+        v-if="visual === 'blocks'"
+        class="grid size-full grid-cols-1 grid-rows-1 place-items-center p-[8%]"
+      >
+        <IsoBlocks
+          :floor="1"
+          class="max-h-full"
+        />
+      </div>
       <LazyVisualEditor
-        v-if="visual === 'editor'"
+        v-else-if="visual === 'editor'"
         hydrate-never
       />
       <LazyVisualModel
