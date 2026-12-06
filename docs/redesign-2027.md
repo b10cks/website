@@ -63,6 +63,9 @@ Hydration: adapters render their organism with `Lazy` and `hydrate-on-visible`, 
 `logoStrip`, `faqSection`, `comparisonTable`, `richText`, `imageFrame`, `pricingPlans`,
 `credits`). Links inside never-hydrated sections still work as plain page loads. `v-reveal` and
 the `.spotlight` pointer light work on server-rendered markup, so they need no hydration.
+`SiteFooter` hydrates on visibility, `MobileMenu` mounts on first open, and the product vignettes
+in `VisualStage` never hydrate. The hero skips the scroll reveal because its heading is the LCP
+element. Lazy chunks get no prefetch hints (`build:manifest` hook in nuxt.config).
 
 Components register without path prefix (`components.dirs` in nuxt.config), so names must be
 unique across all folders, including `app/b10cks`.
